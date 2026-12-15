@@ -1,5 +1,5 @@
 // Service worker generado por tools/build.py — permite usar la enciclopedia sin internet.
-const CACHE = "enciclopedia-beac11246a";
+const CACHE = "enciclopedia-3ca6bdba53";
 const ASSETS = [
   "./",
   "index.html",
@@ -11,8 +11,11 @@ const ASSETS = [
   "icons/icon-192.png",
   "icons/icon-512.png",
   "icons/icon.svg",
+  "fonts/source-sans-3-latin-400-normal.woff2",
+  "fonts/source-sans-3-latin-600-normal.woff2",
+  "fonts/source-sans-3-latin-700-normal.woff2",
   "data/meta.js",
-  "data/00-guia.js",
+  "data/00-acerca.js",
   "data/01-audio.js",
   "data/02-acustica.js",
   "data/03-video.js",
@@ -24,7 +27,7 @@ const ASSETS = [
   "data/09-documentos.js",
   "data/10-web.js",
   "data/11-tablas.js",
-  "data/12-apendices.js"
+  "data/12-normas.js"
 ];
 
 self.addEventListener("install", (e) => {

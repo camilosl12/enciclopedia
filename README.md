@@ -34,6 +34,12 @@ sw.js                 caché offline (generado)
 python3 -m http.server 8000   # y abrir http://localhost:8000
 ```
 
+## Rutas
+
+`#/` inicio · `#/a/<área>` índice de un área · `#/s/<sección>` lectura · `#/i/<entrada>` abre y resalta una fila · `#/q/<texto>` búsqueda · `#/calc/<id>` calculadora · `#/pin/<n>` pinout.
+
+La búsqueda prioriza títulos y siglas (ver `CANON` y `SYN` en `app.js` para añadir sinónimos o entradas principales).
+
 ## Atajos
 
 `/` buscar · `Enter` abrir el primer resultado · `Esc` limpiar.

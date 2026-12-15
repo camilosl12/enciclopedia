@@ -5,41 +5,41 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Enciclopedia Técnica Personal</title>
 <meta name="description" content="Guía de consulta técnica: audio, acústica, video/LED, iluminación, electrónica, CAD, programación, redes y formatos.">
-<meta name="theme-color" content="#12161c">
+<meta name="theme-color" content="#14181e">
 <meta name="robots" content="noindex">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preload" href="fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/source-sans-3-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <script>
   try { const t = localStorage.getItem("enc-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
 </script>
 </head>
-<body>
+<body data-view="home">
+<a class="skip" href="#main">Saltar al contenido</a>
 <header class="topbar">
-  <button class="icon-btn" id="menuBtn" aria-label="Abrir menú">☰</button>
-  <a class="brand" href="#/">
-    <img src="icons/icon.svg" alt="" width="26" height="26">
-    <span>Enciclopedia<span class="brand-sub"> Técnica</span></span>
+  <button class="icon-btn" id="menuBtn" aria-label="Abrir menú">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="#/" aria-label="Inicio">
+    <img src="icons/icon.svg" alt="" width="28" height="28">
+    <span class="brand-text">Enciclopedia <span>Técnica</span></span>
   </a>
-  <div class="search">
-    <span class="search-ico" aria-hidden="true">⌕</span>
-    <input id="q" type="search" placeholder="Buscar: Dante, IP65, LR24, ESP32-S3, RT60…" autocomplete="off" spellcheck="false">
+  <div class="search" role="search">
+    <span class="search-ico" aria-hidden="true"></span>
+    <input id="q" type="search" placeholder="Buscar…" autocomplete="off" spellcheck="false" aria-label="Buscar en la enciclopedia">
     <kbd class="kbd">/</kbd>
   </div>
-  <button class="icon-btn" id="filterBtn" aria-label="Filtros" title="Filtros">⚙︎<span class="badge" id="filterCount" hidden></span></button>
-  <button class="icon-btn" id="themeBtn" aria-label="Cambiar tema" title="Tema claro/oscuro">◐</button>
+  <button class="filter-btn" id="filterBtn" aria-expanded="false" aria-controls="filters">Filtrar</button>
+  <button class="icon-btn" id="themeBtn" aria-label="Cambiar tema claro/oscuro" title="Tema claro / oscuro"></button>
 </header>
 
-<div class="filters" id="filters" hidden>
-  <div class="filter-group"><span class="fg-label">Sistema</span><div class="chips" data-filter="so"></div></div>
-  <div class="filter-group"><span class="fg-label">Licencia</span><div class="chips" data-filter="lic"></div></div>
-  <div class="filter-group"><span class="fg-label">Tipo</span><div class="chips" data-filter="type"></div></div>
-  <button class="link-btn" id="clearFilters">Limpiar filtros</button>
-</div>
+<div class="filters" id="filters" hidden></div>
 
 <div class="layout">
-  <nav class="sidebar" id="sidebar" aria-label="Secciones"></nav>
+  <nav class="sidebar" id="sidebar" aria-label="Navegación"></nav>
   <div class="scrim" id="scrim"></div>
   <main id="main" tabindex="-1"><div class="loading">Cargando…</div></main>
 </div>

@@ -47,55 +47,55 @@
 
   const CARDS = [
     {
-      t: "XLR-3 (micrófono, línea balanceada, AES3)",
+      t: "XLR-3 (micrófono, línea balanceada, AES3)", short: "XLR-3", kw: "xlr microfono balanceado aes3 phantom audio",
       p: "Norma AES14 / IEC 60268-12. Igual en macho y hembra; la vista frontal de uno es el espejo del otro.",
       svg: () => circleConn([{ n: 1, x: -32, y: -18, f: "Masa / malla" }, { n: 2, x: 32, y: -18, f: "Vivo (+, hot)" }, { n: 3, x: 0, y: 34, f: "Frío (−, cold)", alt: true }], "XLR-3"),
       tbl: table(["Pin", "Audio", "DMX (XLR-3, no estándar)", "Phantom P48"], [["1", "Masa / malla", "Común", "0 V (retorno)"], ["2", "Vivo (+)", "Data −", "+48 V vía 6,81 kΩ"], ["3", "Frío (−)", "Data +", "+48 V vía 6,81 kΩ"]]),
     },
     {
-      t: "XLR-5 · DMX512 (ANSI E1.11)",
+      t: "XLR-5 · DMX512 (ANSI E1.11)", short: "DMX XLR-5", kw: "dmx xlr iluminacion terminador 120",
       p: "Conector estándar para DMX. Terminar el último equipo con 120 Ω entre pines 2 y 3.",
       svg: () => circleConn([{ n: 1, x: -44, y: -6, f: "Común (malla)" }, { n: 2, x: -26, y: 34, f: "Data 1 −" }, { n: 3, x: 26, y: 34, f: "Data 1 +" }, { n: 4, x: 44, y: -6, f: "Data 2 − (opcional)", alt: true }, { n: 5, x: 0, y: -10, f: "Data 2 + (opcional)", alt: true }], "XLR-5"),
       tbl: table(["Pin", "Función", "Adaptador a XLR-3"], [["1", "Común / malla", "1"], ["2", "Data 1 −", "2"], ["3", "Data 1 +", "3"], ["4", "Data 2 − (opcional)", "sin conexión"], ["5", "Data 2 + (opcional)", "sin conexión"]]),
     },
     {
-      t: "TRS 6,35 mm / 3,5 mm",
+      t: "TRS 6,35 mm / 3,5 mm", short: "TRS / TS", kw: "jack plug plug 1/4 auriculares insert",
       p: "Balanceado mono o estéreo no balanceado. TS: solo punta y cuerpo.",
       svg: () => jack([{ name: "Tip", fn: "Vivo / Izq", w: 70 }, { name: "Ring", fn: "Frío / Der", w: 60 }, { name: "Sleeve", fn: "Masa", w: 90 }], "TRS"),
       tbl: table(["Uso", "Tip", "Ring", "Sleeve"], [["Línea balanceada", "Vivo (+)", "Frío (−)", "Masa"], ["Auriculares estéreo", "Izquierdo", "Derecho", "Masa"], ["Inserto de consola (común)", "Envío", "Retorno", "Masa"], ["TS instrumento / altavoz", "Señal", "—", "Masa"]]),
     },
     {
-      t: "TRRS 3,5 mm · CTIA vs OMTP",
+      t: "TRRS 3,5 mm · CTIA vs OMTP", short: "TRRS", kw: "auriculares microfono celular ctia omtp",
       p: "CTIA (AHJ) es el estándar actual. OMTP invierte micrófono y masa.",
       svg: () => jack([{ name: "Tip", fn: "Izq", w: 52 }, { name: "Ring 1", fn: "Der", w: 52 }, { name: "Ring 2", fn: "Masa*", w: 52 }, { name: "Sleeve", fn: "Mic*", w: 64 }], "TRRS"),
       tbl: table(["Estándar", "Tip", "Ring 1", "Ring 2", "Sleeve"], [["CTIA / AHJ", "Izq", "Der", "Masa", "Mic"], ["OMTP", "Izq", "Der", "Mic", "Masa"]]) + `<p style="margin-top:8px">* Valores del diagrama según CTIA.</p>`,
     },
     {
-      t: "RJ45 · T568B",
+      t: "RJ45 · T568B", short: "RJ45 T568B", kw: "ethernet red cat5 cat6 poe dante",
       p: "El más usado en AV. Cable directo = mismo estándar en ambos extremos.",
       svg: () => rj45(["wo", "o", "wg", "b", "wb", "g", "wc", "c"], "T568B"),
       tbl: table(["Pin", "Color", "10/100", "PoE modo A", "PoE modo B"], [["1", "Blanco-naranja", "TX+", "V±", "—"], ["2", "Naranja", "TX−", "V±", "—"], ["3", "Blanco-verde", "RX+", "V∓", "—"], ["4", "Azul", "—", "—", "V+"], ["5", "Blanco-azul", "—", "—", "V+"], ["6", "Verde", "RX−", "V∓", "—"], ["7", "Blanco-café", "—", "—", "V−"], ["8", "Café", "—", "—", "V−"]]),
     },
     {
-      t: "RJ45 · T568A",
+      t: "RJ45 · T568A", short: "RJ45 T568A", kw: "ethernet red cat5 cat6",
       p: "Intercambia los pares naranja y verde respecto a T568B.",
       svg: () => rj45(["wg", "g", "wo", "b", "wb", "o", "wc", "c"], "T568A"),
       tbl: table(["Pin", "1", "2", "3", "4", "5", "6", "7", "8"], [["Color", "Bl-verde", "Verde", "Bl-naranja", "Azul", "Bl-azul", "Naranja", "Bl-café", "Café"]]),
     },
     {
-      t: "Speakon NL4",
+      t: "Speakon NL4", short: "Speakon", kw: "altavoz parlante nl4 nl2 nl8",
       p: "Altavoz pasivo; en biamplificado, 1± = graves y 2± = agudos (convención habitual).",
       svg: () => circleConn([{ n: "1+", x: -30, y: -28, f: "Vía 1 positivo" }, { n: "1−", x: 30, y: -28, f: "Vía 1 negativo" }, { n: "2+", x: -30, y: 28, f: "Vía 2 positivo", alt: true }, { n: "2−", x: 30, y: 28, f: "Vía 2 negativo", alt: true }], "Speakon NL4"),
       tbl: table(["Conector", "Contactos", "Uso"], [["NL2", "1+ / 1−", "Rango completo"], ["NL4", "1± / 2±", "Rango completo o biamplificado"], ["NL8", "1± a 4±", "3–4 vías, line arrays"]]),
     },
     {
-      t: "MIDI DIN-5 (MIDI 1.0)",
+      t: "MIDI DIN-5 (MIDI 1.0)", short: "MIDI DIN", kw: "midi din trs",
       p: "UART 31 250 baud, lazo de corriente optoacoplado en la entrada. Orden de pines a lo largo del arco: 1 · 4 · 2 · 5 · 3 (la vista frontal y la de soldadura están espejadas).",
       svg: () => circleConn([{ n: 1, x: -52, y: -6, f: "Sin uso" }, { n: 4, x: -36, y: -40, f: "Fuente (+5 V vía 220 Ω)" }, { n: 2, x: 0, y: -52, f: "Malla (solo en OUT)", alt: true }, { n: 5, x: 36, y: -40, f: "Datos (sumidero)" }, { n: 3, x: 52, y: -6, f: "Sin uso" }], "MIDI DIN"),
       tbl: table(["Pin", "Función", "TRS tipo A"], [["4", "Fuente de corriente (+)", "Ring"], ["5", "Datos (sumidero)", "Tip"], ["2", "Malla / masa (solo salida)", "Sleeve"], ["1, 3", "Sin uso", "—"]]),
     },
     {
-      t: "USB-C (receptáculo)",
+      t: "USB-C (receptáculo)", short: "USB-C", kw: "usb c type-c cc vbus pd",
       p: "Dispositivo que solo pide 5 V: 5,1 kΩ de CC1 y de CC2 a GND (sin esto, los cargadores C-a-C no entregan energía).",
       svg: () => {
         const A = ["GND", "TX1+", "TX1−", "VBUS", "CC1", "D+", "D−", "SBU1", "VBUS", "RX2−", "RX2+", "GND"];
@@ -108,7 +108,7 @@
       tbl: table(["Señal", "Pines", "Notas"], [["GND", "A1, A12, B1, B12", "Masa"], ["VBUS", "A4, A9, B4, B9", "5 V (hasta 48 V con PD EPR)"], ["CC1 / CC2", "A5 / B5", "Orientación, negociación de corriente y PD"], ["D+ / D−", "A6, B6 / A7, B7", "USB 2.0"], ["SBU1 / SBU2", "A8 / B8", "Modos alternos (audio analógico, DP AUX)"], ["TX/RX", "A2, A3, A10, A11, B2, B3, B10, B11", "SuperSpeed / USB4 / DP Alt Mode"]]),
     },
     {
-      t: "DB25 · Tascam / AES59 (8 canales)",
+      t: "DB25 · Tascam / AES59 (8 canales)", short: "DB25 Tascam", kw: "db25 snake multipar tascam yamaha",
       p: "Estándar para analógico y AES digital. Yamaha antiguo usa otra asignación: verifica el manual.",
       svg: () => {
         let s = `<svg viewBox="0 0 360 110" role="img" aria-label="DB25"><path d="M20 20 H340 L322 90 H38 Z" class="svg-body"/>`;
@@ -120,7 +120,8 @@
     },
   ];
 
+  window.PINOUTS = CARDS.map((c) => ({ t: c.t, short: c.short, p: c.p, kw: c.kw }));
   window.renderPinouts = (root) => {
-    root.innerHTML = CARDS.map((c) => `<div class="pin-card"><h3>${c.t}</h3><p>${c.p}</p>${c.svg()}${c.tbl}</div>`).join("");
+    root.innerHTML = CARDS.map((c, i) => `<section class="pin-card" id="pin-${i}"><h3>${c.t}</h3><p>${c.p}</p>${c.svg()}${c.tbl}</section>`).join("");
   };
 })();

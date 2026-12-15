@@ -6,9 +6,9 @@
 
 ---
 
-## 0. CÓMO USAR ESTE DOCUMENTO
+## 0. ACERCA DEL PROYECTO
 
-### 0.1 Convenciones de etiquetas (para filtros del HTML)
+### 0.1 Convenciones de etiquetas
 
 | Campo | Valores permitidos |
 |---|---|
@@ -19,7 +19,7 @@
 
 Las tablas de software usan siempre las columnas: **Nombre | SO | Licencia | Uso principal | Fortalezas | Debilidades | Alternativa libre/web**. Las tablas de protocolos/interfaces usan: **Nombre | Capa física/medio | Velocidad | Distancia máx. | Conectores | Aplicaciones**.
 
-### 0.2 Correcciones y mejoras aplicadas a la arquitectura original
+### 0.2 Historial de cambios
 
 1. **Notación musical** estaba dentro de "Diseño de altavoces" (2.3). Se movió a **Audio → 1.10**.
 2. **Studio One ya no existe con ese nombre**: desde el 13 de enero de 2026 se llama **Fender Studio Pro** (versión 8).
@@ -34,22 +34,96 @@ Las tablas de software usan siempre las columnas: **Nombre | SO | Licencia | Uso
 11. Se añadieron áreas que faltaban y son críticas para ingeniería de sonido y eventos: **fundamentos DSP**, **micrófonos**, **sonido en vivo (flujo de trabajo)**, **loudness/normalización**, **teoría musical y MIDI**, **consolas digitales y sus editores offline**, **energía eléctrica en Colombia (RETIE/NTC 2050)**, **rigging básico**, **componentes de audio analógico**, **CNC/láser/materiales de impresión 3D**, **normas de citación** y un **apéndice de esquema de datos** para el HTML.
 12. Regla de pantallas LED: la regla "pitch (mm) = distancia mínima (m)" se mantiene, pero se añade distancia óptima (×2–3) y "distancia retina" (×≈3,4).
 
-### 0.3 Índice
+13. **Rediseño de la interfaz (diciembre 2026)**: buscador con ranking (títulos, siglas y sinónimos pesan más que menciones en párrafos; «Mejores coincidencias» arriba), portada organizada por tareas (buscar → consulta rápida → temas), lectura por sección con índice lateral y anterior/siguiente, «Volver a los resultados», fichas verticales para tablas anchas en el celular, tipografía Source Sans 3 local, filtros con nombres claros, favoritos y recientes, remisiones enlazadas por nombre y notas internas movidas a *Acerca del proyecto*.
 
-1. Audio, Producción Musical y Sonido en Vivo
-2. Acústica, Electroacústica y Diseño de Altavoces
-3. Video, Pantallas LED, Proyección e Interfaces de Imagen
-4. Iluminación Escénica, Show Control, Energía y Rigging
-5. Electrónica, Simulación, PCB y Sistemas Embebidos
-6. CAD, Planos, Modelado 3D y Fabricación Digital
-7. Programación, Ciencia de Datos, Desarrollo Web e IDEs
-8. Redes, Conectividad e Infraestructura AV/IT
-9. Documentos, Imágenes, Diseño Gráfico y Formatos de Datos
-10. Directorio de Páginas Web, Calculadoras y Herramientas Online
-11. Tablas Maestras (Cheat Sheets)
-12. Apéndices: Organismos de normalización, Esquema de datos para el HTML, Arquitectura de archivos
+### 0.3 Esquema de datos
+
+Cada área se guarda como un archivo `data/<area>.js` que exporta un arreglo de entradas. Todas las entradas comparten campos base y añaden campos según su `tipo`.
+
+```js
+// data/audio.js
+export default [
+  {
+    id: "reaper",                       // único, kebab-case
+    area: "audio",                       // audio | acustica | video | iluminacion | electronica | cad | programacion | redes | documentos | web | tablas
+    seccion: "1.1 DAWs",
+    tipo: "Software",                    // Software | Formato | Protocolo | Conector | Estandar | Glosario | WebTool | Hardware | Formula | Tabla
+    nombre: "REAPER",
+    so: ["Mac", "Win", "Lin"],
+    licencia: "Pago",                    // OSS | Gratis | Freemium | Pago | Sub
+    nivel: "Intermedio",
+    resumen: "DAW ligero y extremadamente personalizable.",
+    uso: "Grabación multipista, edición, mezcla, grabación de shows.",
+    fortalezas: ["Ligero", "Scripting (Lua/EEL/Python)", "Ruteo flexible"],
+    debilidades: ["Interfaz por defecto poco atractiva"],
+    formatos: ["WAV", "BWF", "FLAC", "MP3", "RPP"],
+    alternativas: ["ardour", "audacity"],  // ids relacionados
+    url: "https://www.reaper.fm",
+    etiquetas: ["daw", "grabacion", "en-vivo"],
+    actualizado: "2026-12"
+  },
+  {
+    id: "dmx512",
+    area: "iluminacion",
+    seccion: "4.2 Protocolos",
+    tipo: "Protocolo",
+    nombre: "DMX512-A",
+    capaFisica: "RS-485 diferencial, 120 Ω",
+    velocidad: "250 kbps",
+    distanciaMax: "≈300 m (guía)",
+    conectores: ["XLR-5", "XLR-3 (no estándar)", "RJ45 (E1.27-2)"],
+    aplicaciones: ["Luminarias", "Dimmers", "Máquinas de humo"],
+    notas: "Terminar con 120 Ω; no hacer Y sin splitter.",
+    etiquetas: ["iluminacion", "rs485"],
+    actualizado: "2026-12"
+  }
+];
+```
+
+**Campos por tipo**:
+- `Software`: so, licencia, uso, fortalezas, debilidades, formatos, alternativas, url.
+- `Protocolo` / `Conector`: capaFisica, velocidad, distanciaMax, conectores, pinout (arreglo de `{pin, funcion}`), aplicaciones.
+- `Formato`: extension, categoria (audio/video/imagen/3D/datos/documento), conPerdida (bool), abierto (bool), usos.
+- `Formula`: expresion (texto o LaTeX), variables (arreglo `{simbolo, significado, unidad}`), ejemplo.
+- `Tabla`: columnas (arreglo), filas (arreglo de arreglos).
+- `Glosario`: termino, definicion, verTambien.
+
+**Calculadoras integradas sugeridas** (JavaScript puro, sin dependencias): dBu↔dBV↔V · suma de dB · distancia→delay · tempo→ms · nota↔frecuencia · longitud de onda · RT60 Sabine · modos axiales · puerto bass-reflex · componentes de crossover · L-pad · pixel pitch y resolución de pantalla LED · carga eléctrica y balanceo de fases · caída de tensión · ancho de pista PCB · resistencia de LED · 555 · subredes IPv4 · tamaño de archivo de audio/video · bitrate.
+
+### 0.4 Arquitectura de archivos
+
+```
+enciclopedia/
+├── index.html            # estructura: sidebar, buscador, contenedor de tarjetas
+├── styles.css            # tema claro/oscuro, grid de tarjetas, tablas responsivas
+├── app.js                # carga de datos, búsqueda (Fuse.js o MiniSearch), filtros combinados, rutas por #hash
+├── calculators.js        # calculadoras (12.2)
+├── svg/                  # pinouts y diagramas (XLR, TRS, DMX, RJ45, USB-C, PoE)
+├── data/
+│   ├── audio.js
+│   ├── acustica.js
+│   ├── video_led.js
+│   ├── iluminacion_energia.js
+│   ├── electronica.js
+│   ├── cad_fabricacion.js
+│   ├── programacion.js
+│   ├── redes.js
+│   ├── documentos.js
+│   ├── web_tools.js
+│   └── tablas.js
+├── manifest.webmanifest  # PWA (instalable en celular/iPad)
+└── sw.js                 # service worker: funciona offline en eventos sin internet
+```
+
+- Si se abre con doble clic (`file://`), los módulos ES (`import`) pueden bloquearse en algunos navegadores: usar archivos de datos como scripts clásicos que asignan a `window.DATA.audio = [...]`, o servir la carpeta con `python3 -m http.server`.
+- **Opción B (un solo HTML)**: un script de construcción (Python o Node) puede unir `index.html` + CSS + JS + datos en un único archivo autocontenido para llevar en USB.
+- **Mantenimiento**: campo `actualizado` en cada entrada; revisar cada 6 meses las secciones volátiles (versiones de software, licencias, especificaciones HDMI/USB/Bluetooth/Wi-Fi, plataformas de streaming).
+
+### 0.5 Secciones que se revisan periódicamente
+Licencias y nombres de software (DAWs, CAD, EDA) · versiones de HDMI/DisplayPort/USB/Thunderbolt/Wi-Fi/Bluetooth · objetivos de loudness de plataformas · modos gratuitos de software de iluminación · normativa colombiana (RETIE, ruido, espectro) · precios y planes de servicios web.
 
 ---
+
 ## 1. AUDIO, PRODUCCIÓN MUSICAL Y SONIDO EN VIVO
 
 ### 1.1 DAWs y editores de audio
@@ -1089,7 +1163,7 @@ Gabinete 500×500 P2.9 típico: máx. ≈ 150–200 W, promedio ≈ 50–70 W (v
 - Para eventos: exigir punto de conexión con tierra verificada, tablero con protecciones adecuadas y, si aplica, certificación de la instalación provisional por personal competente.
 
 #### 4.4.5 Calibres AWG ↔ mm² (cobre) y capacidad de corriente
-Ver tabla completa en **11.4** (incluye resistencia por km y ampacidad a 60/75/90 °C según NEC/NTC 2050).
+Ver tabla completa en **11.5** (incluye resistencia por km y ampacidad a 60/75/90 °C según NEC/NTC 2050).
 
 ### 4.5 Rigging básico (NUEVO, orientativo)
 
@@ -1786,7 +1860,7 @@ CREATE TABLE ...; INSERT INTO ... VALUES (...); UPDATE ... SET ... WHERE ...; DE
 - **Blindajes (ISO/IEC 11801)**: U/UTP (sin blindaje) · F/UTP (lámina general) · U/FTP (lámina por par) · **S/FTP** (malla general + lámina por par; recomendado en escenario con dimmers y cables de potencia).
 - **Sólido vs multifilar (stranded)**: sólido para instalación fija (mejor atenuación); multifilar/flexible para patch y uso en giras.
 - **Cable de gira**: Cat5e/6 con chaqueta de PUR/TPE, conectores EtherCON.
-- **T568A vs T568B**: ver 11.5. Ambos extremos iguales = cable directo; A en un extremo y B en el otro = cruzado (innecesario hoy por **Auto-MDIX**).
+- **T568A vs T568B**: ver 11.6. Ambos extremos iguales = cable directo; A en un extremo y B en el otro = cruzado (innecesario hoy por **Auto-MDIX**).
 - **Velocidades Ethernet**: 10BASE-T · 100BASE-TX (2 pares) · 1000BASE-T (4 pares) · 2.5G/5GBASE-T (sobre Cat5e/6) · 10GBASE-T.
 
 **Fibra óptica**:
@@ -2190,7 +2264,10 @@ Ver 3.2.1 (incluye píxeles/m², resolución por gabinete, distancias mínima/ó
 | 25–50 m | 12 AWG | 10 AWG |
 | > 50 m | 10 AWG o amplificación cercana / línea 70–100 V | 8 AWG o reubicar amplificadores |
 
-### 11.6 Pinouts (para convertir en diagramas SVG)
+### 11.6 Pinouts de conectores
+
+Versión interactiva con diagramas: [abrir Pinouts de conectores](#/pin).
+
 
 **XLR-3 (vista frontal del macho, pines)**: 1 = masa/malla · 2 = vivo (+) · 3 = frío (−).
 
@@ -2293,7 +2370,7 @@ Ver 3.2.1 (incluye píxeles/m², resolución por gabinete, distancias mínima/ó
 | Avance CNC | Avance = RPM · filos · chip load |
 
 ---
-## 12. APÉNDICES
+## 12. NORMAS Y ORGANISMOS
 
 ### 12.1 Organismos de normalización y referencias
 
@@ -2315,93 +2392,3 @@ Ver 3.2.1 (incluye píxeles/m², resolución por gabinete, distancias mínima/ó
 | **MinEnergía (Colombia)** | Reglamentos técnicos | **RETIE** (instalaciones eléctricas), RETILAP (iluminación y alumbrado público) |
 | **MinAmbiente (Colombia)** | Ruido ambiental | Res. 0627 de 2006 |
 | **ANE (Colombia)** | Espectro radioeléctrico | Atribución de bandas (inalámbricos, Wi-Fi) |
-
-### 12.2 Esquema de datos sugerido para el HTML
-
-Cada área se guarda como un archivo `data/<area>.js` que exporta un arreglo de entradas. Todas las entradas comparten campos base y añaden campos según su `tipo`.
-
-```js
-// data/audio.js
-export default [
-  {
-    id: "reaper",                       // único, kebab-case
-    area: "audio",                       // audio | acustica | video | iluminacion | electronica | cad | programacion | redes | documentos | web | tablas
-    seccion: "1.1 DAWs",
-    tipo: "Software",                    // Software | Formato | Protocolo | Conector | Estandar | Glosario | WebTool | Hardware | Formula | Tabla
-    nombre: "REAPER",
-    so: ["Mac", "Win", "Lin"],
-    licencia: "Pago",                    // OSS | Gratis | Freemium | Pago | Sub
-    nivel: "Intermedio",
-    resumen: "DAW ligero y extremadamente personalizable.",
-    uso: "Grabación multipista, edición, mezcla, grabación de shows.",
-    fortalezas: ["Ligero", "Scripting (Lua/EEL/Python)", "Ruteo flexible"],
-    debilidades: ["Interfaz por defecto poco atractiva"],
-    formatos: ["WAV", "BWF", "FLAC", "MP3", "RPP"],
-    alternativas: ["ardour", "audacity"],  // ids relacionados
-    url: "https://www.reaper.fm",
-    etiquetas: ["daw", "grabacion", "en-vivo"],
-    actualizado: "2026-12"
-  },
-  {
-    id: "dmx512",
-    area: "iluminacion",
-    seccion: "4.2 Protocolos",
-    tipo: "Protocolo",
-    nombre: "DMX512-A",
-    capaFisica: "RS-485 diferencial, 120 Ω",
-    velocidad: "250 kbps",
-    distanciaMax: "≈300 m (guía)",
-    conectores: ["XLR-5", "XLR-3 (no estándar)", "RJ45 (E1.27-2)"],
-    aplicaciones: ["Luminarias", "Dimmers", "Máquinas de humo"],
-    notas: "Terminar con 120 Ω; no hacer Y sin splitter.",
-    etiquetas: ["iluminacion", "rs485"],
-    actualizado: "2026-12"
-  }
-];
-```
-
-**Campos por tipo**:
-- `Software`: so, licencia, uso, fortalezas, debilidades, formatos, alternativas, url.
-- `Protocolo` / `Conector`: capaFisica, velocidad, distanciaMax, conectores, pinout (arreglo de `{pin, funcion}`), aplicaciones.
-- `Formato`: extension, categoria (audio/video/imagen/3D/datos/documento), conPerdida (bool), abierto (bool), usos.
-- `Formula`: expresion (texto o LaTeX), variables (arreglo `{simbolo, significado, unidad}`), ejemplo.
-- `Tabla`: columnas (arreglo), filas (arreglo de arreglos).
-- `Glosario`: termino, definicion, verTambien.
-
-**Calculadoras integradas sugeridas** (JavaScript puro, sin dependencias): dBu↔dBV↔V · suma de dB · distancia→delay · tempo→ms · nota↔frecuencia · longitud de onda · RT60 Sabine · modos axiales · puerto bass-reflex · componentes de crossover · L-pad · pixel pitch y resolución de pantalla LED · carga eléctrica y balanceo de fases · caída de tensión · ancho de pista PCB · resistencia de LED · 555 · subredes IPv4 · tamaño de archivo de audio/video · bitrate.
-
-### 12.3 Arquitectura de archivos recomendada (Opción A, modular)
-
-```
-enciclopedia/
-├── index.html            # estructura: sidebar, buscador, contenedor de tarjetas
-├── styles.css            # tema claro/oscuro, grid de tarjetas, tablas responsivas
-├── app.js                # carga de datos, búsqueda (Fuse.js o MiniSearch), filtros combinados, rutas por #hash
-├── calculators.js        # calculadoras (12.2)
-├── svg/                  # pinouts y diagramas (XLR, TRS, DMX, RJ45, USB-C, PoE)
-├── data/
-│   ├── audio.js
-│   ├── acustica.js
-│   ├── video_led.js
-│   ├── iluminacion_energia.js
-│   ├── electronica.js
-│   ├── cad_fabricacion.js
-│   ├── programacion.js
-│   ├── redes.js
-│   ├── documentos.js
-│   ├── web_tools.js
-│   └── tablas.js
-├── manifest.webmanifest  # PWA (instalable en celular/iPad)
-└── sw.js                 # service worker: funciona offline en eventos sin internet
-```
-
-- Si se abre con doble clic (`file://`), los módulos ES (`import`) pueden bloquearse en algunos navegadores: usar archivos de datos como scripts clásicos que asignan a `window.DATA.audio = [...]`, o servir la carpeta con `python3 -m http.server`.
-- **Opción B (un solo HTML)**: un script de construcción (Python o Node) puede unir `index.html` + CSS + JS + datos en un único archivo autocontenido para llevar en USB.
-- **Mantenimiento**: campo `actualizado` en cada entrada; revisar cada 6 meses las secciones volátiles (versiones de software, licencias, especificaciones HDMI/USB/Bluetooth/Wi-Fi, plataformas de streaming).
-
-### 12.4 Secciones volátiles (revisar periódicamente)
-Licencias y nombres de software (DAWs, CAD, EDA) · versiones de HDMI/DisplayPort/USB/Thunderbolt/Wi-Fi/Bluetooth · objetivos de loudness de plataformas · modos gratuitos de software de iluminación · normativa colombiana (RETIE, ruido, espectro) · precios y planes de servicios web.
-
----
-
-*Fin del documento fuente.*
