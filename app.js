@@ -238,12 +238,12 @@
   function quickLinks() {
     const tablas = AREAS.find((a) => a.id === "tablas");
     const decision = tablas && tablas.subs.find((s) => s.type === "Guía de decisión");
-    const count = (id) => { const a = AREAS.find((x) => x.id === id); return a ? a.subs.reduce((n, s) => n + s.items.length, 0) : 0; };
+    const count = (id) => { const a = AREAS.find((x) => x.id === id); return a ? a.subs.reduce((n, s) => n + s.items.filter((it) => it.k === "formula" || it.k === "ficha").length, 0) : 0; };
     return [
       { route: "calc", href: "#/calc", ico: ICON.calc, t: "Calculadoras", d: `${(window.CALCS || []).length} herramientas: delay, dB, LED, carga eléctrica…` },
       { route: "formulas", href: "#/a/formulas", ico: ICON.sigma, t: "Fórmulas", d: `${count("formulas")} fórmulas por materia, con variables` },
       { route: "normas", href: "#/a/normas", ico: ICON.book, t: "Normativas", d: `${count("normas")} normas de acústica, ruido, audio y video` },
-      { route: "formatos", href: "#/a/formatos", ico: ICON.file, t: "Formatos de archivo", d: "Audio y video: WAV, FLAC, ProRes, H.264…" },
+      { route: "formatos", href: "#/a/formatos", ico: ICON.file, t: "Formatos de archivo", d: `${count("formatos")} fichas de audio y video: WAV, FLAC, ProRes, H.264…` },
       { route: "pin", href: "#/pin", ico: ICON.plug, t: "Pinouts de conectores", d: "XLR, DMX, TRS, RJ45, Speakon, USB-C, MIDI…" },
       { route: "tablas", href: "#/a/tablas", ico: ICON.table, t: "Tablas de referencia", d: "IP, decibeles, AWG, interfaces" },
       decision && { route: "decision", href: `#/s/${decision.id}`, ico: ICON.route, t: "Guías de decisión", d: "¿Qué formato o protocolo elijo?", side: true },

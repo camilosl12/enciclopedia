@@ -1,5 +1,5 @@
 // Service worker generado por tools/build.py — permite usar la enciclopedia sin internet.
-const CACHE = "enciclopedia-8cf5a586ad";
+const CACHE = "enciclopedia-26becb3982";
 const ASSETS = [
   "./",
   "index.html",
