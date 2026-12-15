@@ -10,6 +10,8 @@
 
 ### 0.1 Convenciones de etiquetas
 
+<!-- desc: Cómo se etiquetan sistema operativo, licencia, tipo de recurso y nivel en las tablas de software. -->
+
 | Campo | Valores permitidos |
 |---|---|
 | **SO** | `Mac` · `Win` · `Lin` · `Web` · `iOS` · `And` (Android) |
@@ -20,6 +22,8 @@
 Las tablas de software usan siempre las columnas: **Nombre | SO | Licencia | Uso principal | Fortalezas | Debilidades | Alternativa libre/web**. Las tablas de protocolos/interfaces usan: **Nombre | Capa física/medio | Velocidad | Distancia máx. | Conectores | Aplicaciones**.
 
 ### 0.2 Historial de cambios
+
+<!-- desc: Cambios importantes de contenido y de interfaz, con fecha, para saber qué se corrigió y qué se agregó. -->
 
 1. **Notación musical** estaba dentro de "Diseño de altavoces" (2.3). Se movió a **Audio → 1.10**.
 2. **Studio One ya no existe con ese nombre**: desde el 13 de enero de 2026 se llama **Fender Studio Pro** (versión 8).
@@ -38,7 +42,11 @@ Las tablas de software usan siempre las columnas: **Nombre | SO | Licencia | Uso
 
 14. **Ampliación (diciembre 2026)**: nuevas páginas de **Normativas** (acústica, ruido, audio, video, espectáculos y electricidad, con la Res. 0627/2006 detallada), **Fórmulas** por materia con notación matemática renderizada (KaTeX) y **Formatos de archivo** con fichas completas de audio y video; detalles secundarios ocultos en desplegables y tablas con columnas extensas plegables.
 
+15. **Revisión de diciembre de 2026**: interfaz nueva (color por área, índices tipo libro, sin conteos ni etiquetas de novedad); glosarios reescritos con significado y uso (audio, acústica, video, iluminación y redes); loudness por destino con cifras verificadas (EBU R 128 vigente, ATSC A/85:2026, Spotify, Apple, Netflix, AES TD1008); nuevas secciones de riders, RF de escenario, fallas en eventos, medición de dos canales, cadena de video, NMOS/ST 2022-7/RIST/VISCA, RDM/Art-Net/sACN/GDTF/MVR, audio serial I²S/TDM/PDM, instrumentación, tarimas, tolerancias, fallas de red, entregas con SHA-256 y herramientas para eventos; fórmulas de estadística e incertidumbre y de control y redes; correcciones de DM3/DM3 Standard, W5500, delay de refuerzos y PAG/NAG.
+
 ### 0.3 Esquema de datos
+
+<!-- desc: Cómo se guardan áreas, secciones y entradas en los archivos de datos del sitio. -->
 
 Cada área se guarda como un archivo `data/<area>.js` que exporta un arreglo de entradas. Todas las entradas comparten campos base y añaden campos según su `tipo`.
 
@@ -94,6 +102,8 @@ export default [
 
 ### 0.4 Arquitectura de archivos
 
+<!-- desc: Organización de archivos del proyecto y cómo se construye y publica el sitio. -->
+
 ```
 enciclopedia/
 ├── index.html            # estructura: sidebar, buscador, contenedor de tarjetas
@@ -122,6 +132,8 @@ enciclopedia/
 - **Mantenimiento**: campo `actualizado` en cada entrada; revisar cada 6 meses las secciones volátiles (versiones de software, licencias, especificaciones HDMI/USB/Bluetooth/Wi-Fi, plataformas de streaming).
 
 ### 0.5 Secciones que se revisan periódicamente
+
+<!-- desc: Temas que cambian con frecuencia (licencias, versiones de interfaces, normas) y conviene revisar cada cierto tiempo. -->
 Licencias y nombres de software (DAWs, CAD, EDA) · versiones de HDMI/DisplayPort/USB/Thunderbolt/Wi-Fi/Bluetooth · objetivos de loudness de plataformas · modos gratuitos de software de iluminación · normativa colombiana (RETIE, ruido, espectro) · precios y planes de servicios web.
 
 ---
@@ -129,6 +141,8 @@ Licencias y nombres de software (DAWs, CAD, EDA) · versiones de HDMI/DisplayPor
 ## 1. AUDIO, PRODUCCIÓN MUSICAL Y SONIDO EN VIVO
 
 ### 1.1 DAWs y editores de audio
+
+<!-- desc: DAWs y editores por licencia y plataforma: estándar de industria, bajo costo, libres y en navegador, más cómo pasar proyectos entre ellos. -->
 
 #### 1.1.1 Estándar de industria / pago
 
@@ -193,6 +207,8 @@ Licencias y nombres de software (DAWs, CAD, EDA) · versiones de HDMI/DisplayPor
 
 ### 1.2 Formatos de plugins, drivers y arquitecturas
 
+<!-- desc: VST3, AU, AAX, CLAP y LV2; drivers ASIO, Core Audio y WASAPI, y cómo se relacionan con la latencia. -->
+
 #### 1.2.1 Formatos de plugins
 
 | Formato | Creador | SO | Estado | Notas |
@@ -235,8 +251,9 @@ Regla práctica: grabar con 64–128, mezclar con 512–2048.
 
 ---
 
-### 1.3 Fundamentos de audio digital y DSP (NUEVO)
+### 1.3 Fundamentos de audio digital y DSP
 
+<!-- desc: Muestreo, Nyquist, aliasing, profundidad de bits, coma flotante, dither, FFT y filtros digitales. -->
 | Concepto | Definición / fórmula | Valores clave |
 |---|---|---|
 | **Frecuencia de muestreo (fs)** | Muestras por segundo | 44,1 kHz (CD/música), 48 kHz (video, broadcast, en vivo, Dante), 88,2/96 kHz (alta resolución), 176,4/192 kHz |
@@ -262,6 +279,8 @@ Regla práctica: grabar con 64–128, mezclar con 512–2048.
 ---
 
 ### 1.4 Formatos de audio
+
+<!-- desc: WAV, AIFF, FLAC, MP3, AAC y otros formatos de audio en una tabla, con enlace a sus fichas completas. -->
 
 Fichas completas con descripción, ventajas y usos: [Formatos de archivo › audio](#ref:14.1).
 
@@ -296,6 +315,8 @@ Fichas completas con descripción, ventajas y usos: [Formatos de archivo › aud
 ---
 
 ### 1.5 Señal analógica, conectores y niveles
+
+<!-- desc: XLR, TRS, TS, RCA, Speakon y otros conectores, señal balanceada y niveles de micrófono, instrumento y línea. -->
 
 #### 1.5.1 Conectores y pinouts
 
@@ -344,6 +365,8 @@ Fichas completas con descripción, ventajas y usos: [Formatos de archivo › aud
 
 ### 1.6 Protocolos de audio digital y audio sobre IP (AoIP)
 
+<!-- desc: AES3, S/PDIF, ADAT, MADI y AES50, y redes de audio como Dante, AES67, AVB y RAVENNA. -->
+
 #### 1.6.1 Punto a punto
 
 | Protocolo | Medio | Canales | Distancia | Conectores | Notas |
@@ -377,8 +400,9 @@ Fichas completas con descripción, ventajas y usos: [Formatos de archivo › aud
 
 ---
 
-### 1.7 Micrófonos (NUEVO)
+### 1.7 Micrófonos
 
+<!-- desc: Dinámicos, condensadores y de cinta, patrones polares y técnicas estéreo de microfonía. -->
 #### 1.7.1 Tipos de transductor
 
 | Tipo | Principio | Pros | Contras | Ejemplos clásicos |
@@ -424,14 +448,11 @@ Fichas completas con descripción, ventajas y usos: [Formatos de archivo › aud
 
 ---
 
-### 1.8 Sonido en vivo: flujo de trabajo (NUEVO)
+### 1.8 Sonido en vivo: flujo de trabajo
 
+<!-- desc: Documentación, estructura de ganancia, realimentación, alineación de sistema, monitoreo, inalámbricos y consolas digitales. -->
 #### 1.8.1 Documentación del show
-- **Rider técnico**: requerimientos de sistema, consola, monitores, backline, energía.
-- **Input list**: canal · fuente · micrófono/DI · soporte · phantom · inserto/notas.
-- **Stage plot**: plano de escenario con posiciones, monitores y tomas de corriente.
-- **Patch list / Output list**: salidas a PA, subs, monitores, IEM, grabación.
-- **Hospitality**: no técnico.
+Rider técnico, stage plot, input list, patch, lista de salidas y hoja de cues: qué lleva cada uno y cómo se lee está en [Riders, stage plot, input list y patch](#ref:1.13). El *hospitality* (camerinos, alimentación) es la parte no técnica del rider.
 
 #### 1.8.2 Estructura de ganancia (gain staging)
 1. Ganancia de preamplificador hasta que la fuente pique en ≈ −18 a −12 dBFS (consola digital) dejando *headroom*.
@@ -442,11 +463,11 @@ Fichas completas con descripción, ventajas y usos: [Formatos de archivo › aud
 #### 1.8.3 Realimentación (feedback)
 - Causa: ganancia de lazo ≥ 1 en alguna frecuencia.
 - Prevención: posición de micrófonos/monitores según patrón polar, distancia, ganancia antes de realimentación (**GBF**), ecualizar monitores ("ring out" con EQ gráfico/paramétrico y RTA), usar IEM.
-- **PAG/NAG** (Potential vs Needed Acoustic Gain) para cálculos de sonorización de voz.
+- **PAG y NAG** (ganancia acústica potencial y necesaria) para sonorizar voz: fórmula, convención y ejemplo en [Sonido en vivo y sistemas](#ref:13.17).
 
 #### 1.8.4 Alineación de sistema
 - **Velocidad del sonido**: c ≈ 331,3 + 0,606·T(°C) m/s → 343 m/s a 20 °C (≈ 2,92 ms por metro; ≈ 0,89 ms por pie).
-- **Delay de torres**: t = distancia/c + 10–15 ms opcional para mantener la localización en el escenario (efecto Haas/precedencia).
+- **Delay de torres y fills**: dibujar el punto de escucha que se quiere alinear, medir desde ahí la distancia al sistema principal y al refuerzo, y sumar las latencias electrónicas de cada camino. La separación entre cajas no sirve como dato general. Unos milisegundos extra para que la imagen siga en el escenario (precedencia) se deciden después de alinear y se verifican midiendo. Fórmula en [Retardo de un refuerzo](#ref:13.17).
 - **Alineación sub-top**: igualar fase en la zona de cruce midiendo con función de transferencia (Smaart, SysTune, Open Sound Meter, REW).
 - **Arreglos de subwoofers**: arco por delay, **end-fire** (subs en línea, delay = separación/c), **cardioide por gradiente** (un sub invertido y retrasado), **LCR vs sub central**.
 - **Ley del cuadrado inverso**: fuente puntual −6 dB al duplicar la distancia; fuente lineal (campo cercano) ≈ −3 dB por duplicación.
@@ -458,9 +479,7 @@ Fichas completas con descripción, ventajas y usos: [Formatos de archivo › aud
 - **Monitoreo personal**: Behringer P16, Aviom, Allen & Heath ME-1, apps (X32-Q, Mixing Station, SQ4You).
 
 #### 1.8.6 Inalámbricos
-- Coordinación de frecuencias para evitar intermodulación (Shure Wireless Workbench, Sennheiser WSM).
-- Antenas: distancia mínima, línea de vista, distribución de antenas, antenas direccionales (paddle/helicoidales).
-- En Colombia, el uso del espectro lo regula la **ANE** (Agencia Nacional del Espectro): verificar bandas permitidas antes de comprar equipos UHF.
+Coordinación de frecuencias, intermodulación, antenas, lectura RF y AF y qué registrar: ver [Inalámbricos y RF de escenario](#ref:1.14). En Colombia el espectro lo regula la **ANE**: verificar la banda antes de comprar o alquilar equipos.
 
 #### 1.8.7 Consolas digitales y editores offline
 
@@ -469,36 +488,84 @@ Fichas completas con descripción, ventajas y usos: [Formatos de archivo › aud
 | X32 / M32 | Behringer / Midas | X32-Edit, M32-Edit, Mixing Station | AES50, Ultranet, OSC (UDP 10023) |
 | WING | Behringer | WING Edit, Co-Pilot | AES50, StageConnect, Dante/MADI (tarjetas) |
 | Midas HD96 / PRO | Midas | HD96 Edit | AES50, MADI, Dante |
-| CL / QL / TF / DM3 / DM7 / RIVAGE PM | Yamaha | Yamaha Editor (CL/QL, TF, DM), StageMix | Dante nativo |
+| CL / QL / DM7 | Yamaha | Yamaha Editor, StageMix | Dante integrado |
+| RIVAGE PM | Yamaha | RIVAGE PM Editor, StageMix | Dante mediante tarjetas HY según el motor DSP |
+| TF | Yamaha | TF Editor, StageMix | Dante con tarjeta NY64-D en la ranura de expansión |
+| DM3 | Yamaha | DM3 Editor, StageMix | Dante 16 × 16 integrado; USB 18 × 18 |
+| DM3 Standard | Yamaha | DM3 Editor, StageMix | **Sin Dante**; USB 18 × 18 |
 | SQ / Avantis / dLive / CQ / Qu | Allen & Heath | MixPad, Director, CQ-MixPad | SLink, dSnake, Dante |
 | Si / Vi | Soundcraft (HARMAN) | ViSi Remote | MADI, Dante |
 | SD / Quantum | DiGiCo | Offline SD software | MADI, Optocore, Dante |
 | VENUE S6L | Avid | VENUE software | AVB, Dante, MADI |
 | StudioLive Series III | PreSonus | UC Surface | AVB, USB |
 
----
-
-### 1.9 Loudness, medición y normalización (NUEVO)
-
-| Estándar / plataforma | Objetivo integrado | True Peak máx. | Notas |
-|---|---|---|---|
-| **ITU-R BS.1770** | Algoritmo de medición (LUFS/LKFS) | — | Ponderación K, gating |
-| **EBU R128** (TV Europa) | −23 LUFS ± 0,5 | −1 dBTP | LRA (rango de sonoridad) como descriptor |
-| **ATSC A/85** (TV EE. UU.) | −24 LKFS ± 2 | −2 dBTP | — |
-| **Netflix** | −27 LKFS ponderado por diálogo ± 2 | −2 dBTP | Medición *dialog-gated* |
-| **Spotify** | −14 LUFS (modos Loud −11, Quiet −19) | −1 dBTP recomendado | Normaliza hacia abajo; hacia arriba solo con margen |
-| **YouTube** | ≈ −14 LUFS | −1 dBTP | Solo baja volumen |
-| **Apple Music (Sound Check)** | ≈ −16 LUFS | −1 dBTP | — |
-| **Tidal / Amazon Music / Deezer** | ≈ −14 / −14 / −15 LUFS | −1 dBTP | Valores de referencia, cambian con el tiempo |
-| **Podcast** | −16 LUFS (estéreo) / −19 LUFS (mono) | −1 dBTP | Recomendación habitual (Apple Podcasts) |
-
-**Unidades**: LUFS = LKFS (misma escala). **Momentary** (400 ms), **Short-term** (3 s), **Integrated** (todo el programa), **LRA** (rango), **PLR** (pico-sonoridad).
-**Herramientas**: Youlean Loudness Meter (gratis), iZotope Insight, Nugen VisLM, Waves WLM, `pyloudnorm` (Python), `ffmpeg -af loudnorm`.
+Confirmar siempre la variante exacta: dentro de una misma familia cambian las tarjetas opcionales, el control remoto de preamplificadores y el número de canales disponible a 96 kHz.
 
 ---
 
-### 1.10 Notación musical (movido desde 2.3)
+### 1.9 Loudness, mastering y entrega por destino
 
+<!-- desc: Cifras de sonoridad y pico por destino, qué significa cada lectura del medidor, cálculos de ganancia y control de calidad de una entrega. -->
+
+Cada cifra responde a una pregunta distinta: un **ajuste de reproducción** (lo que hace la plataforma al reproducir), un **consejo de mastering**, un **requisito de entrega** que puede rechazar el archivo o una **medición basada en diálogo**. Antes de usar un número, mira qué tipo de cifra es y sobre qué se mide.
+
+#### 1.9.1 Destinos y cifras
+
+| Destino | Tipo de cifra | Sonoridad | Pico máximo | Cómo se mide y qué tener en cuenta |
+|---|---|---|---|---|
+| Spotify (música) | Reproducción y consejo de mastering | Reproduce a −14 LUFS (modo Normal); Alto −11; Bajo −19 | Consejo: −1 dBTP; si el máster es más fuerte que −14 LUFS, −2 dBTP | Normaliza el álbum completo con una sola ganancia cuando se escucha en orden y por pista en aleatorio o listas. Solo sube una pista hasta dejar 1 dB de margen de pico. El reproductor web y equipos de terceros no normalizan. |
+| Apple Music (estéreo) | Reproducción | Sound Check iguala el volumen al reproducir | No hay un objetivo de sonoridad obligatorio para el máster estéreo | Apple Digital Masters pide fuente de 24 bits y revisar que la codificación no recorte. |
+| Apple Music (Dolby Atmos) | Requisito de entrega | Máximo −18 LKFS integrado | −1 dBTP | ITU-R BS.1770-4. BWF ADM, LPCM 24 bits a 48 o 96 kHz, sincronizado con el máster estéreo y hecho desde multipista o stems (no por *upmix* del estéreo). |
+| Apple Podcasts | Recomendación antes de codificar | −16 LKFS ± 1 dB | −1 dBTP | Medir el episodio completo. |
+| YouTube | Sin cifra publicada | No publica un objetivo de sonoridad | — | La guía de subida pide audio a 48 kHz. Las lecturas de −14 LUFS que circulan son observaciones del reproductor, no un requisito. |
+| TIDAL, Amazon Music, Deezer | Sin especificación primaria confirmada | Verificar por servicio y fecha | — | No llenar la casilla con cifras de tablas de terceros. Si haces una prueba, anota servicio, aplicación, ajuste de normalización y fecha. |
+| EBU R 128 (TV y radio en Europa) | Recomendación de programa | −23,0 LUFS | −1 dBTP (producción PCM) | Desde la versión de 2020: hasta ±1 LU cuando no se puede normalizar exacto (por ejemplo en directo), sin volverlo costumbre, y ±0,2 LU de tolerancia de medición en control de calidad. El ±0,5 LU de muchas tablas es de la versión de 2014. |
+| ATSC A/85:2026 (TV en EE. UU.) | Práctica recomendada | −24 LKFS sin metadatos ni otro acuerdo; variación de medición de unos ±2 dB | −2 dBTP | Larga duración: medir el diálogo durante todo el programa. Corta duración (anuncios): programa completo. Para streaming de TV sugiere un único objetivo entre −23 y −27 LKFS. |
+| Netflix (series y películas) | Requisito de entrega | −27 LKFS ± 2 LU, medido sobre el diálogo (BS.1770-1, *dialog-gated*) | −2 dBTP | La hoja de cada tipo de encargo (doblaje, M&E, publicidad) cambia la medición. Un preset genérico «Netflix» oculta esas diferencias. |
+| AES TD1008 (distribución de música) | Recomendación técnica a distribuidores | Álbum: la pista más fuerte a −14 LUFS. Por pista: −16 LUFS. Palabra: −18 LUFS | −1 dBTP a la entrada del codificador con pérdida | Explica por qué la normalización por álbum conserva el contraste entre canciones. |
+
+Fuentes: [Spotify for Artists](https://support.spotify.com/artists/article/loudness-normalization/) · [Apple, perfil inmersivo](https://help.apple.com/itc/videoaudioassetguide/en.lproj/itcf946aaace.html) · [Apple Podcasts](https://podcasters.apple.com/support/893-audio-requirements) · [EBU R 128](https://tech.ebu.ch/publications/r128) · [ATSC A/85, anexo M](https://www.atsc.org/wp-content/uploads/2026/07/A85-2026-07-Annex-M.pdf) · [Netflix](https://backlothelp.netflix.com/hc/en-us/articles/360001794307-Netflix-Sound-Mix-Specifications-Best-Practices-v1-5) · [AES TD1008](https://aes.org/publications/standards/preview.cfm?ID=114). Normas completas en [Sonoridad y broadcast](#ref:12.8).
+
+#### 1.9.2 Qué indica cada lectura del medidor
+
+| Lectura | Qué indica | Cómo usarla |
+|---|---|---|
+| LUFS-I / LKFS integrado | Sonoridad de todo el programa con el algoritmo BS.1770 (ponderación K y compuertas). LUFS y LKFS son la misma escala. | Reiniciar el medidor y reproducir el contenido completo. Anotar si se midió el programa entero o solo el diálogo. |
+| LUFS-M y LUFS-S | Ventanas de unos 400 ms (momentánea) y 3 s (corto plazo). | Revisar una frase, una transición o un coro. Para aceptar una entrega manda la métrica de la ficha. |
+| LU | Diferencia de sonoridad. | Con ganancia lineal, +1 dB ≈ +1 LU. |
+| Pico de muestra y true peak | El primero toma la muestra mayor; el segundo estima el pico de la onda reconstruida y puede ser más alto. | Anotar dBTP cuando la ficha pide true peak. Volver a medir después de convertir o codificar. |
+| LRA | Rango estadístico de sonoridad en LU. | Comparar la variación interna de un programa; depende del contenido y su duración. |
+| PLR | Diferencia entre true peak máximo y sonoridad integrada. | −1 dBTP con −14 LUFS da 13 dB. Es un descriptor más, junto con la escucha. |
+| RMS | Nivel eficaz con una ventana y referencia definidas. | Documentar calibración y método. ACX (audiolibros) lo verifica con sus propias reglas. |
+| dB SPL / LAeq,T | Presión sonora en el espacio y nivel equivalente ponderado A en un intervalo. | El LUFS de un archivo no determina el SPL de la sala; ver [Ruido ocupacional y escucha segura](#ref:12.5). |
+
+Medidores: Youlean Loudness Meter, iZotope Insight, NUGEN VisLM, Waves WLM, `pyloudnorm` en Python y el filtro `ebur128` de FFmpeg.
+
+#### 1.9.3 Dos cálculos a mano
+
+**Bajar a −14 LUFS.** Una canción mide −10 LUFS-I y −0,8 dBTP. Llevarla a −14 LUFS por ganancia lineal es restar 4 dB; el pico estimado pasa a −4,8 dBTP. Bajar conserva la dinámica que quedó en el archivo: lo recortado en el mastering sigue recortado.
+
+**Subir hasta el margen disponible.** Un programa mide −20 LUFS-I y −3 dBTP. Llegar a −16 LUFS pide +4 dB y el pico iría a +1 dBTP. Con techo de −1 dBTP solo caben +2 dB: unos −18 LUFS-I y −1 dBTP. Para cumplir ambos límites hay que identificar qué transitorios fijan el pico, tratarlos (limitación o edición) y volver a medir la exportación.
+
+#### 1.9.4 Control de calidad de una entrega
+
+1. Anotar destinatario, tipo de activo, canales, frecuencia de muestreo, resolución, versión del documento de especificaciones y método de sonoridad.
+2. Escuchar inicio, final, empalmes, sibilancias, graves y cambios de sección; comparar con referencias a volumen igualado.
+3. Medir el archivo exportado completo: integrado, true peak máximo, LRA cuando aplique y la ubicación de cada incidencia.
+4. Revisar duración, orden y nombre de canales, polaridad, compatibilidad mono si aplica y sincronía con imagen. En un álbum, también las transiciones.
+5. Si habrá codificación con pérdida, codificar una prueba, decodificarla, escucharla y medirla. Anotar si las cifras son del PCM o del archivo codificado.
+6. Guardar informe, versión del máster y especificación usada. Para intercambio, una suma SHA-256 confirma que la copia recibida es idéntica (ver [Entregas e integridad](#ref:9.5)).
+
+**Medición reproducible con FFmpeg.** El primer comando mide la primera pista de audio con el resumen EBU y true peak; el segundo muestra las características del archivo. El filtro mide programa completo; una entrega con medición de diálogo necesita el método del cliente.
+
+```bash
+ffmpeg -hide_banner -nostats -i "master.wav" -map 0:a:0 -af ebur128=peak=true -f null -
+ffprobe -v error -show_format -show_streams -of json "master.wav"
+```
+
+### 1.10 Notación musical
+
+<!-- desc: Programas para escribir partituras, de Sibelius y Dorico a MuseScore y LilyPond. -->
 | Nombre | SO | Licencia | Notas |
 |---|---|---|---|
 | **Sibelius** (Avid) | Mac, Win, iPad | Sub (First/Artist/Ultimate) | Estándar editorial y educativo |
@@ -513,8 +580,9 @@ Fichas completas con descripción, ventajas y usos: [Formatos de archivo › aud
 
 ---
 
-### 1.11 Teoría musical y MIDI de referencia rápida (NUEVO)
+### 1.11 Teoría musical y MIDI de referencia rápida
 
+<!-- desc: Frecuencias de notas, intervalos, escalas, tiempos de delay por tempo, bandas de ecualización y mensajes MIDI. -->
 #### 1.11.1 Frecuencias de notas (A4 = 440 Hz, temperamento igual)
 `f = 440 · 2^((n − 69)/12)`, con n = número de nota MIDI. Nota MIDI desde frecuencia: `n = 69 + 12·log2(f/440)`.
 
@@ -595,14 +663,445 @@ Frecuencia LFO sincronizada: `Hz = BPM / 60 × (notas por negra)`.
 
 ---
 
-### 1.12 Glosario de audio (selección)
+### 1.12 Glosario de audio
 
-**ADSR** (envolvente) · **Bus/Grupo/VCA/DCA** (VCA controla nivel sin sumar audio) · **Compresor** (umbral, ratio, ataque, release, knee, makeup; **limitador** = ratio ≥ 10:1) · **De-esser** · **Expansor/Gate** · **Sidechain** · **Headroom** · **Noise floor** · **Crest factor** (pico/RMS) · **THD+N** · **SNR** · **Crossfeed** · **Haas/Precedencia** (< 30–40 ms se fusiona) · **Comb filter** · **Pre/Post-fader** · **Insert/Send/Return** · **Stem** · **Bounce/Render/Freeze** · **Comping** · **Punch-in** · **Pre-roll** · **Click/Metrónomo** · **Groove/Quantize/Swing** · **Sample/Loop/One-shot** · **Round-robin** · **Mastering** (ecualización, compresión, limitación, secuenciación, ISRC, DDP) · **ISRC** (código de grabación) · **UPC/EAN** (código de lanzamiento) · **Metadatos ID3**.
+<!-- desc: Términos de ganancia, dinámica, ecualización, efectos, mezcla, grabación, audio digital, mastering y sonido en vivo, con su significado y uso. -->
+
+Cada término trae qué significa y, cuando aplica, para qué se usa en la práctica. Los términos de acústica están en [Glosario acústico](#ref:2.9) y los de redes en [Glosario de redes](#ref:8.7).
+
+#### 1.12.1 Ganancia, niveles y medición
+
+Ganancia (gain, trim)
+:   Amplificación que el preamplificador aplica a la señal de entrada. Se ajusta una vez por fuente y define el nivel con el que trabaja todo el canal.
+:   **Uso:** llevar cada fuente a un nivel nominal parecido (por ejemplo picos cerca de −18 a −12 dBFS en digital) antes de tocar faders o procesos.
+
+Gain staging (estructura de ganancia)
+:   Reparto ordenado de ganancia a lo largo de toda la cadena: preamplificador, procesos, buses, salida y amplificación, de modo que ninguna etapa sature ni quede cerca de su ruido.
+:   **Uso:** cuando algo distorsiona o hay soplido, revisar etapa por etapa en vez de compensar con el fader. Ver [Estructura de ganancia](#ref:1.8).
+
+Headroom (margen)
+:   Diferencia en dB entre el nivel de trabajo y el nivel máximo antes de distorsionar.
+:   **Uso:** dejar 12–18 dB de margen en grabación digital para absorber transitorios inesperados.
+
+Piso de ruido (noise floor)
+:   Nivel del ruido propio de un equipo o de una sala cuando no hay señal útil.
+:   **Uso:** si la ganancia es baja, la señal queda cerca del piso de ruido y luego, al subirla, aparece el soplido.
+
+Rango dinámico
+:   Diferencia entre el nivel más alto que un sistema maneja sin distorsión y su piso de ruido. En una interpretación, diferencia entre los pasajes más suaves y más fuertes.
+
+Relación señal/ruido (SNR)
+:   Diferencia en dB entre un nivel de referencia de la señal y el ruido. Mientras más alta, más limpio el sistema.
+
+Factor de cresta (crest factor)
+:   Relación entre el pico y el valor eficaz (RMS) de una señal. Una batería tiene factor de cresta alto; una distorsión saturada, bajo.
+:   **Uso:** explica por qué dos señales con el mismo pico suenan con sonoridad muy distinta.
+
+dBFS
+:   Decibeles relativos a la escala completa digital. 0 dBFS es el máximo representable; todo nivel digital es negativo.
+
+dBu y dBV
+:   Niveles de tensión: 0 dBu = 0,775 V RMS y 0 dBV = 1 V RMS. El nivel de línea profesional es +4 dBu (1,23 V) y el doméstico −10 dBV (0,316 V). Calculadora en [dBu · dBV · voltios](#/calc/niveles).
+
+Nivel de micrófono, instrumento y línea
+:   Tres rangos de señal: micrófono (milivoltios, necesita preamplificador), instrumento (alta impedancia, guitarra o bajo pasivos) y línea (cientos de milivoltios a voltios, consolas e interfaces).
+:   **Uso:** un instrumento pasivo conectado a una entrada de línea suena opaco y débil; se usa una DI o una entrada Hi-Z.
+
+Clipping (recorte)
+:   Distorsión que aparece cuando la señal intenta superar el máximo de una etapa. En digital es recorte duro e inmediato; en analógico suele ser más gradual.
+
+Medidor de picos, VU y PPM
+:   El medidor de picos muestra cada muestra máxima; el VU promedia unos 300 ms y se acerca a la sonoridad percibida; el PPM tiene integración corta y caída lenta, usado en broadcast.
+:   **Uso:** picos para evitar recorte; VU o LUFS para juzgar nivel percibido.
+
+True peak (pico real)
+:   Estimación del pico de la forma de onda reconstruida entre muestras. Puede superar el pico de muestra y saturar al convertir o codificar. Se expresa en dBTP.
+
+Impedancia de entrada y de salida
+:   Una salida de baja impedancia conectada a una entrada de impedancia mucho mayor (unas 10 veces o más, conexión *bridging*) transfiere la tensión casi sin pérdida. Es la regla habitual en audio profesional.
+
+Balanceado y no balanceado
+:   Una conexión balanceada lleva la señal por dos conductores con la misma impedancia respecto a tierra; la entrada diferencial cancela el ruido que llega igual a ambos. La no balanceada usa un conductor y la malla.
+:   **Uso:** tiradas largas siempre balanceadas (XLR o TRS). Ver [Señal analógica, conectores y niveles](#ref:1.5).
+
+Phantom power (P48)
+:   Alimentación de +48 V que la consola envía por los pines 2 y 3 del XLR para micrófonos de condensador y DI activas.
+:   **Uso:** activarla con el canal en silencio; no conectar ni desconectar con la alimentación activa para evitar golpes en el sistema.
+
+Caja directa (DI)
+:   Convierte una señal no balanceada de alta impedancia (instrumento, teclado) en señal balanceada de baja impedancia a nivel de micrófono. Puede ser pasiva (transformador) o activa.
+:   **Uso:** teclados, bajos y salidas de computador hacia el stagebox; el interruptor *ground lift* ayuda con zumbidos de tierra.
+
+Pad
+:   Atenuador fijo (−10, −20 dB) antes del preamplificador o en el micrófono para fuentes muy fuertes.
+
+Polaridad y fase
+:   Polaridad es la inversión de la señal (multiplicar por −1), igual en todas las frecuencias. Fase es la relación temporal entre dos señales, que varía con la frecuencia.
+:   **Uso:** el botón Ø de la consola invierte polaridad; para alinear dos micrófonos a distinta distancia se usa retardo.
+
+#### 1.12.2 Dinámica
+
+Compresor
+:   Reduce el rango dinámico: cuando la señal supera el umbral la atenúa según la relación (*ratio*). Parámetros: umbral, ratio, ataque, release (liberación), knee (curva de transición) y makeup (ganancia de compensación).
+:   **Uso:** mantener una voz estable en la mezcla; con ataque lento deja pasar el transitorio y da pegada, con ataque rápido lo controla.
+
+Limitador
+:   Compresor con relación muy alta (de 10:1 a infinito) y ataque muy rápido que impide superar un techo.
+:   **Uso:** proteger altavoces y transmisores; en mastering, fijar el techo de true peak.
+
+Compresión paralela
+:   Mezcla de la señal original con una copia muy comprimida. Sube los detalles suaves sin aplastar los transitorios.
+:   **Uso:** baterías y voces que necesitan cuerpo sin perder ataque.
+
+Compresión multibanda
+:   Divide la señal en bandas de frecuencia y comprime cada una por separado.
+:   **Uso:** controlar un grave que se dispara sin afectar las voces; en mastering, con cuidado.
+
+Expansor
+:   Lo contrario de un compresor: baja todavía más la señal que cae por debajo del umbral, aumentando el rango dinámico.
+
+Gate (puerta de ruido)
+:   Expansor extremo que cierra el canal cuando la señal cae por debajo del umbral. Parámetros: umbral, ataque, hold, release y rango.
+:   **Uso:** cortar el sangrado entre tambores de una batería; en vivo, con rango moderado para que no corte colas naturales.
+
+De-esser
+:   Compresor que actúa solo sobre la banda de sibilancias (aprox. 4–10 kHz) cuando estas superan el umbral.
+
+Sidechain (cadena lateral) y ducking
+:   El compresor o la puerta reaccionan a otra señal distinta a la que procesan. *Ducking* es bajar una señal cuando aparece otra.
+:   **Uso:** bajar la música cuando habla el locutor; hacer que el bajo ceda ante el bombo.
+
+Transient shaper
+:   Proceso que realza o suaviza el ataque y el sostenido de una señal sin depender de un umbral.
+
+#### 1.12.3 Ecualización y filtros
+
+Ecualizador paramétrico
+:   EQ con bandas de frecuencia, ganancia y ancho (Q) ajustables.
+:   **Uso:** cortes estrechos para resonancias; realces amplios y suaves para color.
+
+Q y ancho de banda
+:   Q es la frecuencia central dividida entre el ancho de banda a −3 dB. Q alto es estrecho (quirúrgico) y Q bajo es amplio (musical).
+
+Shelving (estantería)
+:   Banda que sube o baja todo lo que está por encima (agudos) o por debajo (graves) de una frecuencia.
+
+Filtro pasa-altos (HPF, low cut)
+:   Atenúa lo que está por debajo de la frecuencia de corte, con una pendiente en dB por octava (12, 18, 24…).
+:   **Uso:** quitar en cada canal la energía grave que no aporta: voces desde unos 80–120 Hz según la fuente.
+
+EQ gráfico
+:   Bandas fijas (por ejemplo 31 a 1/3 de octava) con faders de ganancia.
+:   **Uso:** ajustar monitores y sistemas; ya no es la herramienta principal de alineación.
+
+EQ dinámico
+:   Banda de EQ que solo actúa cuando la energía en su rango supera un umbral.
+:   **Uso:** controlar una resonancia que aparece en ciertas notas sin dejar la voz opaca el resto del tiempo.
+
+EQ de fase lineal
+:   EQ que no altera la relación de fase entre frecuencias, a costa de latencia y pre-eco. Se usa en mastering y en procesos de sistema.
+
+Notch
+:   Corte muy estrecho y profundo en una frecuencia, útil contra un tono o una realimentación puntual.
+
+#### 1.12.4 Efectos de tiempo y modulación
+
+Reverb
+:   Simula las reflexiones de un espacio. Parámetros clave: pre-delay (tiempo hasta la primera reflexión), decay o tiempo de reverberación, primeras reflexiones, densidad y amortiguación de agudos.
+:   **Uso:** pre-delay de 20–40 ms separa la voz de su reverb y mantiene inteligibilidad.
+
+Delay (eco)
+:   Repetición de la señal tras un tiempo. Parámetros: tiempo, realimentación (feedback) y filtros de las repeticiones. Puede sincronizarse al tempo; ver [calculadora de tempo](#/calc/tempo).
+
+Efecto Haas (precedencia)
+:   Con dos sonidos iguales separados menos de unos 30–40 ms, el oído los fusiona y localiza la fuente en el que llega primero.
+:   **Uso:** alinear torres de delay unos milisegundos detrás del sistema principal para que la imagen siga en el escenario.
+
+Chorus, flanger y phaser
+:   Modulaciones basadas en retardos cortos y variables (chorus, flanger) o en filtros pasa-todo (phaser) que crean desplazamientos de fase en movimiento.
+
+Filtro peine (comb filter)
+:   Patrón de picos y cancelaciones que aparece al sumar una señal con una copia retardada de sí misma.
+:   **Uso:** explica el sonido hueco de dos micrófonos a distinta distancia de una fuente o de un micrófono cerca de una superficie reflectante.
+
+Saturación
+:   Distorsión armónica suave, propia de cinta, válvulas o transformadores, que añade armónicos y densidad.
+
+Corrección de afinación (pitch correction)
+:   Proceso que lleva cada nota a la afinación más cercana de una escala, de forma natural o como efecto evidente.
+
+#### 1.12.5 Mezcla y ruteo
+
+Canal (channel strip)
+:   Ruta completa de una entrada en la consola: preamplificador, filtro, puerta, compresor, EQ, inserciones, envíos, panorama y fader.
+
+Bus y subgrupo
+:   Punto donde se suman varias señales. Un subgrupo suma canales (por ejemplo toda la batería) para procesarlos y controlarlos juntos.
+
+Auxiliar (envío) pre y post fader
+:   Envío independiente desde cada canal hacia un bus auxiliar. Pre fader no depende del fader principal; post fader sí lo sigue.
+:   **Uso:** monitores pre fader; envíos a reverb post fader para que el efecto siga el nivel del canal.
+
+VCA y DCA
+:   Control remoto de nivel de varios canales a la vez sin sumar su audio. El VCA mueve los niveles de los canales asignados; el audio sigue su ruta normal.
+:   **Uso:** bajar toda la banda de vientos con un fader sin cambiar los envíos post fader ni crear otra suma.
+
+Insert (envío y retorno)
+:   Punto de corte en un canal para sacar la señal a un procesador y regresarla en el mismo lugar de la ruta.
+
+Matriz
+:   Salidas que mezclan buses (no canales) con niveles independientes.
+:   **Uso:** alimentar fills, delays, grabación o transmisión con mezclas derivadas del master.
+
+Panorama y ley de panorama
+:   Ubicación de la señal entre izquierda y derecha. La ley de panorama define cuánto baja una señal al centro (−3 o −4,5 dB típicos) para que su nivel percibido se mantenga al moverla.
+
+Mid/Side (M/S)
+:   Representación estéreo como suma (centro, M = L + R) y diferencia (laterales, S = L − R). Permite procesar centro y ancho por separado.
+
+Stem
+:   Submezcla de un grupo de instrumentos exportada como archivo: batería, bajo, voces, efectos. Suma de stems = mezcla completa.
+
+Escena (snapshot)
+:   Memoria del estado de la consola. Puede recuperar todo o solo los parámetros incluidos en su alcance (*recall scope*).
+
+#### 1.12.6 Grabación y edición
+
+Toma y comping
+:   Cada grabación de una parte es una toma; comping es construir la versión final eligiendo los mejores fragmentos de varias tomas.
+
+Punch-in y punch-out
+:   Grabar solo un tramo de una pista ya grabada, entrando y saliendo de grabación en puntos definidos.
+
+Pre-roll
+:   Tiempo de reproducción antes del punto de grabación para que el músico entre a tiempo.
+
+Overdub
+:   Grabar una parte nueva escuchando las ya grabadas.
+
+Click (metrónomo)
+:   Pulso de referencia para grabar a tempo fijo; facilita la edición y el uso de loops y efectos sincronizados.
+
+Cuantización, groove y swing
+:   Cuantizar alinea notas o golpes a una cuadrícula; el groove aplica un patrón de desplazamientos; el swing retrasa las subdivisiones pares.
+
+Crossfade (fundido cruzado)
+:   Fundido entre el final de un clip y el inicio de otro para evitar clics en los cortes.
+
+Bounce, render y freeze
+:   Bounce o render convierte pistas con procesos en un archivo de audio; freeze hace lo mismo de forma temporal para ahorrar CPU sin perder la edición.
+
+Latencia de ida y vuelta (round-trip)
+:   Tiempo total desde que el sonido entra al convertidor hasta que sale procesado: conversión, buffer de entrada, proceso, buffer de salida y conversión.
+:   **Uso:** para grabar, buffer bajo (64–128 muestras); para mezclar, buffer alto.
+
+Monitoreo directo
+:   Escucha de la entrada desde la interfaz, antes del computador, sin la latencia del DAW.
+
+#### 1.12.7 Audio digital
+
+Frecuencia de muestreo
+:   Muestras por segundo (44,1, 48, 96 kHz). Define la frecuencia máxima representable, que es la mitad (frecuencia de Nyquist). Ver [Fundamentos de audio digital](#ref:1.3).
+
+Profundidad de bits
+:   Bits por muestra. Cada bit agrega unos 6 dB de rango dinámico teórico: 16 bits ≈ 96 dB, 24 bits ≈ 144 dB.
+
+Coma flotante de 32 bits
+:   Formato que permite representar niveles por encima de 0 dBFS dentro del archivo o del proceso sin recorte. El recorte ocurre al convertir a entero o en el convertidor.
+
+Dither
+:   Ruido de muy bajo nivel que se añade al reducir la profundidad de bits para convertir la distorsión de cuantización en un ruido uniforme.
+:   **Uso:** una sola vez, al final, cuando el máster pasa de 24 a 16 bits.
+
+Aliasing
+:   Frecuencias por encima de Nyquist que se reflejan como frecuencias falsas audibles. Se evita con filtros antialiasing y sobremuestreo en procesos no lineales.
+
+Reloj (word clock)
+:   Referencia que define el instante de cada muestra. En un sistema digital debe haber un solo maestro y el resto sigue a ese reloj.
+:   **Uso:** clics y chasquidos periódicos entre equipos suelen indicar dos relojes sin sincronizar.
+
+Jitter
+:   Variación temporal del instante de muestreo respecto al ideal. Degrada la conversión cuando ocurre en el convertidor.
+
+Conversión de frecuencia de muestreo (SRC)
+:   Cambio de frecuencia de muestreo por cálculo. Permite conectar equipos a 44,1 y 48 kHz o entregar en otra frecuencia.
+
+#### 1.12.8 Síntesis y muestreo
+
+Envolvente ADSR
+:   Forma en que un parámetro cambia en el tiempo al tocar una nota: Attack (subida), Decay (caída), Sustain (nivel sostenido) y Release (caída al soltar).
+
+Oscilador y LFO
+:   El oscilador genera la forma de onda base del sonido; el LFO es un oscilador lento que modula otros parámetros (vibrato, trémolo, filtros).
+
+Sample, loop y one-shot
+:   Un sample es un fragmento grabado; un loop se repite a tempo; un one-shot suena completo una vez al dispararlo.
+
+Capas de velocidad y round-robin
+:   Las capas de velocidad usan muestras distintas según la fuerza del golpe; el round-robin alterna varias muestras de la misma nota para evitar el efecto ametralladora.
+
+#### 1.12.9 Mastering y entrega
+
+Mastering
+:   Última etapa de producción: ecualización y dinámica finales, sonoridad, secuencia del álbum, metadatos y archivos de entrega.
+
+Secuenciación
+:   Orden de las pistas, silencios entre ellas, fundidos y nivel relativo entre canciones de un álbum.
+
+Normalización de sonoridad
+:   Ajuste de reproducción que hacen las plataformas para que todo suene con una sonoridad parecida. Ver [Mastering y entrega por destino](#ref:1.9).
+
+ISRC
+:   Código internacional que identifica cada grabación (cada pista). Lo asigna el sello o la distribuidora.
+
+UPC o EAN
+:   Código de barras que identifica el lanzamiento completo (sencillo, EP o álbum).
+
+DDP
+:   Formato estándar para enviar el máster de un CD a fábrica, con orden de pistas, ISRC y CD-Text. Ver [ficha DDP](#ref:14.5).
+
+Metadatos
+:   Datos incrustados en el archivo: título, artista, ISRC, carátula (ID3 en MP3, chunk bext en BWF, iXML en grabaciones de campo).
+
+#### 1.12.10 Sonido en vivo
+
+FOH (front of house)
+:   Posición de mezcla para el público, normalmente en el centro de la sala, y la mezcla que se hace allí.
+
+Monitores: wedge e IEM
+:   Wedge es el monitor de piso; IEM es el monitoreo en el oído (in-ear) inalámbrico o cableado.
+
+Realimentación (feedback)
+:   Bucle micrófono → sistema → micrófono que crece hasta pitar. Ver [Realimentación](#ref:1.8) y la fórmula de [ganancia acústica](#ref:13.17).
+:   **Uso:** antes del show se identifican y atenúan las primeras frecuencias que pitan (*ringing out*).
+
+Sistema principal, fills y delays
+:   El principal cubre la mayor parte del público; los fills cubren zonas que no alcanza (frontales, laterales) y los delays, zonas lejanas, retardados para llegar alineados con el principal.
+
+Stagebox (caja de escenario)
+:   Caja de entradas y salidas en el escenario conectada a la consola por cable multipar o por red digital.
+
+Snake (multipar)
+:   Cable con muchos pares balanceados entre escenario y FOH.
+
+Line check y soundcheck
+:   Line check verifica que cada entrada llega limpia y en el canal correcto; soundcheck ajusta sonido y monitores con los músicos.
+
+Input list
+:   Lista de entradas del show: canal, fuente, micrófono o DI, soporte y phantom. Ver [Riders y documentación](#ref:1.13).
+
+### 1.13 Riders, stage plot, input list y patch
+
+<!-- desc: Qué documento responde a qué pregunta, campos que conviene conservar, orientación del escenario y un patch de ejemplo listo para probar. -->
+
+El **rider técnico** dice qué necesita la producción; el **stage plot** muestra dónde va cada cosa; el **patch** traduce esas necesidades a puertos y canales reales; el **advance** es la conversación previa en la que artista, proveedor y recinto acuerdan cómo cumplirlo. Fecha cada versión acordada y anota las sustituciones aceptadas.
+
+#### 1.13.1 Documentos y campos
+
+| Documento | Campos que conviene conservar | Pregunta que responde |
+|---|---|---|
+| Ficha de producción | Artista, formato del show, fecha, revisión, contacto técnico, horarios de llegada, montaje, prueba, puertas, show y desmontaje | ¿Quién resuelve una duda y cuánto tiempo hay? |
+| Stage plot | Frente del escenario y perspectiva, músicos, risers, wedges, IEM, backline, tomas de corriente, stageboxes y unidades de medida | ¿Dónde va cada elemento? |
+| Input list | Canal, fuente, micrófono o DI, soporte, phantom requerido por el equipo, ubicación, observaciones y quién lo suministra | ¿Qué entra al sistema? |
+| Patch físico y digital | Etiqueta del cable, caja o stagebox, puerto físico, canal de consola, pista de grabación y, si aplica, canal de red | ¿Qué ruta sigue realmente la señal? |
+| Lista de salidas | Bus o matriz, conector, equipo receptor, mono o estéreo, usuario y posición | ¿Quién recibe qué señal? |
+| Backline y sustituciones | Cantidad, referencia pedida, prestación mínima, equivalente aceptado y quién lo trae | ¿Qué pone el artista y qué pone el alquiler? |
+| Plano técnico del recinto | Planta y elevación acotadas, accesos, público, FOH, recorridos y restricciones del recinto | ¿Cabe la propuesta y se puede operar? |
+| Plan de cambio y hoja de cues | Orden, hora o disparador, acción, responsable y condición de terminado | ¿Cuándo entra cada departamento? |
+
+#### 1.13.2 Orientación del escenario
+
+*Stage left* y *stage right* se nombran desde el artista mirando al público; desde FOH aparecen invertidos. *Downstage* es hacia el público y *upstage* hacia el fondo. Rotular en el dibujo dónde está el público y desde qué perspectiva se dibujó evita la mitad de las confusiones del montaje.
+
+#### 1.13.3 Patch de ejemplo
+
+Para un teclado estéreo y una voz:
+
+| Fuente | Caja de escenario | Canal de mezcla | Pista de grabación | Observación |
+|---|---|---|---|---|
+| Teclado L | SB-A 07 | 11 | 07 | DI izquierda; confirmar la salida L/Mono si el show cambia a mono |
+| Teclado R | SB-A 08 | 12 | 08 | DI derecha; enlazar canales solo después de verificar L y R |
+| Voz principal | SB-A 09 | 15 | 09 | Indicar el micrófono o la salida del receptor inalámbrico |
+
+**Cómo se usa.** Si el técnico dice «no llega el teclado derecho», la tabla permite probar SB-A 08, el canal 12 y la pista 08 por separado. Si el teclado llega al PA pero falta en la grabación, el problema está en el punto de toma o en el ruteo hacia la grabadora, no en el escenario.
+
+#### 1.13.4 Herramientas
+
+Stage plots e input lists: [Stageplot](https://stage-plot.app/) (web gratuita, guarda en el navegador; revisar la numeración después de mover instrumentos) y [Stage-Plan](https://www.stage-plan.com/). Flujo de señal: [diagrams.net](https://app.diagrams.net/), rotulando los dos extremos de cada enlace, el protocolo y la dirección. Más herramientas en [Producción de eventos: herramientas por tarea](#ref:10.6).
+
+### 1.14 Inalámbricos y RF de escenario
+
+<!-- desc: Coordinación de frecuencias, intermodulación, antenas y distribución, lectura RF y AF, y qué registrar en cada show. -->
+
+#### 1.14.1 Conceptos
+
+Banda de sintonía
+:   Rango de frecuencias que puede usar un modelo (por ejemplo una banda UHF identificada con una letra y número del fabricante). Dos equipos de la misma familia pueden venir en bandas distintas según el país.
+:   **Uso:** antes de comprar o alquilar, confirmar que la banda está permitida en Colombia y libre en la ciudad del evento.
+
+Intermodulación (IMD)
+:   Cuando dos o más transmisores conviven, sus frecuencias se mezclan y crean productos nuevos (los más problemáticos son los de tercer orden: 2f₁ − f₂ y 2f₂ − f₁). Si un producto cae sobre otro canal, aparecen ruidos y cortes.
+:   **Uso:** por eso las frecuencias no se eligen «separadas por igual»; se calculan con software de coordinación.
+
+Coordinación de frecuencias
+:   Escaneo del sitio, cálculo de un plan sin intermodulación y asignación a cada transmisor, con frecuencias de respaldo.
+:   **Herramientas:** Shure Wireless Workbench, Sennheiser WSM, y escáneres como RF Explorer.
+
+Lectura RF y lectura AF
+:   RF indica cuánta señal de radio llega al receptor; AF, si hay audio. RF alta sin AF suele ser un transmisor en silencio, con el mute activado o con ganancia baja; AF intermitente con RF baja es un problema de antena o distancia.
+
+Diversidad
+:   El receptor usa dos antenas y elige o combina la mejor señal, reduciendo cortes por cancelaciones.
+
+Distribución de antenas
+:   Divisor activo que alimenta varios receptores desde un par de antenas, evitando un bosque de antenas en el rack.
+
+Antenas direccionales
+:   Paddle (log-periódica) o helicoidal: más ganancia hacia el escenario y menos captación del resto de la sala.
+:   **Uso:** apuntar hacia la zona de actuación con línea de vista; nunca detrás de pantallas LED o estructuras metálicas.
+
+Potencia de transmisión y cable
+:   Más potencia no reemplaza una buena posición de antena. Cada metro de coaxial pierde señal: usar cable de baja pérdida y tiradas cortas.
+
+#### 1.14.2 Procedimiento en el show
+
+1. Escanear el sitio con todo apagado y luego con las pantallas LED, la iluminación y los equipos de video encendidos (generan ruido de RF).
+2. Coordinar e incluir frecuencias de respaldo; cargar el plan en todos los equipos.
+3. Probar cada canal caminando por el escenario y las zonas de uso, mirando RF y AF.
+4. Etiquetar transmisor y receptor con el mismo nombre y canal; pilas nuevas o cargadas en cada función.
+5. Durante el show, vigilar en el software o el receptor y tener a mano la frecuencia de respaldo.
+
+#### 1.14.3 Qué guardar
+
+Modelo y banda de cada equipo, escaneo del sitio con fecha y hora, plan de frecuencias y respaldos, posición de antenas y cualquier interferencia encontrada. El uso del espectro en Colombia lo regula la [Agencia Nacional del Espectro](https://www.ane.gov.co/): el escaneo muestra ocupación observada, la autorización se consulta en la regulación. Ver la ficha en [Normas para eventos en Colombia](#ref:12.13).
+
+### 1.15 Fallas frecuentes en eventos
+
+<!-- desc: Síntomas habituales en audio, RF, luces, video y archivos, el primer dato que separa las causas y qué anotar. -->
+
+Antes de cambiar cosas, buscar el dato que separa las causas posibles. Cada fila empieza por la pregunta que más rápido descarta caminos.
+
+| Síntoma | Primer dato que separa las causas | Qué anotar |
+|---|---|---|
+| Un músico se oye en sala pero no en su monitor | ¿El medidor del auxiliar recibe señal y la salida física corresponde a ese monitor? | Bus, punto pre/post fader, salida y destino |
+| El inalámbrico muestra RF pero la consola no recibe audio | ¿El receptor muestra actividad de audio (AF) además de RF? | Lectura RF, lectura AF, mute, nivel de salida y canal físico |
+| Una luminaria hace movimientos o colores incorrectos | ¿Coinciden el modo de canales del equipo, el perfil de la consola y la dirección inicial? | Universo, dirección, huella, firmware y revisión del perfil |
+| El proyector da imagen pero corta texto | ¿El patrón de prueba pierde los bordes antes o después del procesador? | Resolución de entrada y salida, relación de aspecto, escalado y overscan |
+| Sub y top juntos dan menos nivel cerca del cruce | ¿Cómo cambian magnitud y fase al medir cada vía y luego ambas desde el mismo punto? | Posición, referencia temporal, polaridad, filtros y curvas guardadas |
+| El WAV pasa el control pero el AAC distorsiona | ¿Qué true peak y qué sonido tiene el AAC decodificado en el pasaje afectado? | Codificador, bitrate, instante, pico y versión del máster |
+| El plano importado no coincide con el recinto | ¿Cuánto mide en el archivo una cota conocida, por ejemplo una plataforma de 2 m? | Unidad de origen, escala de importación, eje frontal y revisión |
+| El switch tiene enlace y el equipo responde, pero no llega audio de red | ¿El receptor está suscrito al flujo y el reloj PTP está sincronizado? | Suscripción, reloj maestro, dominio, multicast e IGMP; ver [Fallas de red AV](#ref:8.8) |
+| Zumbido que aparece al conectar un equipo | ¿Desaparece al levantar la tierra de señal en la DI o al usar una entrada balanceada? | Equipo, alimentación, tipo de conexión y punto donde se corta |
+| Clics periódicos entre equipos digitales | ¿Todos siguen al mismo reloj maestro y a la misma frecuencia de muestreo? | Maestro de reloj, frecuencia, fuente de sincronía de cada equipo |
+
+**Ficha para documentar una fuente o herramienta.** Nombre, tarea que resuelve, entradas necesarias, salida obtenida, límites de aplicación, edición o plan, enlace primario y fecha de consulta. Para una cifra, añadir unidad, método, intervalo de medición y si es máximo, objetivo, tolerancia o comportamiento observado.
 
 ---
 ## 2. ACÚSTICA, ELECTROACÚSTICA Y DISEÑO DE ALTAVOCES
 
 ### 2.1 Software de medición, calibración y análisis
+
+<!-- desc: REW, Smaart, Open Sound Meter, SysTune y otros programas para medir, calibrar y analizar sistemas y salas. -->
 
 | Nombre | SO | Licencia | Uso principal | Fortalezas | Debilidades | Alternativa |
 |---|---|---|---|---|---|---|
@@ -621,6 +1120,8 @@ Frecuencia LFO sincronizada: `Hz = BPM / 60 × (notas por negra)`.
 **Micrófonos de medición**: Behringer ECM8000, Dayton EMM-6, miniDSP UMIK-1/UMIK-2 (USB, con archivo de calibración), Earthworks M23/M30, Audix TM1, PCB/GRAS/Brüel & Kjær (laboratorio). **Siempre** usar el archivo de calibración del micrófono y calibrar el SPL con un calibrador (94 dB @ 1 kHz) cuando se necesite nivel absoluto.
 
 ### 2.2 Simulación acústica de recintos y predicción de sistemas
+
+<!-- desc: Programas de simulación de recintos y de predicción de line arrays y sistemas para vivo. -->
 
 #### 2.2.1 Acústica arquitectónica
 
@@ -653,6 +1154,8 @@ Frecuencia LFO sincronizada: `Hz = BPM / 60 × (notas por negra)`.
 
 ### 2.3 Diseño de altavoces, cajas y crossovers
 
+<!-- desc: WinISD, VituixCAD, Hornresp y otras herramientas para diseñar cajas y crossovers. -->
+
 | Nombre | SO | Licencia | Uso | Notas |
 |---|---|---|---|---|
 | **WinISD** | Win | Gratis | Cajas selladas, bass-reflex, pasa-banda | Clásico para subwoofers |
@@ -666,6 +1169,8 @@ Frecuencia LFO sincronizada: `Hz = BPM / 60 × (notas por negra)`.
 | **REW + miniDSP / DSP de amplificador** | Mac, Win | — | Implementación de crossovers activos | — |
 
 ### 2.4 Parámetros Thiele-Small (T/S)
+
+<!-- desc: Fs, Qts, Vas y demás parámetros del altavoz, y cómo se usan para diseñar cajas selladas y bass-reflex. -->
 
 | Parámetro | Significado | Unidad | Uso |
 |---|---|---|---|
@@ -695,6 +1200,8 @@ Frecuencia LFO sincronizada: `Hz = BPM / 60 × (notas por negra)`.
 
 ### 2.5 Crossovers (filtros divisores)
 
+<!-- desc: Butterworth y Linkwitz-Riley por orden, cálculo de componentes, L-pad y red Zobel. -->
+
 | Tipo | Pendiente | Suma en el cruce | Notas |
 |---|---|---|---|
 | Butterworth 1er orden | 6 dB/oct | Plana en magnitud y fase (en teoría) | Mucha superposición, estrés en tweeter |
@@ -714,6 +1221,8 @@ Frecuencia LFO sincronizada: `Hz = BPM / 60 × (notas por negra)`.
 - En la práctica, la impedancia real varía con la frecuencia: simular con mediciones (VituixCAD/XSim) en lugar de usar R nominal.
 
 ### 2.6 Acústica de salas
+
+<!-- desc: Tiempo de reverberación, Sabine y Eyring, modos de sala, parámetros ISO 3382 y criterios por uso. -->
 
 | Parámetro | Definición | Valores de referencia |
 |---|---|---|
@@ -739,6 +1248,8 @@ $$f=\frac c2\sqrt{\left(\frac{n_x}{L_x}\right)^{2}+\left(\frac{n_y}{L_y}\right)^
 
 ### 2.7 Control de ruido y aislamiento
 
+<!-- desc: Diferencia entre aislar y absorber, ley de masa, paredes dobles, puentes acústicos y flanqueo. -->
+
 | Concepto | Detalle |
 |---|---|
 | **Aislamiento ≠ absorción** | Aislar = impedir que el sonido pase (masa, hermeticidad, desacople). Absorber = reducir reflexiones dentro de la sala. Espuma/paneles **no aíslan**. |
@@ -755,6 +1266,8 @@ $$f=\frac c2\sqrt{\left(\frac{n_x}{L_x}\right)^{2}+\left(\frac{n_y}{L_y}\right)^
 | **Exposición ocupacional** | NIOSH: 85 dBA durante 8 h con intercambio de 3 dB (88 dBA = 4 h, 91 = 2 h, 94 = 1 h, 100 = 15 min). OSHA: 90 dBA/8 h con intercambio de 5 dB. En Colombia, la Res. 1792 de 1990 fija 85 dBA/8 h con intercambio de 5 dB (algunas compilaciones la consideran derogada por la Res. 2844 de 2007, guía GATI-HNIR, con criterio de 3 dB) y el ruido ambiental se rige por la **Res. 0627 de 2006**. Detalle en [Ruido ocupacional y escucha segura](#ref:12.5). |
 
 ### 2.8 Tratamiento acústico (diseño)
+
+<!-- desc: Absorbentes porosos, trampas de graves, resonadores y difusores: cómo elegir y dimensionar cada uno. -->
 
 | Elemento | Funcionamiento | Rango efectivo | Fórmula / regla |
 |---|---|---|---|
@@ -782,14 +1295,205 @@ $$f=\frac c2\sqrt{\left(\frac{n_x}{L_x}\right)^{2}+\left(\frac{n_y}{L_y}\right)^
 
 **Flujo de tratamiento de un home studio**: (1) medir con REW (respuesta, cascada, RT60); (2) ubicar monitores y posición de escucha (triángulo equilátero, ~38 % de la longitud de sala como punto de partida, monitores alejados de paredes o pegados con compensación); (3) trampas de graves en esquinas; (4) puntos de primera reflexión (espejo) en laterales y techo; (5) pared trasera: absorción gruesa o difusión según distancia; (6) re-medir; (7) EQ/corrección solo al final.
 
-### 2.9 Glosario acústico rápido
+### 2.9 Glosario acústico
 
-**Longitud de onda** λ = c/f (20 Hz = 17,15 m · 100 Hz = 3,43 m · 1 kHz = 34,3 cm · 10 kHz = 3,43 cm) · **Campo cercano / lejano** · **Campo directo / reverberante** · **Distancia crítica** (donde directo = reverberante: Dc ≈ 0,057·√(Q·V/RT60)) · **Directividad Q / DI** (DI = 10·log Q) · **Ángulo de cobertura** (−6 dB) · **Respuesta polar** · **Lóbulos laterales** · **Power compression** · **Distorsión armónica** · **Respuesta impulsiva** · **ETC** (Energy Time Curve) · **Cascada / waterfall** · **Psicoacústica** (curvas isofónicas ISO 226, enmascaramiento, bandas críticas/Bark/ERB, fones y sonios: +10 dB ≈ el doble de sonoridad percibida).
+<!-- desc: Ondas y campos sonoros, acústica de salas, aislamiento, altavoces y psicoacústica, con significado y uso de cada término. -->
+
+Términos de acústica física, de salas, aislamiento, altavoces y percepción. Las fórmulas completas están en [Acústica arquitectónica](#ref:13.13) y [Ondas y acústica física](#ref:13.7).
+
+#### 2.9.1 Ondas y campos sonoros
+
+Longitud de onda (λ)
+:   Distancia que recorre una onda en un ciclo: \(\lambda = c/f\). A 343 m/s, 20 Hz ≈ 17,15 m; 100 Hz ≈ 3,43 m; 1 kHz ≈ 34,3 cm; 10 kHz ≈ 3,4 cm.
+:   **Uso:** decide si un objeto o un tratamiento afecta una frecuencia: un panel de 5 cm casi no actúa en graves porque es muy pequeño frente a su longitud de onda.
+
+Ley del inverso del cuadrado
+:   En campo libre, el nivel de una fuente puntual cae 6 dB cada vez que se duplica la distancia; el de una fuente lineal ideal, 3 dB.
+
+Campo cercano y campo lejano
+:   Cerca de una fuente o de un arreglo, el nivel no sigue todavía la ley del inverso del cuadrado y la respuesta cambia con la posición. En campo lejano la fuente se comporta como un punto.
+:   **Uso:** medir altavoces a suficiente distancia o con técnicas específicas de campo cercano.
+
+Campo directo y campo reverberante
+:   El directo llega sin reflejarse y baja con la distancia; el reverberante es la suma de reflexiones y es casi uniforme en la sala.
+
+Distancia crítica
+:   Distancia a la que el campo directo y el reverberante tienen el mismo nivel: \(D_c \approx 0{,}057\sqrt{QV/T_{60}}\).
+:   **Uso:** más allá de la distancia crítica, un micrófono capta más sala que fuente y la inteligibilidad del sistema baja.
+
+Difracción
+:   Una onda rodea obstáculos y atraviesa aberturas cuando su longitud de onda es grande comparada con ellos. Por eso los graves «doblan esquinas».
+
+Refracción
+:   Desviación del sonido al atravesar capas de aire con distinta temperatura o viento. En exteriores cambia el alcance de un sistema a lo largo del día.
+
+Absorción del aire
+:   Pérdida adicional de agudos a gran distancia, que depende de humedad y temperatura.
+:   **Uso:** en delays lejanos de un festival se compensa con ecualización en agudos.
+
+#### 2.9.2 Acústica de salas
+
+Tiempo de reverberación (T60, RT60)
+:   Tiempo que tarda el sonido en caer 60 dB tras apagarse la fuente. Se estima a partir de caídas de 20 o 30 dB (T20, T30). Ver [calculadora RT60](#/calc/rt60).
+
+EDT (early decay time)
+:   Tiempo de reverberación calculado con los primeros 10 dB de caída. Se relaciona con la reverberación percibida.
+
+Claridad (C80, C50)
+:   Relación entre la energía que llega en los primeros 80 ms (música) o 50 ms (palabra) y la que llega después.
+
+Definición (D50)
+:   Porcentaje de la energía total que llega en los primeros 50 ms; se relaciona con la inteligibilidad de la palabra.
+
+STI (índice de transmisión del habla)
+:   Índice de 0 a 1 que estima la inteligibilidad considerando reverberación y ruido. Muy usado en sistemas de evacuación por voz.
+
+Modos propios (ondas estacionarias)
+:   Resonancias de una sala entre superficies paralelas, que crean zonas con mucho y poco grave. Ver [calculadora de modos](#/calc/modos).
+
+Frecuencia de Schroeder
+:   Frontera aproximada por debajo de la cual dominan modos aislados y por encima un campo más difuso: \(f_s \approx 2000\sqrt{T_{60}/V}\).
+
+SBIR
+:   Interferencia entre el sonido directo de un altavoz y su reflexión en la pared cercana, que produce cancelaciones en graves.
+:   **Uso:** mover el altavoz respecto a la pared cambia la frecuencia de la cancelación.
+
+Eco flotante (flutter echo)
+:   Repeticiones rápidas entre dos superficies paralelas reflectantes. Se corrige con absorción o difusión en una de ellas.
+
+Coeficiente de absorción (α) y NRC
+:   α es la fracción de energía que absorbe un material en cada banda (0 a 1). El NRC es el promedio de 250, 500, 1000 y 2000 Hz y no describe los graves.
+
+Difusor
+:   Superficie que reparte las reflexiones en muchas direcciones sin absorber, para evitar ecos sin secar la sala.
+
+Trampa de graves
+:   Absorbente para bajas frecuencias: poroso de gran espesor en esquinas o resonador (membrana o Helmholtz) sintonizado.
+
+#### 2.9.3 Aislamiento
+
+Aislamiento y acondicionamiento
+:   Aislar es impedir que el sonido pase entre recintos (masa, hermeticidad, desacople). Acondicionar es controlar cómo suena dentro (absorción, difusión). Una espuma acústica acondiciona pero casi no aísla.
+
+Índice de reducción (R, TL) y STC/Rw
+:   R o TL es la pérdida de transmisión de un elemento por banda. STC (norma ASTM) y Rw (ISO 717-1) son un número único que la resume.
+
+Ley de masa
+:   Para una pared simple, el aislamiento sube unos 6 dB al duplicar la masa por unidad de área o la frecuencia. Ver la fórmula en [Aislamiento](#ref:13.14).
+
+Frecuencia de coincidencia
+:   Frecuencia donde la onda de flexión de la pared coincide con la del aire y el aislamiento cae de forma marcada.
+
+Masa-resorte-masa
+:   Pared doble con cámara de aire. Aísla mucho más que una simple de igual masa por encima de su frecuencia de resonancia.
+
+Transmisión por flanqueo
+:   Sonido que rodea la pared principal a través de techos, pisos, ductos o estructuras comunes.
+:   **Uso:** explica por qué una pared muy buena no rinde si la losa o el cielo raso conectan ambos recintos.
+
+Curvas NC y NR
+:   Curvas de ruido de fondo admisible por bandas de octava para recintos según su uso (estudios, aulas, oficinas).
+
+#### 2.9.4 Altavoces y medición
+
+Sensibilidad
+:   Nivel que produce un altavoz con 1 W (o 2,83 V) a 1 m. Cada 3 dB más de sensibilidad equivalen a duplicar la potencia del amplificador.
+
+Directividad (Q y DI)
+:   Q compara la intensidad en el eje con la de una fuente omnidireccional de igual potencia. DI = 10·log Q.
+
+Ángulo de cobertura
+:   Ángulo entre los puntos donde el nivel cae 6 dB respecto al eje, en horizontal y vertical.
+
+Respuesta polar
+:   Gráfico del nivel de un altavoz o micrófono según la dirección, para cada frecuencia o banda.
+
+Lóbulos
+:   Zonas de radiación fuera del haz principal que aparecen en arreglos y en cruces entre vías.
+
+Power compression
+:   Pérdida de sensibilidad cuando la bobina se calienta a potencia alta; el altavoz entrega menos nivel del calculado.
+
+Distorsión armónica total (THD)
+:   Energía de los armónicos que no estaban en la señal original, como porcentaje o en dB.
+
+Respuesta al impulso
+:   Salida de un sistema ante un impulso ideal. Contiene toda la información de respuesta en frecuencia y fase y permite obtener RT, C80 o ETC.
+
+Función de transferencia
+:   Comparación entre la salida medida y la señal de referencia (magnitud, fase y coherencia). Es la base de Smaart y Open Sound Meter.
+
+Coherencia
+:   Indicador de 0 a 1 de cuánto de la medición está relacionado linealmente con la referencia. Coherencia baja indica ruido, reverberación o medición poco fiable.
+
+ETC (energy time curve)
+:   Envolvente de la energía de la respuesta al impulso en el tiempo; muestra reflexiones y su nivel.
+
+Cascada (waterfall)
+:   Representación de cómo decae cada frecuencia con el tiempo. Revela resonancias y modos.
+
+#### 2.9.5 Psicoacústica
+
+Curvas isofónicas
+:   Curvas de igual sonoridad percibida (ISO 226). El oído es menos sensible en graves y agudos a niveles bajos.
+
+Fon y sonio
+:   El fon es el nivel en dB de un tono de 1 kHz igual de sonoro; el sonio es una escala proporcional: +10 fon ≈ el doble de sonoridad percibida.
+
+Enmascaramiento
+:   Un sonido fuerte vuelve inaudibles otros cercanos en frecuencia o en tiempo. Es la base de los códecs con pérdida.
+
+Bandas críticas (Bark, ERB)
+:   Anchos de banda en que el oído integra la energía. Dos sonidos dentro de la misma banda crítica se enmascaran más.
+
+Localización (ITD e ILD)
+:   El oído ubica fuentes por diferencias de tiempo (graves) y de nivel (agudos) entre ambos oídos, y por el filtrado del pabellón auricular.
+
+Efecto de precedencia
+:   Se localiza la fuente en el primer frente de onda que llega, aunque reflexiones o refuerzos posteriores sean algo más fuertes. Ver [efecto Haas](#ref:1.12).
+
+### 2.10 Medición de dos canales y protocolo de medición
+
+<!-- desc: Función de transferencia, referencia temporal, coherencia y promedios; protocolo para medir sistemas y altavoces de forma repetible. -->
+
+#### 2.10.1 Cómo funciona
+
+Una medición de dos canales compara la señal que sale del procesador (**referencia**) con la que capta el micrófono (**medición**). El cociente entre ambas, frecuencia por frecuencia, es la **función de transferencia**: muestra cómo el sistema (altavoz más sala) modifica la señal, sin importar qué música o ruido se use como estímulo. Es la base de Smaart, Open Sound Meter y la medición de transferencia de REW.
+
+| Elemento | Qué es | Error frecuente |
+|---|---|---|
+| Magnitud | Diferencia de nivel entre medición y referencia por frecuencia | Compararla sin promediar o con poca coherencia |
+| Fase | Diferencia temporal entre ambas, expresada en grados por frecuencia | Leerla sin compensar el retardo de vuelo: la fase «enrolla» y no se entiende |
+| Referencia temporal (delay finder) | Retardo entre la referencia y la llegada al micrófono, que se compensa antes de leer la fase | Cambiar de posición del micrófono y conservar la compensación anterior |
+| Coherencia | De 0 a 1: cuánto de lo medido está relacionado linealmente con la referencia | Confiar en frecuencias con coherencia baja (ruido, reverberación, reflexiones tardías) |
+| Promedios | Número de mediciones que se combinan para estabilizar la lectura | Muy pocos promedios en sala ruidosa; demasiados en un sistema que se está ajustando |
+| Ventana y resolución | FFT de varias longitudes para tener buena resolución en graves y respuesta rápida en agudos | Juzgar los graves con una ventana corta |
+
+#### 2.10.2 Protocolo de medición
+
+1. **Antes de medir:** anotar sistema, procesador, versión de preset, micrófono de medición y su calibración, interfaz y frecuencia de muestreo.
+2. **Lazo de referencia:** la referencia sale del mismo punto que alimenta al sistema (o por loopback de la interfaz). Medir primero el lazo eléctrico: debe dar línea plana y coherencia 1.
+3. **Nivel de excitación:** suficiente para superar el ruido de fondo por al menos 10–15 dB en la banda de interés, sin forzar el sistema.
+4. **Ruido de fondo:** medir el ruido con el sistema en silencio y guardarlo.
+5. **Posiciones:** marcar en el plano la posición y altura del micrófono; usar varias posiciones por zona y no ecualizar por una sola.
+6. **Referencia temporal:** buscar el retardo en cada posición y anotarlo; para comparar dos vías, mantener la misma referencia temporal.
+7. **Repetibilidad:** repetir una medición tras unos minutos; si cambia más que el ajuste que se piensa hacer, el problema está en la medición.
+8. **Guardar:** cada traza con nombre que incluya posición, vía y fecha. Comparar después con la predicción del software de simulación.
+
+#### 2.10.3 Caso típico: caída cerca del cruce
+
+Una caída entre sub y top puede estar en una de las vías, en la suma de ambas o en una medición poco fiable. Medir el sub solo, el top solo y luego ambos desde el mismo punto, con la misma referencia temporal. Si cada vía por separado está bien pero la suma cae, las fases no coinciden en el cruce: se corrige con retardo o polaridad, no con ecualización. Si la coherencia es baja en esa zona, primero mejorar la medición.
+
+#### 2.10.4 Nivel máximo y especificaciones de altavoces
+
+La norma [AES75](https://aes.org/standards/AES75/) define un método para medir el nivel máximo lineal de un altavoz con una señal de prueba que imita contenido real (M-Noise). Una cifra de «SPL máximo» sin método, distancia, banda y criterio de compresión no permite comparar cajas de distintos fabricantes. Ver también [Normas de electroacústica](#ref:12.9).
 
 ---
 ## 3. VIDEO, PANTALLAS LED, PROYECCIÓN E INTERFACES DE IMAGEN
 
 ### 3.1 Interfaces de video físicas
+
+<!-- desc: HDMI, DisplayPort, SDI, interfaces heredadas, extensores y fibra. -->
 
 #### 3.1.1 HDMI
 
@@ -869,6 +1573,8 @@ $$f=\frac c2\sqrt{\left(\frac{n_x}{L_x}\right)^{2}+\left(\frac{n_y}{L_y}\right)^
 
 ### 3.2 Pantallas LED — guía completa
 
+<!-- desc: Pixel pitch, brillo, refresco, escaneo, arquitectura de procesadores y distancias de visión de pantallas LED. -->
+
 #### 3.2.1 Pixel pitch
 - **Pitch** = distancia en mm entre centros de píxeles adyacentes. Menor pitch = más resolución, más caro, menor distancia de visión.
 - **Distancia mínima de visión** ≈ pitch (mm) × 1 m · **Distancia óptima** ≈ pitch × 2–3 m · **Distancia "retina"** ≈ pitch × 3,44 m.
@@ -934,8 +1640,9 @@ Gabinete 500×500 P2.9 típico: máx. ≈ 150–200 W, promedio ≈ 50–70 W (v
 
 ---
 
-### 3.3 Proyección (NUEVO)
+### 3.3 Proyección
 
+<!-- desc: Lúmenes, relación de tiro, iluminancia en pantalla, lens shift y tecnologías de proyección. -->
 | Concepto | Fórmula / valor |
 |---|---|
 | **Lúmenes ANSI** | Brillo del proyector; comparar solo ANSI/ISO 21118 |
@@ -950,6 +1657,8 @@ Gabinete 500×500 P2.9 típico: máx. ≈ 150–200 W, promedio ≈ 50–70 W (v
 ---
 
 ### 3.4 Software de edición, color, VFX, video en vivo y mapping
+
+<!-- desc: Edición, color, efectos visuales, video en vivo y mapping: de DaVinci Resolve a Resolume y TouchDesigner. -->
 
 | Nombre | SO | Licencia | Uso | Notas |
 |---|---|---|---|---|
@@ -979,6 +1688,8 @@ Gabinete 500×500 P2.9 típico: máx. ≈ 150–200 W, promedio ≈ 50–70 W (v
 ---
 
 ### 3.5 Contenedores, códecs y ciencia del color
+
+<!-- desc: Contenedores, códecs de edición y de entrega, espacios de color y señal, con enlace a las fichas de formatos. -->
 
 Fichas completas de cada formato: [contenedores](#ref:14.6), [códecs de edición](#ref:14.7), [códecs de entrega](#ref:14.8) y [RAW de cámara](#ref:14.9).
 
@@ -1035,10 +1746,168 @@ Fichas completas de cada formato: [contenedores](#ref:14.6), [códecs de edició
 
 **Recomendaciones de bitrate (H.264, referencia YouTube)**: 1080p30 ≈ 8 Mbps · 1080p60 ≈ 12 Mbps · 4K30 ≈ 35–45 Mbps · 4K60 ≈ 53–68 Mbps. Streaming en vivo 1080p60 ≈ 6–9 Mbps (con suficiente subida: ≥ 1,5× el bitrate).
 
+### 3.6 Cadena de señal de video y diagnóstico
+
+<!-- desc: Fuente, escalador, procesador y pantalla; EDID, HDCP, rango de color, submuestreo, sincronía y presupuesto de píxeles de un procesador LED. -->
+
+#### 3.6.1 La cadena y dónde probar
+
+Una señal de video típica pasa por **fuente → (matriz o switcher) → escalador o procesador → extensor → pantalla, proyector o procesador LED → gabinetes**. Para diagnosticar, se inyecta un **patrón de prueba** (rejilla, barras, bordes con texto) en distintos puntos: si el defecto aparece antes de cierto equipo, el problema no está después.
+
+#### 3.6.2 Incompatibilidades frecuentes
+
+| Tema | Qué es | Síntoma típico | Cómo probarlo |
+|---|---|---|---|
+| EDID | Datos con los que una pantalla le dice a la fuente qué resoluciones y formatos acepta | La fuente envía una resolución que el destino no admite, o cambia de resolución al conectar otro equipo | Fijar el EDID con un gestor o emulador en la entrada; anotar el EDID usado |
+| HDCP | Protección contra copia negociada entre fuente y destino | Pantalla negra o aviso de protección al pasar por splitters, capturadoras o extensores | Probar la fuente directa al destino; revisar la versión de HDCP de cada equipo del camino |
+| Rango completo y limitado | RGB 0–255 (completo) o 16–235 (limitado, típico de video) | Negros grises y lavados, o negros aplastados sin detalle | Patrón de rampa o *pluge*; igualar el ajuste en fuente y destino |
+| Submuestreo de croma | 4:4:4, 4:2:2 o 4:2:0: cuánta información de color se conserva | Texto pequeño de color borroso o con halos | Patrón de texto de colores; preferir 4:4:4 para computadores y gráficos |
+| Profundidad de color | 8, 10 o 12 bits por componente | Bandas en degradados | Patrón de degradado; revisar el modo de salida de la fuente |
+| Overscan y escalado | La pantalla recorta o amplía la imagen | Se pierden los bordes, los subtítulos quedan fuera | Patrón con marcas de borde; desactivar overscan («Just scan», «1:1») |
+| Frecuencia de cuadro | 23,98, 25, 29,97, 50, 59,94, 60 Hz | Saltos, tirones o parpadeo en cámara | Igualar la frecuencia en toda la cadena y con la iluminación |
+
+#### 3.6.3 Sincronía
+
+Genlock
+:   Referencia de sincronía (*black burst* o *tri-level*) que hace que cámaras, mezcladores y procesadores generen sus cuadros al mismo tiempo.
+:   **Uso:** mezclas entre cámaras sin saltos y pantallas LED sin cortes horizontales al filmarlas.
+
+Sincronizador de cuadro (frame sync)
+:   Guarda y reemite cuadros para alinear una fuente que no sigue la referencia. Añade al menos un cuadro de retardo.
+
+Timecode
+:   Etiqueta de tiempo (horas:minutos:segundos:cuadros) que identifica cada cuadro; sirve para sincronizar grabaciones y disparar cues, no para sincronizar el reloj de muestras.
+
+Sincronía labial (lip sync)
+:   Desfase entre imagen y sonido. Cada escalador, procesador y pantalla agrega retardo al video; el audio se retrasa para igualarlo.
+:   **Uso:** medir con un clip de destello y pitido, y compensar en la consola o el procesador de audio.
+
+#### 3.6.4 Presupuesto de píxeles de un procesador LED
+
+Cada puerto de un procesador o tarjeta emisora maneja un número máximo de píxeles (unos 650 000 por puerto Gigabit a 60 Hz y 8 bits en muchas plataformas; varía con la frecuencia de refresco y la profundidad de bits). La resolución de la pantalla se calcula desde los gabinetes (ver la fórmula en [Control, redes y fabricación](#ref:13.20)); luego se reparte por puertos según cómo se encadenan los gabinetes.
+
+Ejemplo: 12 × 6 gabinetes de 128 × 128 píxeles dan 1536 × 768 = 1 179 648 píxeles. Con un límite de 650 000 por puerto se necesitan al menos dos puertos, y cada cadena debe quedar por debajo del límite en el modo elegido. Confirmar siempre la cifra en la hoja del procesador para la frecuencia y profundidad de bits del show.
+
+### 3.7 Video sobre IP, contribución y control de cámaras
+
+<!-- desc: NMOS IS-04 e IS-05, redundancia SMPTE ST 2022-7, SRT frente a RIST, y control PTZ con VISCA. -->
+
+#### 3.7.1 Producción IP: NMOS
+
+En producción con ST 2110 o AES67, los flujos viajan por la red, pero alguien tiene que saber qué equipos existen y conectarlos. Las especificaciones **NMOS** de AMWA resuelven eso de forma abierta:
+
+| Especificación | Qué hace | Ejemplo |
+|---|---|---|
+| IS-04 | Registro y descubrimiento: cada equipo publica sus emisores (*senders*) y receptores (*receivers*) | El panel de control ve que hay una cámara con dos salidas de video y una de audio |
+| IS-05 | Gestión de conexiones: indica a un receptor a qué emisor suscribirse | Conectar la salida 1 de la cámara a la entrada 3 del mezclador sin tocar cables |
+| IS-08 | Mapeo de canales de audio dentro de los flujos | Elegir qué canales de un flujo de 16 llegan a cada entrada |
+
+Referencia: [AMWA NMOS](https://specs.amwa.tv/is-05/latest/Overview/).
+
+#### 3.7.2 Redundancia: SMPTE ST 2022-7
+
+El emisor envía el mismo flujo RTP por dos redes independientes. El receptor reconstruye la señal tomando cada paquete de la red que lo entregue: si falla un camino, la imagen o el audio siguen sin corte. Requiere caminos realmente independientes (switches, fuentes de alimentación y cables distintos) y que la diferencia de llegada entre ambos esté dentro de lo que tolera el receptor.
+
+#### 3.7.3 Contribución por Internet: SRT y RIST
+
+| | SRT | RIST |
+|---|---|---|
+| Origen | Haivision, hoy código abierto (SRT Alliance) | Especificación de la Video Services Forum (RIST Forum) |
+| Cómo protege | Retransmisión de paquetes perdidos con búfer de latencia configurable; cifrado AES | Retransmisión (ARQ) sobre RTP, con perfiles Simple, Main y Advanced; cifrado en Main |
+| Cuándo pensarlo | Envío desde OBS, vMix o codificadores a plataformas y estudios | Contribución entre emisoras y equipos de broadcast que ya usan RTP |
+| Qué anotar | Latencia configurada, pérdida observada, ancho de banda y extremos (caller, listener) | Perfil, búfer, pérdida y extremos |
+
+En ambos, el búfer de latencia debe ser varias veces mayor que el tiempo de ida y vuelta de la red para que dé tiempo a recuperar paquetes.
+
+#### 3.7.4 Control de cámaras PTZ: VISCA
+
+VISCA es el protocolo de control de Sony para cámaras PTZ (paneo, inclinación, zoom, enfoque y presets), adoptado por muchos fabricantes. Viaja por RS-232/RS-422 o, en **VISCA over IP**, por UDP (puerto 52381 habitual). En el diagrama se separan tres caminos: **control** (VISCA, NDI o la app del fabricante), **video** (SDI, HDMI, NDI o SRT) y **alimentación** (fuente o PoE). Confirmar en el manual de cada modelo qué variante y puerto admite.
+
+### 3.8 Glosario de video y pantallas
+
+<!-- desc: Resolución, cuadros, color, compresión, pantallas LED y proyección, con significado y uso de cada término. -->
+
+#### 3.8.1 Imagen y señal
+
+Resolución
+:   Número de píxeles en ancho por alto (1920 × 1080, 3840 × 2160). La resolución útil de una pantalla LED la fija su número de módulos, no el contenido.
+
+Frecuencia de cuadro (fps)
+:   Imágenes por segundo. 23,976 y 24 en cine; 25 y 50 en sistemas PAL; 29,97, 30, 59,94 y 60 en sistemas NTSC y en Colombia.
+
+Entrelazado y progresivo
+:   Progresivo (p) dibuja el cuadro completo; entrelazado (i) alterna líneas pares e impares. 1080i50 son 25 cuadros por segundo en 50 campos.
+
+Relación de aspecto
+:   Proporción entre ancho y alto: 16:9 en video, 4:3 en proyección antigua, 32:9 o formatos libres en pantallas LED.
+
+Espacio de color
+:   Conjunto de colores representables: Rec.709 (HD), Rec.2020 (UHD y HDR), DCI-P3 (cine), sRGB (computadores).
+
+HDR (alto rango dinámico)
+:   Video con más rango entre negros y altas luces; se transmite con curvas PQ (HDR10, Dolby Vision) o HLG (broadcast).
+
+Submuestreo de croma
+:   Reducción de la información de color: 4:4:4 la conserva completa; 4:2:2 la reduce a la mitad en horizontal; 4:2:0 a un cuarto. Ver [Cadena de señal de video](#ref:3.6).
+
+Bitrate
+:   Datos por segundo del video comprimido (Mb/s). Más bitrate no siempre es más calidad: depende del códec.
+
+GOP
+:   Grupo de imágenes entre dos cuadros completos (I). GOP largo comprime más pero es más pesado para editar; intra-frame (cada cuadro es I) edita con fluidez.
+
+#### 3.8.2 Pantallas LED
+
+Pixel pitch
+:   Distancia entre centros de píxeles en milímetros (P2,6, P3,9). Define resolución y distancia mínima de visión. Ver [Pantallas LED](#ref:3.2).
+
+Gabinete y módulo
+:   El módulo es la placa de LED; el gabinete agrupa módulos con su tarjeta receptora y fuente, y es la unidad que se monta y se cablea.
+
+Tarjeta emisora y receptora
+:   La emisora (en el procesador) convierte la señal de video en datos por Ethernet; cada gabinete tiene una receptora que muestra su parte de la imagen.
+
+Mapeo (mapping)
+:   Configuración que indica al procesador qué parte de la imagen va a cada gabinete y en qué orden están cableados.
+
+Frecuencia de refresco
+:   Veces por segundo que los LED se actualizan (≥ 3840 Hz para cámara). Distinta de la frecuencia de cuadro del contenido.
+
+Escaneo (scan)
+:   Cuántas filas de LED comparten el controlador (1/8, 1/16…). Escaneos bajos dan más brillo y suavidad en cámara.
+
+Nits (cd/m²)
+:   Unidad de luminancia. Interior 800–1500 nits; exterior a pleno sol 4500 nits o más.
+
+Calibración
+:   Ajuste de brillo y color por módulo o por píxel para que toda la pantalla sea uniforme.
+
+Moiré
+:   Patrón de interferencia que aparece al filmar una pantalla LED cuando la rejilla de píxeles choca con la del sensor de la cámara. Se reduce cambiando distancia, enfoque o ángulo.
+
+#### 3.8.3 Proyección
+
+Relación de tiro
+:   Distancia de proyección dividida entre el ancho de la imagen. Un lente 1,5:1 da 2 m de ancho a 3 m.
+
+Lumens ANSI
+:   Flujo luminoso del proyector según un método normalizado. Lo que importa en sala es la iluminancia sobre la pantalla y el contraste con la luz ambiente.
+
+Lens shift y keystone
+:   El lens shift desplaza la imagen moviendo el lente, sin perder resolución; el keystone la corrige digitalmente y sí la degrada.
+
+Blending y warping
+:   Blending funde los bordes de varios proyectores en una sola imagen; warping la deforma para ajustarse a superficies curvas o irregulares (mapping).
+
+Ganancia de pantalla
+:   Cuánto refleja la superficie hacia el frente comparada con una referencia blanca mate. Más ganancia, más brillo al centro y menos ángulo de visión.
+
 ---
 ## 4. ILUMINACIÓN ESCÉNICA, SHOW CONTROL, ENERGÍA ELÉCTRICA Y RIGGING
 
 ### 4.1 Software de control de iluminación
+
+<!-- desc: Consolas en software y visualizadores 3D para programar iluminación. -->
 
 | Nombre | SO | Licencia | Salida sin hardware | Fortalezas | Debilidades |
 |---|---|---|---|---|---|
@@ -1067,6 +1936,8 @@ Fichas completas de cada formato: [contenedores](#ref:14.6), [códecs de edició
 
 ### 4.2 Protocolos de iluminación y sincronización
 
+<!-- desc: DMX512-A, RDM, Art-Net, sACN, RDMnet, timecode y otros protocolos de control y sincronía. -->
+
 | Protocolo | Capa / medio | Datos | Velocidad / límites | Puerto / detalles |
 |---|---|---|---|---|
 | **DMX512-A** (ANSI E1.11) | RS-485 diferencial, par trenzado 120 Ω | 512 canales (slots) de 8 bit por universo | 250 kbps; ~44 actualizaciones/s con 512 canales; máx. 32 cargas unitarias por segmento; ~300 m como guía | Break ≥ 92 µs (TX), MAB ≥ 12 µs, start code 0x00. **Terminador de 120 Ω** entre Data+ y Data− en el último equipo. No hacer "Y": usar splitter optoaislado |
@@ -1082,10 +1953,11 @@ Fichas completas de cada formato: [contenedores](#ref:14.6), [códecs de edició
 | **PSN / BlackTrax / Stage Precision** | IP | Tracking de posición | — | Seguimiento automático de artistas |
 | **CITP** | IP | Intercambio de miniaturas/medios entre consolas y servidores | — | — |
 
-**Nodo Art-Net/sACN → DMX (DIY)**: microcontrolador (ESP32/ESP32-S3) + PHY Ethernet (W5500 por SPI, o LAN8720 por RMII en ESP32 clásico) + transceptor RS-485. Con MCU a 3,3 V usar **MAX3485 / SP3485 / THVD1450** (3,3 V) o, si se usa MAX485 a 5 V, adaptar el nivel de la salida RO hacia el pin RX del MCU. Generar el break de DMX con el UART (cambio de baudrate o librerías como `esp_dmx`). Añadir aislamiento (ISO3082/ADM2587E) en entornos de escenario.
+**Nodo Art-Net/sACN → DMX (DIY)**: microcontrolador (ESP32/ESP32-S3) + Ethernet por una de dos vías: **W5500 por SPI** (chip que integra MAC, PHY y la pila TCP/IP por hardware; sirve para ESP32-S3, que no tiene MAC Ethernet) o **PHY LAN8720 por RMII** conectado a la MAC interna del ESP32 clásico; más un transceptor RS-485. Con MCU a 3,3 V usar **MAX3485 / SP3485 / THVD1450** (3,3 V) o, si se usa MAX485 a 5 V, adaptar el nivel de la salida RO hacia el pin RX del MCU. Generar el break de DMX con el UART (cambio de baudrate o librerías como `esp_dmx`). Añadir aislamiento (ISO3082/ADM2587E) en entornos de escenario.
 
-### 4.3 Luminarias y fotometría (NUEVO)
+### 4.3 Luminarias y fotometría
 
+<!-- desc: Tipos de luminarias, sus usos y conceptos de fotometría. -->
 | Tipo | Uso |
 |---|---|
 | **PAR LED** | Bañado general, wash de color |
@@ -1114,6 +1986,8 @@ Fichas completas de cada formato: [contenedores](#ref:14.6), [códecs de edició
 | **Curvas de dimmer** | Lineal, cuadrática, S-curve; frecuencia PWM alta para cámara |
 
 ### 4.4 Conectores, cableado y energía para eventos
+
+<!-- desc: Conectores de señal y de energía, cálculo de cargas y tensiones y normativa eléctrica en Colombia. -->
 
 #### 4.4.1 Señal
 - **XLR-5 es el estándar DMX**; XLR-3 es común en equipos económicos. Adaptadores 3↔5 pines: pines 1-2-3 directos.
@@ -1171,8 +2045,9 @@ Fichas completas de cada formato: [contenedores](#ref:14.6), [códecs de edició
 #### 4.4.5 Calibres AWG ↔ mm² (cobre) y capacidad de corriente
 Ver tabla completa en **11.5** (incluye resistencia por km y ampacidad a 60/75/90 °C según NEC/NTC 2050).
 
-### 4.5 Rigging básico (NUEVO, orientativo)
+### 4.5 Rigging básico
 
+<!-- desc: Conceptos de rigging, cargas y equipos de elevación, solo como referencia para personal certificado. -->
 > El rigging debe ser ejecutado por personal certificado. Esta sección es solo de referencia conceptual.
 
 | Concepto | Detalle |
@@ -1187,10 +2062,148 @@ Ver tabla completa en **11.5** (incluye resistencia por km y ampacidad a 60/75/9
 | **Ground support / torres** | Bases, outriggers, contrapesos, viento (descolgar pantallas LED y lonas con vientos fuertes; el fabricante indica velocidad máxima) |
 | **Andamio multidireccional** | Requiere cálculo estructural, arriostramiento y anclaje; las cargas colgadas de sistemas de sonido/LED deben verificarse con el fabricante del andamio |
 
+### 4.6 RDM, Art-Net, sACN y perfiles de luminarias en la práctica
+
+<!-- desc: Descubrimiento y lectura con RDM, mensajes Art-Net (ArtPoll, ArtDmx, ArtSync), prioridad y sincronía en sACN, y perfiles GDTF y escenas MVR. -->
+
+#### 4.6.1 RDM (ANSI E1.20)
+
+RDM agrega comunicación de ida y vuelta sobre el mismo cable DMX: la consola puede encontrar equipos, leer su estado y cambiar su configuración sin subir a la estructura.
+
+| Concepto | Qué es | Ejemplo |
+|---|---|---|
+| UID | Identificador único de cada equipo RDM (fabricante + número de serie) | 4C55:0001A2F3 |
+| Descubrimiento | La consola busca qué UID hay en la línea | Aparecen 12 cabezas móviles en el universo 3 |
+| PID | Parámetro que se consulta o se cambia | DMX_START_ADDRESS, DMX_PERSONALITY (modo), DEVICE_LABEL, LAMP_HOURS, SENSOR_VALUE |
+| GET y SET | Leer o escribir un parámetro | GET de temperatura; SET de dirección inicial 101 |
+| NACK | Respuesta negativa con motivo | El equipo no admite ese PID o el valor está fuera de rango |
+
+**Requisitos del recorrido.** Todo lo que está en la línea debe dejar pasar RDM en ambos sentidos: splitters y nodos «RDM compatibles», terminación de 120 Ω al final y sin equipos que solo repitan DMX en un sentido. Si los canales responden pero RDM no descubre la luminaria, sospechar primero de un splitter o nodo sin RDM.
+
+**RDMnet (ANSI E1.33)** lleva esas funciones a la red IP: un *broker* centraliza los mensajes, los *gateways* traducen a líneas RDM físicas y LLRP permite encontrar equipos aunque no tengan una IP válida.
+
+#### 4.6.2 Art-Net
+
+| Mensaje | Para qué sirve |
+|---|---|
+| ArtPoll y ArtPollReply | Descubrimiento: la consola pregunta y cada nodo responde con su nombre, IP y puertos |
+| ArtDmx | Transporta un universo DMX (512 canales) |
+| ArtSync | Indica a todos los nodos que muestren a la vez los universos recibidos, evitando que una pantalla de píxeles se actualice por partes |
+| ArtAddress | Cambia remotamente nombre y universo de un nodo |
+| ArtTodRequest, ArtRdm | Transportan RDM a través de Art-Net |
+
+**Numeración de universos.** Art-Net usa *net*, *subnet* y *universe* (15 bits en total) y algunos programas cuentan desde 0 y otros desde 1. Anotar en la hoja del show el universo tal como lo muestra cada programa para evitar el error de «uno corrido».
+
+Referencia: [especificación Art-Net](https://art-net.org.uk/downloads/art-net.pdf).
+
+#### 4.6.3 sACN (ANSI E1.31)
+
+sACN transmite universos por multicast (un grupo por universo) o unicast. Cada fuente tiene un **nombre** y una **prioridad** de 0 a 200 (100 por defecto): si dos consolas envían el mismo universo, el receptor toma la de mayor prioridad; si empatan, el comportamiento lo define el receptor (muchos combinan por HTP). Incluye un mecanismo de **sincronización** de universos y detecta la **pérdida de fuente** (tras unos 2,5 s sin datos) para pasar a la siguiente o mantener el último estado, según el equipo.
+
+**Escenarios a probar antes del show:** una sola consola; consola principal y de respaldo con prioridades distintas; desconexión de la principal y recuperación.
+
+#### 4.6.4 Perfiles GDTF y escenas MVR
+
+GDTF
+:   Archivo abierto que describe una luminaria: modos de canales, geometría, ruedas de color y gobos, y modelo 3D. Lo publica el fabricante en [GDTF Share](https://gdtf-share.com/).
+:   **Uso:** la misma descripción sirve en la consola, el visualizador y el CAD; comprobar siempre fabricante, revisión del perfil y modo frente a la tabla DMX del manual.
+
+MVR
+:   Archivo de escena que lleva posiciones, direccionamiento, capas y los GDTF de los equipos, para pasar un diseño entre CAD (Vectorworks), consola y visualizador.
+:   **Uso:** dos luminarias iguales con posición y dirección distintas viajan en el MVR sin redefinir el equipo. Al importar, comprobar unidades, orientación, modos y conteo de equipos.
+
+Ver las fichas en [Datos de equipos y escenas](#ref:14.11) y el directorio [Open Fixture Library](https://open-fixture-library.org/).
+
+### 4.7 Glosario de iluminación y show control
+
+<!-- desc: Control DMX, programación de consolas, luminarias, fotometría y energía, con significado y uso de cada término. -->
+
+#### 4.7.1 Control
+
+Universo
+:   Paquete de 512 canales DMX. Cada línea física DMX transporta un universo.
+
+Dirección inicial y huella
+:   La dirección es el primer canal que ocupa un equipo; la huella (*footprint*), cuántos canales usa en el modo elegido. Una luminaria de 16 canales en la dirección 101 ocupa 101–116.
+
+Modo (personalidad)
+:   Configuración de canales de una luminaria: modos cortos (menos canales, menos funciones) o extendidos (más resolución, más control).
+
+8 y 16 bits
+:   Un canal da 256 pasos. Pan y tilt usan dos canales (grueso y fino) para 65 536 pasos y movimientos suaves.
+
+HTP y LTP
+:   HTP (*highest takes precedence*): manda el valor más alto entre varias fuentes, típico de intensidad. LTP (*latest takes precedence*): manda el último cambio, típico de color y posición.
+
+Patch
+:   Asignación en la consola de cada equipo a su tipo, modo, universo y dirección.
+
+Nodo
+:   Equipo que convierte Art-Net o sACN en líneas DMX físicas.
+
+Splitter (distribuidor DMX)
+:   Repite una línea DMX en varias salidas aisladas. No es lo mismo que una «Y» de cable, que nunca debe usarse.
+
+Terminador
+:   Resistencia de 120 Ω en el último equipo de la línea para evitar reflexiones. Ver [pinout DMX](#/pin/1).
+
+#### 4.7.2 Programación
+
+Cue y cuelist
+:   Un cue es un estado guardado de la iluminación; la cuelist es la secuencia de cues que se ejecuta con GO, con tiempos de entrada, salida y espera.
+
+Preset y paleta
+:   Valores guardados de color, posición o gobo que se usan al construir cues. Si se modifica la paleta, cambian todos los cues que la usan.
+
+Efecto (FX)
+:   Movimiento o cambio automático (círculo, pulso, arco iris) aplicado a un grupo.
+
+Tracking
+:   Modo en que los valores no cambiados se mantienen de un cue al siguiente. Facilita editar, pero exige cuidado al insertar cues.
+
+Timecode (LTC, MTC)
+:   Señal de tiempo que dispara cues sincronizados con música o video. Ver [Protocolos de iluminación y sincronización](#ref:4.2).
+
+#### 4.7.3 Luminarias y fotometría
+
+Wash, spot, beam y profile
+:   Wash: luz amplia y suave. Spot y profile: haz definido con gobos y cuchillas. Beam: haz muy cerrado e intenso para efectos aéreos.
+
+Temperatura de color (CCT)
+:   Tono de la luz blanca en kelvin: 3200 K cálida (tungsteno), 5600 K fría (luz día).
+
+CRI y TLCI
+:   Fidelidad de color de una fuente frente a una referencia. TLCI está pensado para cámaras de televisión; valores de 90 o más son adecuados para transmisión.
+
+Ángulo de haz y de campo
+:   Haz: donde la intensidad cae al 50 % del centro. Campo: donde cae al 10 %.
+
+Lux y candela
+:   El lux mide la luz que llega a una superficie; la candela, la intensidad en una dirección. Con fuente puntual, \(E = I/d^{2}\).
+
+Parpadeo (flicker)
+:   Variación de la luz visible en cámara cuando el PWM de los LED o el obturador no coinciden. Se corrige con frecuencias PWM altas o modos «cámara».
+
+#### 4.7.4 Energía
+
+Fase, neutro y tierra
+:   La fase lleva la corriente, el neutro la regresa y la tierra protege a las personas. Nunca se interrumpe la tierra ni se usan adaptadores que la eliminen.
+
+Distribución trifásica y balance de fases
+:   Repartir las cargas entre las tres fases para que ninguna se sobrecargue y el neutro no conduzca de más. Ver [Conectores, cableado y energía](#ref:4.4).
+
+Corriente de arranque (inrush)
+:   Pico de corriente al encender fuentes conmutadas; muchas luminarias LED a la vez pueden disparar el breaker. Se encienden por grupos.
+
+Factor de potencia
+:   Relación entre potencia activa (W) y aparente (VA). La hoja de consumos debe incluir ambas para dimensionar cables y generadores.
+
 ---
 ## 5. ELECTRÓNICA, SIMULACIÓN DE CIRCUITOS, PCB Y SISTEMAS EMBEBIDOS
 
 ### 5.1 Software de simulación de circuitos
+
+<!-- desc: LTspice, QSPICE, ngspice, Multisim y otros simuladores de circuitos. -->
 
 | Nombre | SO | Licencia | Uso | Fortalezas | Debilidades |
 |---|---|---|---|---|---|
@@ -1210,6 +2223,8 @@ Ver tabla completa en **11.5** (incluye resistencia por km y ampacidad a 60/75/9
 | **Qucs-S** | Mac, Win, Lin | OSS | Simulación con ngspice/Xyce, RF | — | — |
 
 ### 5.2 Diseño de PCB y esquemas (EDA)
+
+<!-- desc: KiCad, EasyEDA, Altium y otras herramientas para esquemas y diseño de PCB. -->
 
 | Nombre | SO | Licencia | Notas |
 |---|---|---|---|
@@ -1235,6 +2250,8 @@ Ver tabla completa en **11.5** (incluye resistencia por km y ampacidad a 60/75/9
 
 ### 5.3 Protocolos de comunicación digital (bajo nivel)
 
+<!-- desc: UART, I²C, SPI, RS-485, CAN e I²S: líneas, velocidades, distancias y topologías. -->
+
 | Protocolo | Líneas | Tipo | Velocidad típica | Distancia | Topología | Notas |
 |---|---|---|---|---|---|---|
 | **UART (TTL)** | TX, RX, GND | Asíncrono | 9600–115 200 baud (hasta Mbps) | < 1 m | Punto a punto | Formato 8N1; niveles 3,3 V o 5 V; TX↔RX cruzados |
@@ -1250,10 +2267,12 @@ Ver tabla completa en **11.5** (incluye resistencia por km y ampacidad a 60/75/9
 | **JTAG** | TCK, TMS, TDI, TDO (+ TRST) | Depuración / boundary scan | MHz | Corto | Cadena | ESP32 (JTAG integrado vía USB en S3/C3/C6) |
 | **MIDI** | UART 31 250 baud optoacoplado | Asíncrono | 31,25 kbps | 15 m | Punto a punto (THRU) | Ver 1.11.6 |
 | **USB** | D+/D− (+ SuperSpeed) | Diferencial | Ver 5.4 | 5 m (2.0) | Estrella con hubs | — |
-| **Ethernet para MCUs** | SPI (W5500, ENC28J60) o RMII (LAN8720) | — | 10/100 Mbps | 100 m | — | W5500 tiene pila TCP/IP en hardware (8 sockets) |
+| **Ethernet para MCUs** | SPI (W5500, ENC28J60) o RMII (LAN8720) | — | 10/100 Mbps | 100 m | — | Dos arquitecturas: MCU → SPI → W5500 (MAC, PHY y pila TCP/IP por hardware, 8 sockets) o MCU con MAC Ethernet propia → RMII → PHY externo (LAN8720). ENC28J60 integra MAC y PHY sin pila TCP/IP |
 | **Modbus RTU / TCP** | RS-485 / Ethernet | Protocolo de aplicación | — | — | Maestro-esclavo | Industrial |
 
 ### 5.4 Buses de periféricos, almacenamiento y conectividad
+
+<!-- desc: USB, Thunderbolt, buses internos, almacenamiento e interfaces inalámbricas. -->
 
 #### 5.4.1 USB
 
@@ -1328,6 +2347,8 @@ Ver tabla completa en **11.5** (incluye resistencia por km y ampacidad a 60/75/9
 
 ### 5.5 Plataformas embebidas
 
+<!-- desc: Familias ESP32, Arduino, Raspberry Pi y otras plataformas, con sus capacidades. -->
+
 | Plataforma | Núcleo / reloj | Conectividad | Fortalezas | Cuidados |
 |---|---|---|---|---|
 | **ESP32 (clásico)** | 2× Xtensa LX6 @ 240 MHz | Wi-Fi 4, BT Classic + BLE, Ethernet MAC (RMII) | Barato, enorme comunidad, I²S, DAC 8 bit | GPIO34–39 solo entrada; ADC2 no usable con Wi-Fi activo; pines de arranque (strapping) GPIO0, 2, 5, 12, 15 |
@@ -1353,6 +2374,8 @@ Ver tabla completa en **11.5** (incluye resistencia por km y ampacidad a 60/75/9
 
 ### 5.6 Componentes y conceptos clave
 
+<!-- desc: Resistencias, condensadores, inductores, diodos, transistores y reguladores, con criterios de selección. -->
+
 | Componente | Claves |
 |---|---|
 | **Resistencias** | Código de colores (negro 0, café 1, rojo 2, naranja 3, amarillo 4, verde 5, azul 6, violeta 7, gris 8, blanco 9; oro ±5 % / ×0,1, plata ±10 % / ×0,01). SMD: 3 dígitos (103 = 10 kΩ), 4 dígitos (1002 = 10 kΩ), **EIA-96** (01C = 10 kΩ). Series E12/E24/E96. Potencia: tamaños 0402 (1/16 W), 0603 (1/10 W), 0805 (1/8 W), 1206 (1/4 W) |
@@ -1372,10 +2395,92 @@ Ver tabla completa en **11.5** (incluye resistencia por km y ampacidad a 60/75/9
 | **Impedancia AC** | Z = √(R² + (XL − Xc)²); fasores; potencia activa/reactiva/aparente |
 | **Niveles lógicos** | 3,3 V vs 5 V: el ESP32 **no es tolerante a 5 V**. Usar divisores, conversores bidireccionales (BSS138/TXS0108) o buffers (74AHCT125 para 3,3→5 V) |
 
+### 5.7 Audio serial: I²S, TDM y PDM
+
+<!-- desc: Señales, tramas y relojes de I²S, TDM y PDM, cálculo del reloj de bits y por qué un micrófono PDM no entrega PCM directamente. -->
+
+#### 5.7.1 Comparación
+
+| Interfaz | Líneas | Qué transporta | Reloj de bits (BCLK) | Uso típico |
+|---|---|---|---|---|
+| I²S | BCLK, LRCLK (WS), SD (datos) y a veces MCLK | 2 canales PCM por trama (izquierdo y derecho) | \(f_s \times 2 \times\) bits por ranura | Códecs, DAC y ADC de audio, ESP32, Raspberry Pi |
+| TDM | BCLK, FSYNC (pulso de trama), datos | Varias ranuras (4, 8, 16) de PCM en la misma línea | \(f_s \times\) ranuras \(\times\) bits por ranura | Convertidores multicanal, DSP, arreglos de micrófonos |
+| PDM | CLK y DATA | Flujo de 1 bit a alta frecuencia (modulación delta-sigma), no PCM | 1–3,2 MHz típicos | Micrófonos MEMS digitales |
+
+#### 5.7.2 Trama y reloj
+
+En I²S, **LRCLK** cambia de estado en cada mitad de trama (izquierda y derecha) a la frecuencia de muestreo, y el dato se lee en un flanco de **BCLK**, con el bit más significativo un ciclo después del cambio de LRCLK. Otras variantes alinean el dato a la izquierda o a la derecha de la ranura: el modo debe coincidir en emisor y receptor.
+
+Ejemplo TDM: 8 ranuras de 32 bits a 48 kHz dan \(48\,000 \times 8 \times 32 = 12{,}288\ \text{MHz}\) de BCLK. Si el convertidor solo usa 24 bits útiles, la ranura sigue midiendo 32: el reloj lo fijan las ranuras físicas, no los bits útiles. Documentar flanco de captura, alineación del dato y formato que espera cada convertidor. Fórmula en [Control, redes y fabricación](#ref:13.20).
+
+**MCLK** (reloj maestro) suele ser 256 o 512 veces \(f_s\) (12,288 MHz a 48 kHz) y alimenta los moduladores del convertidor; no todos los chips lo necesitan.
+
+#### 5.7.3 Por qué PDM no es PCM
+
+Un micrófono PDM entrega un bit por ciclo de reloj: la densidad de unos representa la amplitud. Para obtener muestras PCM hay que **filtrar y diezmar** (filtro pasa-bajos y reducción de frecuencia, por ejemplo de 3,072 MHz a 48 kHz con factor 64). Algunos microcontroladores (ESP32, nRF52, STM32 con DFSDM) lo hacen por hardware; si no, se requiere un códec o un filtro en software. Por eso un micrófono PDM conectado a la entrada de datos I²S no produce audio utilizable.
+
+Referencia: [Analog Devices, interfaz de micrófonos PDM](https://www.analog.com/en/resources/faqs/faq_can_digital_microphone_pdm_output_be_interface.html).
+
+### 5.8 Instrumentación y medición de circuitos
+
+<!-- desc: Qué mide el multímetro, el osciloscopio y el analizador lógico; métricas de convertidores (THD+N, SINAD, ENOB) y cómo leer una hoja de datos. -->
+
+#### 5.8.1 Instrumentos
+
+| Instrumento | Qué entrega | Cuándo usarlo | Error frecuente |
+|---|---|---|---|
+| Multímetro | Valores en reposo o promedio: tensión DC y AC (RMS), corriente, resistencia, continuidad | Alimentaciones, continuidad de cables, resistencias | Medir AC no senoidal con un equipo que no es *true RMS*; medir corriente con las puntas en el borne de tensión |
+| Osciloscopio | Tensión en el tiempo: forma de onda, amplitud, frecuencia, flancos, ruido | Señales analógicas, rizado de fuentes, tiempos de flancos, buses lentos | Sonda en 1× con ancho de banda bajo; pinza de tierra larga que agrega oscilaciones; tierra del osciloscopio a un punto que no es tierra |
+| Analizador lógico | Estados digitales (0 y 1) de muchas líneas y su decodificación (I²C, SPI, UART, I²S) | Depurar protocolos y temporización entre señales | Frecuencia de muestreo menor a 4–10 veces la del bus; umbral lógico incorrecto (1,8, 3,3 o 5 V) |
+| Analizador de audio o interfaz con software | Respuesta en frecuencia, THD+N, ruido, diafonía | Preamplificadores, convertidores, amplificadores | Medir sin carga correcta o sin filtro de banda (20 Hz–20 kHz) declarado |
+
+#### 5.8.2 Métricas de convertidores y amplificadores
+
+THD+N
+:   Energía de armónicos más ruido respecto a la señal, en % o dB. Siempre con frecuencia, nivel y ancho de banda de medición.
+
+SINAD
+:   Relación entre la señal y todo lo demás (ruido y distorsión), en dB. Medidos en la misma banda, equivale a THD+N en dB con el signo cambiado.
+
+ENOB (bits efectivos)
+:   Resolución real de un convertidor deducida de su SINAD: \(ENOB \approx (SINAD - 1{,}76)/6{,}02\). Un ADC de 24 bits con 110 dB de SINAD rinde unos 18 bits efectivos.
+
+Rango dinámico
+:   Diferencia entre el máximo sin recorte y el ruido, medida con una señal a −60 dBFS para que la distorsión no cuente.
+
+Diafonía (crosstalk)
+:   Señal de un canal que aparece en otro, en dB por debajo del nivel original.
+
+Referencia: [Analog Devices MT-003](https://www.analog.com/media/en/training-seminars/tutorials/MT-003.pdf).
+
+#### 5.8.3 Cómo leer una hoja de datos
+
+- **Máximos absolutos**: valores que no se deben superar nunca, ni siquiera un instante. No son condiciones de trabajo.
+- **Condiciones de operación recomendadas**: el rango donde el fabricante garantiza el comportamiento.
+- **Características eléctricas**: valores típicos y garantizados (mín. y máx.) bajo condiciones de ensayo concretas; comparar dos chips solo con las mismas condiciones.
+- **Curvas típicas**: orientan, no garantizan.
+- **Notas de aplicación y layout recomendado**: desacople, plano de tierra y ubicación de componentes críticos.
+
+#### 5.8.4 Alimentación y retorno
+
+Desacople
+:   Condensadores cerca de cada pin de alimentación (100 nF cerámico más uno mayor por rail) que entregan corriente rápida y filtran ruido.
+
+Dominios aislados
+:   Separar alimentación y tierra analógica y digital o aislar etapas (optoacopladores, aisladores digitales, convertidores aislados) cuando hay grandes corrientes o equipos lejanos, como en un nodo DMX.
+
+Caída en reguladores
+:   Un regulador lineal disipa \((V_{in} - V_{out}) \times I\). De 12 V a 3,3 V con 300 mA son unos 2,6 W de calor: conviene un regulador conmutado.
+
+Consumo por estado
+:   Medir el consumo en reposo, en funcionamiento y en picos (Wi-Fi al transmitir) para dimensionar la fuente y la batería.
+
 ---
 ## 6. CAD, PLANOS TÉCNICOS, MODELADO 3D Y FABRICACIÓN DIGITAL
 
 ### 6.1 CAD 2D, planos técnicos y BIM
+
+<!-- desc: AutoCAD, Vectorworks, LibreCAD, BIM y otras herramientas de planos técnicos. -->
 
 | Nombre | SO | Licencia | Uso | Notas |
 |---|---|---|---|---|
@@ -1397,6 +2502,8 @@ Ver tabla completa en **11.5** (incluye resistencia por km y ampacidad a 60/75/9
 
 ### 6.2 CAD paramétrico 3D (ingeniería, piezas, gabinetes, mecánica)
 
+<!-- desc: Fusion, Onshape, FreeCAD, SolidWorks y el modelado paramétrico de piezas y gabinetes. -->
+
 **Conceptos**: árbol de historial (features), **bocetos con restricciones** geométricas (coincidente, paralelo, tangente) y dimensionales, **parámetros/variables** (tablas de diseño, configuraciones), ensamblajes con uniones (joints/mates), **tolerancias y ajustes** (ISO 286: H7/g6 ajuste deslizante, H7/p6 apriete), chapa metálica (factor K), planos 2D derivados.
 
 | Nombre | SO | Licencia | Fortalezas | Debilidades |
@@ -1416,6 +2523,8 @@ Ver tabla completa en **11.5** (incluye resistencia por km y ampacidad a 60/75/9
 
 ### 6.3 Modelado 3D no paramétrico (mallas, render, escultura)
 
+<!-- desc: Blender, SketchUp, Cinema 4D y otros programas de modelado por mallas y render. -->
+
 | Nombre | SO | Licencia | Uso |
 |---|---|---|---|
 | **Blender** | Mac, Win, Lin | OSS | Modelado, animación, rig, render **Cycles** (trazado de rayos) y **EEVEE** (tiempo real), escultura, geometry nodes, VFX, edición de video |
@@ -1432,6 +2541,8 @@ Ver tabla completa en **11.5** (incluye resistencia por km y ampacidad a 60/75/9
 | **Photogrammetry** (RealityScan, Polycam, Meshroom) | Varios | Freemium / OSS | Escanear objetos a 3D |
 
 ### 6.4 Slicers, impresión 3D, CAM, CNC y corte láser
+
+<!-- desc: Slicers, materiales de impresión 3D, CAM, corte láser, CNC y G-code básico. -->
 
 #### 6.4.1 Slicers
 
@@ -1494,6 +2605,8 @@ Ver tabla completa en **11.5** (incluye resistencia por km y ampacidad a 60/75/9
 
 ### 6.5 Formatos de archivo 2D, 3D y manufactura
 
+<!-- desc: STEP, IGES, DXF, STL, 3MF, Gerber y demás formatos de intercambio y fabricación. -->
+
 | Formato | Tipo | Notas |
 |---|---|---|
 | **STEP (.step/.stp)** | Sólido B-rep exacto (ISO 10303) | **Estándar universal de intercambio CAD**; AP203/AP214/AP242 |
@@ -1520,10 +2633,88 @@ Ver tabla completa en **11.5** (incluye resistencia por km y ampacidad a 60/75/9
 | **.bgcode** | G-code binario (Prusa) | Más compacto |
 | **Gerber / Excellon / ODB++ / IPC-2581** | Fabricación de PCB | Ver 5.2 |
 
+### 6.6 Tarimas, escenarios modulares y planos de evento
+
+<!-- desc: Vistas que documenta un plano de evento, errores que cada una descubre, un ejercicio de tarima modular y herramientas para dibujarla. -->
+
+#### 6.6.1 Vistas y archivos
+
+| Vista o archivo | Qué documenta | Error que permite descubrir |
+|---|---|---|
+| Planta acotada | Ancho, profundidad, origen de coordenadas, módulos, artistas, escaleras, equipos y circulación | Un monitor invade una escalera, o dos proveedores usaron orígenes distintos |
+| Elevación frontal | Alturas de piso, tarima, pantallas, escenografía y posición relativa del PA | Una pantalla queda oculta detrás de un músico o de la escenografía |
+| Corte lateral | Línea de visión del público sentado o de pie y posición de pantallas y obstáculos | La primera fila pierde la franja inferior de los subtítulos |
+| Despiece | Referencia y cantidad de módulos y accesorios, sistema y sustituciones pendientes | El modelo dibuja una pieza que el proveedor no tiene |
+| Plano de conexiones | Recorridos, extremos, tipos de señal y puntos de conexión | La longitud prevista termina en el borde de la tarima y nunca llega al rack |
+| Archivo de intercambio | Unidades, escala, capas, ejes, revisión y al menos una cota de control | Una importación en pulgadas se lee como milímetros |
+
+#### 6.6.2 Ejercicio: tarima modular
+
+Una superficie libre de 8 × 6 m tiene 48 m². Con módulos de 2 × 1 m, orientados con el lado de 2 m paralelo al frente, caben cuatro a lo ancho y seis en profundidad: **24 módulos de superficie**. Después se dibuja un riser sobre la planta y se representa también en elevación.
+
+El inventario de patas, escaleras, barandas y uniones depende del sistema elegido. La división de áreas resuelve la geometría; la capacidad de carga y la aprobación del montaje requieren la documentación del fabricante y una revisión técnica propia. Referencias: [sistemas modulares Prolyte StageDex](https://www.prolyte.com/products/stagedex) y [ANSI E1.21 sobre estructuras temporales](https://tsp.esta.org/tsp/documents/docs/ANSI%20E1.21-2023.pdf).
+
+#### 6.6.3 Herramientas
+
+| Necesidad | Herramienta | Qué comprobar |
+|---|---|---|
+| Explorar una tarima plana o escalonada por módulos | [StageDeck 3D](https://stagedeck.com/en/build/) | Es el configurador de un fabricante: confirmar dimensiones y referencias contra el sistema realmente disponible |
+| Modelar en 3D un recinto o un riser para estudiar | [SketchUp Free](https://help.sketchup.com/es/admin/sketchup-free) | Gratis solo para uso personal no comercial; medir cada componente importado de 3D Warehouse |
+| Planta, elevación y documentación técnica | [Vectorworks Spotlight](https://app-help.vectorworks.net/2026/eng/VW2026_Guide/EventDesign1/Designing_events.htm) | Un solo modelo genera todas las vistas; herramientas de plataformas y geometrías a medida |
+| Documentar sistemas de suspensión | [Braceworks](https://app-help.vectorworks.net/2026/spa/VW2026_Guide/Braceworks/Concept_Braceworks_structural_analysis.htm) | Analiza lo modelado dentro de su alcance; el resultado depende de los datos del fabricante y las condiciones reales |
+| Distribución de salón, mesas y público | [Cvent Event Diagramming](https://www.socialtables.com/product/floor-plan-app/) | El plano operativo debe distinguir accesos, producción y circulación |
+| Previsualizar luces y escenografía | [Capture](https://www.capture.se/Products/Capture/Overview) | Revisar la escena desde FOH, primera fila y laterales |
+
+### 6.7 Tolerancias, kerf y piezas fabricables
+
+<!-- desc: Tolerancias y ajustes, acumulación de cotas, compensación de kerf y cupones de prueba, y cómo preparar un panel de rack o una PCB para fabricar. -->
+
+#### 6.7.1 Tolerancias y ajustes
+
+Tolerancia
+:   Variación admisible de una medida: 50 ± 0,1 mm admite piezas entre 49,9 y 50,1 mm.
+
+Ajuste
+:   Relación entre un agujero y un eje (o una ranura y una pestaña): con juego (entra libre), de transición o de apriete (a presión).
+:   **Uso:** en impresión 3D, un agujero para un tornillo M3 suele dibujarse de 3,2–3,4 mm según la impresora; se ajusta con una pieza de prueba.
+
+Cota de referencia (datum)
+:   Origen desde el que se miden las demás cotas. Acotar todo desde un mismo origen evita que los errores se sumen.
+
+Acumulación de tolerancias
+:   En una cadena de cotas, el peor caso suma los valores absolutos de cada tolerancia: tres piezas de ±0,2 mm pueden sumar ±0,6 mm. La combinación estadística (raíz de la suma de cuadrados) requiere hipótesis adicionales. Fórmula en [Control, redes y fabricación](#ref:13.20).
+
+#### 6.7.2 Kerf y compensación
+
+El **kerf** es el material que se lleva el corte (láser 0,1–0,3 mm; fresa: su diámetro; chorro de agua alrededor de 1 mm). Si no se compensa, los contornos exteriores salen más pequeños y los agujeros más grandes. El CAM compensa desplazando la trayectoria medio kerf hacia afuera en contornos y hacia adentro en agujeros.
+
+**Cupón de prueba.** Antes de cortar la pieza final, cortar un peine con ranuras de distintos anchos (por ejemplo 2,9 a 3,2 mm para material de 3 mm) y elegir la que ajusta como se necesita. Anotar material, espesor real medido, máquina, potencia, velocidad y resultado.
+
+#### 6.7.3 Panel de rack fabricable
+
+1. Medir el conector real y su hoja de datos: dibujar el **recorte del panel** que indica el fabricante (Neutrik D-size, por ejemplo), no el contorno del conector.
+2. Panel de 19": 482,6 mm de ancho; 1U = 44,45 mm de alto (el panel se fabrica algo menor, unos 43,7 mm, para dejar holgura).
+3. Indicar espesor y material, vista desde el frente, tolerancias de los recortes y revisión.
+4. Antes de enviar el DXF: comprobar unidades y escala con una cota conocida, que no haya líneas duplicadas ni contornos abiertos y que el texto esté convertido a curvas.
+
+#### 6.7.4 Paquete para fabricar una PCB
+
+| Archivo | Qué contiene |
+|---|---|
+| Gerber (RS-274X o X2) | Una capa por archivo: cobre, máscara de soldadura, serigrafía y contorno |
+| Excellon | Taladros y su diámetro |
+| BOM | Lista de componentes con referencia, valor, encapsulado y número de parte |
+| Pick and place (CPL) | Posición y rotación de cada componente para ensamblado |
+| Plano de ensamble y stack-up | Capas, espesor y notas de fabricación |
+
+Revisar siempre en un visor de Gerber (el del fabricante o KiCad) antes de pagar: contorno cerrado, taladros alineados con los pads, serigrafía fuera de los pads y polaridad de los componentes. Ver [Formatos de manufactura](#ref:6.5).
+
 ---
 ## 7. PROGRAMACIÓN, CIENCIA DE DATOS, DESARROLLO WEB E IDEs
 
 ### 7.1 Lenguajes
+
+<!-- desc: Lenguajes de uso general y específicos de audio, con su campo de aplicación. -->
 
 | Lenguaje | Paradigma / tipo | Uso principal | Fortalezas | Debilidades |
 |---|---|---|---|---|
@@ -1545,8 +2736,7 @@ Ver tabla completa en **11.5** (incluye resistencia por km y ampacidad a 60/75/9
 | **Lua** | Scripting embebido | Scripts en REAPER, grandMA3, juegos, Neovim | Ligero | — |
 | **Swift** | Compilado | Apps Apple (macOS/iOS), AUv3 | Rendimiento nativo | Solo Apple en la práctica |
 
-#### 7.1.1 Lenguajes y entornos específicos de audio (NUEVO)
-
+#### 7.1.1 Lenguajes y entornos específicos de audio
 | Entorno | Tipo | Uso |
 |---|---|---|
 | **Pure Data (Pd) / plugdata** | Programación visual de audio (OSS) | Síntesis, procesamiento, interactividad; plugdata = Pd moderno como app y plugin |
@@ -1562,6 +2752,8 @@ Ver tabla completa en **11.5** (incluye resistencia por km y ampacidad a 60/75/9
 | **Sonic Pi / TidalCycles / Strudel** | Live coding | Educación y performance |
 
 ### 7.2 IDEs, editores y entornos en la nube
+
+<!-- desc: VS Code, Cursor, JetBrains, entornos en la nube y asistentes de programación. -->
 
 | Nombre | SO | Licencia | Notas |
 |---|---|---|---|
@@ -1592,6 +2784,8 @@ Ver tabla completa en **11.5** (incluye resistencia por km y ampacidad a 60/75/9
 
 ### 7.3 Stack Python (por categoría)
 
+<!-- desc: Bibliotecas de Python por tarea: cálculo numérico, datos, gráficos, aprendizaje automático y audio. -->
+
 | Categoría | Librerías |
 |---|---|
 | **Núcleo numérico** | NumPy, SciPy (signal, fft, optimize, stats), SymPy (simbólico), Numba (JIT) |
@@ -1617,6 +2811,8 @@ uv init && uv add numpy librosa && uv run main.py     # flujo con uv
 
 ### 7.4 Analítica, BI y no-code
 
+<!-- desc: Power BI, Tableau, Looker Studio y otras herramientas de análisis y tableros. -->
+
 | Nombre | SO | Licencia | Notas |
 |---|---|---|---|
 | **Power BI Desktop** | **Solo Windows** (en Mac: VM o Power BI Service web) | Freemium/Sub | DAX, Power Query (M) |
@@ -1630,6 +2826,8 @@ uv init && uv add numpy librosa && uv run main.py     # flujo con uv
 | **KNIME / Orange** | Mac, Win, Lin | OSS | Ciencia de datos visual |
 
 ### 7.5 Control de versiones, despliegue e infraestructura
+
+<!-- desc: Git, plataformas de repositorios, despliegue de sitios y servicios de infraestructura. -->
 
 | Herramienta | Uso |
 |---|---|
@@ -1656,6 +2854,8 @@ git reset --soft HEAD~1 (deshacer último commit local, conserva cambios)
 
 ### 7.6 Terminal: referencia rápida (macOS/Linux y Windows)
 
+<!-- desc: Comandos de terminal más usados en macOS, Linux y Windows. -->
+
 | Tarea | macOS / Linux (Zsh/Bash) | Windows (PowerShell) |
 |---|---|---|
 | Directorio actual / listar | `pwd` · `ls -la` | `pwd` · `ls` / `dir` |
@@ -1673,6 +2873,8 @@ git reset --soft HEAD~1 (deshacer último commit local, conserva cambios)
 
 ### 7.7 Expresiones regulares (cheat sheet)
 
+<!-- desc: Sintaxis de expresiones regulares con ejemplos listos para copiar. -->
+
 | Patrón | Significado |
 |---|---|
 | `.` | Cualquier carácter |
@@ -1687,6 +2889,8 @@ git reset --soft HEAD~1 (deshacer último commit local, conserva cambios)
 | Ejemplos | Email simple `^[\w.+-]+@[\w-]+\.[\w.]+$` · IPv4 `\b(?:\d{1,3}\.){3}\d{1,3}\b` · timecode `\d{2}:\d{2}:\d{2}[:;]\d{2}` |
 
 ### 7.8 SQL esencial
+
+<!-- desc: Consultas, filtros, uniones y agregaciones en SQL. -->
 
 ```sql
 SELECT columna, COUNT(*) AS n
@@ -1708,6 +2912,8 @@ CREATE TABLE ...; INSERT INTO ... VALUES (...); UPDATE ... SET ... WHERE ...; DE
 
 ### 7.9 Desarrollo web: referencia rápida
 
+<!-- desc: HTML, CSS y JavaScript esenciales, accesibilidad y publicación de sitios. -->
+
 - **HTML semántico**: `header`, `nav`, `main`, `section`, `article`, `aside`, `footer`, `details/summary` (acordeones nativos, útil para la enciclopedia), `dialog`, `template`.
 - **CSS moderno**: Flexbox, **Grid**, variables (`--color`), `clamp()`, media queries y **container queries**, `:has()`, modo oscuro con `prefers-color-scheme`, `position: sticky` (sidebar).
 - **JavaScript para la enciclopedia**: `fetch`/import de módulos de datos, búsqueda con índice (**Fuse.js** para búsqueda difusa, **MiniSearch/Lunr**), filtros combinados con `Array.filter`, enrutado por `location.hash`, `localStorage` para favoritos (con try/catch), **Service Worker + manifest** para que funcione offline como **PWA** en celular/iPad.
@@ -1720,6 +2926,8 @@ CREATE TABLE ...; INSERT INTO ... VALUES (...); UPDATE ... SET ... WHERE ...; DE
 ## 8. REDES, CONECTIVIDAD E INFRAESTRUCTURA AV/IT
 
 ### 8.1 Direccionamiento IP y subnetting práctico
+
+<!-- desc: Direcciones IPv4, máscaras, CIDR, subredes y rangos privados con ejemplos. -->
 
 | Concepto | Detalle |
 |---|---|
@@ -1766,6 +2974,8 @@ CREATE TABLE ...; INSERT INTO ... VALUES (...); UPDATE ... SET ... WHERE ...; DE
 **Plan de IP sugerido para un show** (192.168.1.0/24): .1 router · .10–.19 consolas de audio · .20–.39 stageboxes/Dante · .40–.59 procesadores y amplificadores · .60–.79 iluminación (consolas, nodos) · .80–.99 video/LED · .100–.199 DHCP (portátiles, tablets) · .200–.250 infraestructura (switches, APs).
 
 ### 8.2 Modelo OSI / TCP-IP y protocolos
+
+<!-- desc: Capas OSI y TCP/IP, protocolos y puertos comunes en redes AV. -->
 
 | Capa OSI | Nombre | Ejemplos |
 |---|---|---|
@@ -1825,6 +3035,8 @@ CREATE TABLE ...; INSERT INTO ... VALUES (...); UPDATE ... SET ... WHERE ...; DE
 
 ### 8.3 Hardware de red
 
+<!-- desc: Módems, routers, switches no gestionables y gestionables, y cuándo usar cada uno. -->
+
 | Equipo | Función |
 |---|---|
 | **Módem / ONT** | Convierte la señal del ISP (fibra/coaxial/DSL) a Ethernet |
@@ -1838,6 +3050,8 @@ CREATE TABLE ...; INSERT INTO ... VALUES (...); UPDATE ... SET ... WHERE ...; DE
 **Checklist de switch para Dante/AES67**: EEE desactivado · QoS DSCP con cola estricta (CS7/56 PTP, EF/46 audio) · IGMP snooping activo con querier (si hay multicast) · sin limitación de broadcast agresiva · puertos Gigabit · firmware actualizado · redes primaria y secundaria **físicamente separadas** (nunca interconectadas).
 
 ### 8.4 Power over Ethernet (PoE)
+
+<!-- desc: Clases PoE, potencia por puerto y presupuesto del switch. -->
 
 | Estándar | Nombre | Potencia en PSE (switch) | Potencia en PD (equipo) | Pares |
 |---|---|---|---|---|
@@ -1853,6 +3067,8 @@ CREATE TABLE ...; INSERT INTO ... VALUES (...); UPDATE ... SET ... WHERE ...; DE
 - **PoH** (HDBaseT) es distinto: hasta 100 W en sistemas HDBaseT.
 
 ### 8.5 Cableado Ethernet y fibra
+
+<!-- desc: Categorías de cable, tipos de fibra, conectores y distancias. -->
 
 | Categoría | Ancho de banda | Velocidad / distancia | Notas |
 |---|---|---|---|
@@ -1887,6 +3103,8 @@ CREATE TABLE ...; INSERT INTO ... VALUES (...); UPDATE ... SET ... WHERE ...; DE
 
 ### 8.6 Diagnóstico de red (comandos)
 
+<!-- desc: Comandos para ver la IP, hacer ping, rutas, ARP y DNS en cada sistema operativo. -->
+
 | Tarea | macOS | Windows | Linux |
 |---|---|---|---|
 | Ver IP | `ifconfig` / `ipconfig getifaddr en0` | `ipconfig /all` | `ip a` |
@@ -1905,12 +3123,166 @@ CREATE TABLE ...; INSERT INTO ... VALUES (...); UPDATE ... SET ... WHERE ...; DE
 **Problemas típicos en shows**: dos interfaces del portátil en la misma subred (Wi-Fi + Ethernet) → desactivar Wi-Fi o usar subredes distintas · IP en 169.254 inesperada → no hay DHCP · Art-Net "no llega" → revisar subred/máscara y firewall de macOS (permitir la app) · Dante pierde reloj → EEE o switch no apto · tablet de mezcla se desconecta → AP lejano, canal congestionado o ahorro de energía del iPad.
 
 ### 8.7 Glosario de redes
-**Latencia** (retardo) · **Jitter** (variación de latencia) · **Ancho de banda vs throughput** · **MTU** (1500 bytes; jumbo 9000) · **Full/Half duplex** · **Autonegociación** · **PoE budget** · **Trunk** (puerto con varias VLANs etiquetadas) · **Access port** · **SSID** · **WPA2/WPA3** · **Banda/canal/ancho de canal** · **Roaming** · **Mesh** · **Firewall** · **VPN** · **Proxy** · **Topología estrella/anillo/daisy-chain** · **Redundancia primaria/secundaria** · **Broadcast storm**.
+
+<!-- desc: Direccionamiento, conmutación, multicast, sincronía, inalámbricas y diagnóstico, con significado y uso en redes de audio, video y control. -->
+
+Términos de red con su aplicación en audio sobre IP, video y control de iluminación. Ver también [Diagnóstico de red](#ref:8.6).
+
+#### 8.7.1 Direccionamiento
+
+Dirección MAC
+:   Identificador de 48 bits de la interfaz de red física. Se usa dentro del mismo segmento.
+
+Dirección IP
+:   Identificador lógico del equipo en la red (IPv4: cuatro números de 0 a 255).
+:   **Uso:** dos equipos con la misma IP generan fallas intermitentes; anotar cada IP fija en la hoja de red del show.
+
+Máscara de subred y CIDR
+:   Define qué parte de la IP corresponde a la red. /24 equivale a 255.255.255.0 y admite 254 equipos. Ver [calculadora de subredes](#/calc/subred).
+
+Gateway (puerta de enlace)
+:   Equipo que conecta la red local con otras redes. Una red cerrada de show puede no tener gateway.
+
+DHCP
+:   Servicio que asigna IP automáticamente. Sin servidor DHCP, muchos equipos se asignan una dirección link-local 169.254.x.x.
+
+DNS
+:   Traduce nombres en direcciones IP.
+
+ARP
+:   Protocolo que relaciona una IP con su MAC dentro de la red local.
+
+NAT
+:   Traducción de direcciones entre una red privada y otra (típicamente Internet) en el router.
+
+#### 8.7.2 Conmutación y tráfico
+
+Switch gestionable y no gestionable
+:   El no gestionable solo reenvía tramas; el gestionable permite VLAN, IGMP, QoS, monitoreo de puertos y LLDP.
+:   **Uso:** Dante con multicast, AES67 o video IP requieren switch gestionable configurado.
+
+VLAN
+:   Red lógica separada dentro del mismo switch. Puerto de acceso (*access*) pertenece a una VLAN; puerto troncal (*trunk*) transporta varias etiquetadas (802.1Q).
+
+Unicast, multicast y broadcast
+:   Unicast va de un equipo a otro; multicast, de uno a un grupo suscrito; broadcast, a todos los equipos del segmento.
+
+IGMP snooping y querier
+:   Con snooping, el switch envía cada flujo multicast solo a los puertos suscritos. El querier pregunta periódicamente por las suscripciones; sin querier, el snooping puede fallar.
+
+QoS y DSCP
+:   Prioridad de tráfico. DSCP marca cada paquete; el switch atiende primero las colas de mayor prioridad (reloj PTP y audio antes que datos).
+
+Spanning Tree (STP, RSTP)
+:   Protocolo que bloquea caminos redundantes para evitar bucles. Mal configurado puede tardar segundos en restablecer un enlace.
+
+Tormenta de broadcast
+:   Bucle de red que multiplica las tramas hasta saturarla. Sucede al conectar dos puertos del mismo switch sin protección.
+
+Agregación de enlaces (LACP)
+:   Une varios puertos físicos como un enlace lógico de mayor capacidad y con respaldo.
+
+LLDP
+:   Protocolo con el que cada equipo anuncia a su vecino nombre, puerto y capacidades.
+:   **Uso:** en el switch gestionable, la tabla de vecinos LLDP muestra en qué puerto está cada equipo de escenario.
+
+MTU y jumbo frames
+:   Tamaño máximo de trama: 1500 bytes estándar; jumbo, alrededor de 9000. Todos los equipos del camino deben aceptar el mismo tamaño.
+
+Full y half duplex, autonegociación
+:   Full duplex transmite y recibe a la vez. La autonegociación acuerda velocidad y dúplex; un desajuste produce errores y pérdidas.
+
+#### 8.7.3 Tiempo, sincronía y rendimiento
+
+Latencia
+:   Tiempo que tarda un paquete desde el origen hasta el destino. En audio sobre IP se fija un margen de latencia del receptor.
+
+Jitter de red
+:   Variación de la latencia entre paquetes. El buffer del receptor debe absorberla.
+
+Ancho de banda y throughput
+:   Ancho de banda es la capacidad nominal del enlace; throughput es lo que realmente pasa después de encabezados, pérdidas y retransmisiones.
+
+PTP (IEEE 1588)
+:   Protocolo de reloj de precisión. Un *grandmaster* distribuye la hora y los equipos ajustan su reloj de muestras. Dante usa PTPv1 y AES67/ST 2110, PTPv2.
+
+Dominio PTP
+:   Número que agrupa equipos que se sincronizan entre sí. Equipos en dominios distintos no comparten reloj.
+
+Redundancia primaria y secundaria
+:   Dos redes físicamente separadas que transportan los mismos flujos. Si una falla, el audio sigue por la otra (Dante redundante, SMPTE ST 2022-7).
+
+#### 8.7.4 Alimentación y medios físicos
+
+PoE y presupuesto PoE
+:   Alimentación por el mismo cable Ethernet (802.3af, at, bt). El presupuesto es la potencia total que el switch puede entregar entre todos sus puertos.
+
+SFP y fibra
+:   Módulo enchufable para fibra o cobre. Monomodo para largas distancias; multimodo para tramos cortos. Transmisor y receptor deben coincidir en tipo y longitud de onda.
+
+Categorías de cable (Cat5e, Cat6, Cat6A)
+:   Clases de cable de par trenzado. Cat5e basta para 1 Gb/s hasta 100 m; Cat6A permite 10 Gb/s a 100 m.
+
+#### 8.7.5 Inalámbricas y seguridad
+
+SSID
+:   Nombre de una red Wi-Fi.
+
+WPA2 y WPA3
+:   Cifrado de redes Wi-Fi. WPA3 es el más reciente.
+
+Banda, canal y ancho de canal
+:   Wi-Fi opera en 2,4, 5 y 6 GHz. Canales más anchos dan más velocidad pero más riesgo de interferencia.
+:   **Uso:** para control de consolas desde tablet, 5 GHz con canal fijo y sin vecinos cercanos.
+
+Roaming y mesh
+:   Roaming es el paso de un cliente entre puntos de acceso; mesh, puntos de acceso que se enlazan entre sí sin cable.
+
+Firewall y VPN
+:   El firewall filtra tráfico según reglas; la VPN crea un túnel cifrado para acceder a una red a distancia.
+
+#### 8.7.6 Diagnóstico
+
+Ping
+:   Comprueba si un equipo responde y mide el tiempo de ida y vuelta.
+
+Traceroute
+:   Muestra los saltos que sigue un paquete hasta su destino.
+
+Topología: estrella, anillo y cadena
+:   Estrella: todos a un switch central. Anillo: los equipos forman un lazo con protección contra bucles. Cadena (daisy-chain): uno tras otro; si se corta un tramo, cae todo lo que sigue.
+
+### 8.8 Fallas de red AV y presupuestos de enlace
+
+<!-- desc: Matriz de fallas por capa (enlace, IP, suscripción, reloj y audio), presupuesto de ancho de banda y presupuesto óptico de un enlace de fibra. -->
+
+#### 8.8.1 Matriz de fallas
+
+Separar lo que se observa en cada capa evita cambiar cables cuando el problema es una suscripción.
+
+| Capa | Qué se observa | Qué comprobar | Herramienta |
+|---|---|---|---|
+| Enlace físico | Luz de enlace apagada, velocidad negociada distinta (100 en vez de 1000) | Cable, conector, puerto, autonegociación, PoE suficiente | LED del puerto, tabla de puertos del switch, probador de cable |
+| Vecino | No se sabe a qué puerto está conectado un equipo | Tabla de vecinos LLDP del switch | Interfaz web del switch |
+| Dirección IP | El equipo no aparece o aparece en 169.254.x.x | Subred, máscara, IP duplicada, DHCP | Ping, `arp -a`, Dante Controller |
+| Suscripción | El equipo aparece pero el receptor no recibe el flujo | Ruteo de canales, flujo unicast o multicast, IGMP snooping y querier | Dante Controller, controlador NMOS |
+| Reloj | Clics, cortes o estado «no sincronizado» | Un solo maestro PTP, mismo dominio, QoS para PTP, frecuencia de muestreo | Pestaña de reloj del controlador |
+| Audio | Todo lo anterior está bien y aun así no hay sonido | Mute, nivel, canal correcto en la consola, latencia configurada vs real | Medidores de la consola y del controlador |
+
+#### 8.8.2 Presupuesto de ancho de banda
+
+El ancho de banda de audio sobre IP crece con canales, frecuencia de muestreo, bits y encabezados de paquete. Como orden de magnitud, un flujo AES67 o Dante de 2 canales a 48 kHz y 24 bits ocupa alrededor de 2–3 Mb/s con encabezados, y un enlace Gigabit transporta con holgura cientos de canales. Lo que suele saturar no es el audio sino el multicast sin IGMP (llega a todos los puertos) o el video IP compartiendo enlace. Para dimensionar: sumar los flujos que pasan por cada enlace en el peor momento, contar si son unicast o multicast y dejar margen (no pasar del 50–70 % del enlace).
+
+#### 8.8.3 Presupuesto óptico
+
+El margen de un enlace de fibra es la potencia mínima del transmisor menos la sensibilidad del receptor menos todas las pérdidas (fibra por kilómetro, conectores, empalmes, divisores). Ejemplo ilustrativo: transmisor −5 dBm, sensibilidad −17 dBm y 7 dB de pérdidas dejan 5 dB de margen. Revisar también que la potencia no supere el máximo admisible del receptor en tramos muy cortos. Fórmula en [Control, redes y fabricación](#ref:13.20); referencia: [Fiber Optic Association](https://www.foa.org/tech/loss-est.htm).
 
 ---
 ## 9. DOCUMENTOS, TEXTO, IMÁGENES, DISEÑO GRÁFICO Y FORMATOS DE DATOS
 
 ### 9.1 Formatos de texto y documentos
+
+<!-- desc: PDF, DOCX, Markdown, LaTeX, normas de citación y tamaños de papel. -->
 
 | Formato | Tipo | Notas |
 |---|---|---|
@@ -1949,7 +3321,7 @@ La ecuación $E = mc^2$ y en bloque:
 \end{document}
 ```
 
-#### 9.1.3 Normas de citación y gestión de referencias (NUEVO)
+#### 9.1.3 Normas de citación y gestión de referencias
 - **APA 7** (ciencias sociales, muy usada en universidades colombianas) · **IEEE** (ingeniería: referencias numeradas [1]) · **ICONTEC (NTC 1486 y relacionadas)** para presentación de trabajos de grado en Colombia · **Chicago** · **Vancouver** (salud).
 - **Gestores**: **Zotero** (OSS, extensión de navegador, plugin para Word/LibreOffice/Google Docs), Mendeley, EndNote, JabRef/BibTeX (LaTeX).
 - **Buscadores académicos**: Google Scholar, Scopus, IEEE Xplore, AES E-Library (Audio Engineering Society), JASA (Acoustical Society of America), arXiv, Semantic Scholar, ResearchGate; bases de datos de la biblioteca universitaria.
@@ -1958,6 +3330,8 @@ La ecuación $E = mc^2$ y en bloque:
 A4 = 210 × 297 mm · A3 = 297 × 420 mm · A5 = 148 × 210 mm · Carta (US Letter) = 216 × 279 mm (8,5 × 11 in) · Legal = 216 × 356 mm (8,5 × 14 in) · Tabloide = 279 × 432 mm. ("Oficio" varía según el país: verificar.) Serie A: cada tamaño es la mitad del anterior, relación √2.
 
 ### 9.2 Formatos de datos estructurados y tabulares
+
+<!-- desc: CSV, XLSX, JSON, YAML, Parquet y otros formatos de datos. -->
 
 | Formato | Tipo | Ventajas | Cuidados |
 |---|---|---|---|
@@ -1976,6 +3350,8 @@ A4 = 210 × 297 mm · A3 = 297 × 420 mm · A5 = 148 × 210 mm · Carta (US Lett
 | **Pickle** | Objetos Python | Cómodo | **Inseguro** con archivos de terceros |
 
 ### 9.3 Formatos de imagen
+
+<!-- desc: PNG, JPEG, TIFF, RAW, SVG y otros formatos de imagen, con su uso. -->
 
 | Formato | Tipo | Transparencia | Notas |
 |---|---|---|---|
@@ -1999,6 +3375,8 @@ A4 = 210 × 297 mm · A3 = 297 × 420 mm · A5 = 148 × 210 mm · Carta (US Lett
 **Conceptos de imagen**: **RGB** (pantallas, aditivo) vs **CMYK** (impresión, sustractivo) · **perfiles ICC** (sRGB, Adobe RGB, Display P3, FOGRA39/GRACoL para imprenta) · **resolución**: **300 ppp** para impresión a distancia de lectura; gran formato (vallas, pendones) 72–150 ppp; en pantalla solo importan los píxeles · **sangrado** (bleed, 3–5 mm) y **zona segura** para imprenta · **Pantone/spot colors** · **profundidad** 8/16 bit por canal.
 
 ### 9.4 Software de diseño gráfico, diagramación y documentación
+
+<!-- desc: Programas de diseño gráfico, maquetación, diagramas y documentación. -->
 
 | Nombre | SO | Licencia | Uso |
 |---|---|---|---|
@@ -2031,12 +3409,67 @@ A4 = 210 × 297 mm · A3 = 297 × 420 mm · A5 = 148 × 210 mm · Carta (US Lett
 | **Microsoft 365 / Google Workspace / iWork** | Varios | Sub / Gratis / Gratis | Suites de oficina |
 | **Pandoc** | CLI | OSS | Conversor universal de documentos (MD ↔ DOCX ↔ PDF ↔ HTML ↔ LaTeX) |
 
+### 9.5 Entregas, integridad y metadatos
+
+<!-- desc: Manifiesto de entrega, sumas SHA-256, nombres de archivo y revisiones, metadatos de producción y qué se pierde al intercambiar sesiones. -->
+
+#### 9.5.1 Manifiesto de entrega
+
+Un manifiesto es una tabla que acompaña la entrega y permite al receptor comprobar que recibió todo y sin cambios.
+
+| Campo | Ejemplo |
+|---|---|
+| Proyecto y versión | Concierto_Club_v3 |
+| Archivo | Concierto_Club_v3_Master_48k24.wav |
+| Tamaño en bytes | 1 234 567 890 |
+| SHA-256 | 9f86d081884c7d65… (64 caracteres hexadecimales) |
+| Formato | WAV BWF, 2 canales, 48 kHz, 24 bits, 01:23:45:12 de duración |
+| Timecode inicial y frecuencia de cuadro | 01:00:00:00 a 25 fps |
+| Especificación aplicada | Nombre y versión de la hoja del cliente |
+| Fecha y responsable | 2026-12-15, nombre |
+
+#### 9.5.2 Sumas de comprobación
+
+Dos archivos con el mismo nombre pueden ser distintos; dos archivos con la misma suma SHA-256 son, a efectos prácticos, idénticos.
+
+```bash
+shasum -a 256 archivo.wav          # macOS
+sha256sum archivo.wav              # Linux
+certutil -hashfile archivo.wav SHA256   # Windows
+shasum -a 256 -c manifiesto.sha256 # comprobar todos los archivos de un manifiesto
+```
+
+#### 9.5.3 Nombres y revisiones
+
+- Un esquema fijo: `Proyecto_Contenido_Version_Fecha.ext` (por ejemplo `Rider_BandaX_v4_2026-12-15.pdf`).
+- Fechas en formato año-mes-día para que se ordenen solas.
+- Sin espacios, tildes ni caracteres especiales en archivos que viajan entre sistemas.
+- La palabra «final» no es una versión: usar números.
+
+#### 9.5.4 Metadatos de producción
+
+Para audio y video conviene registrar timecode inicial, frecuencia de cuadro, frecuencia de muestreo, canales y su orden, idioma, revisión y responsable. En BWF van en el chunk bext e iXML (ver [ficha BWF](#ref:14.1)); en video, en el contenedor (MOV, MXF) y en el manifiesto.
+
+#### 9.5.5 Qué sobrevive al intercambiar sesiones
+
+| Medio | Conserva | Pierde |
+|---|---|---|
+| Stems | Sonido final de cada grupo, independiente del software | Edición, automatización y procesos individuales |
+| AAF | Clips, posiciones, fundidos, ganancia y automatización de volumen | Plugins, ruteos complejos y automatización de efectos |
+| BWF con timecode | Posición original en el tiempo y metadatos de grabación | Estructura de sesión |
+| MIDI | Notas, velocidades, controladores y tempo | Sonido (depende del instrumento que lo reproduzca) |
+| DAWproject | Pistas, clips, automatización y estado de plugins entre DAW compatibles | Lo que el DAW de destino no implemente |
+
+#### 9.5.6 CSV sin sorpresas
+
+Indicar codificación (UTF-8), separador de columnas (coma o punto y coma), separador decimal (en Colombia la coma choca con el separador de columnas), formato de fecha y zona horaria, y unidades en el encabezado (`distancia_m`, `nivel_dBA`).
+
 ---
 ## 10. DIRECTORIO DE PÁGINAS WEB, CALCULADORAS Y HERRAMIENTAS ONLINE
 
-> Formato de cada entrada: **Nombre** — URL — para qué sirve. (Verificar enlaces periódicamente; los sitios cambian.)
-
 ### 10.1 Audio, acústica y sonido en vivo
+
+<!-- desc: Webs y calculadoras de audio, acústica y sonido en vivo. -->
 
 | Recurso | URL | Para qué sirve |
 |---|---|---|
@@ -2058,6 +3491,8 @@ A4 = 210 × 297 mm · A3 = 297 × 420 mm · A5 = 148 × 210 mm · Carta (US Lett
 
 ### 10.2 Electrónica y embebidos
 
+<!-- desc: Simuladores en línea, calculadoras y referencias de electrónica y microcontroladores. -->
+
 | Recurso | URL | Para qué sirve |
 |---|---|---|
 | **Falstad Circuit Simulator** | falstad.com/circuit | Simulación interactiva animada |
@@ -2076,6 +3511,8 @@ A4 = 210 × 297 mm · A3 = 297 × 420 mm · A5 = 148 × 210 mm · Carta (US Lett
 
 ### 10.3 Video, pantallas LED e iluminación
 
+<!-- desc: Calculadoras LED, bases de datos de luminarias y referencias de video. -->
+
 | Recurso | URL | Para qué sirve |
 |---|---|---|
 | **Calculadoras LED de fabricantes** | Novastar, ROE Visual, Unilumin, Absen (sitios oficiales) | Resolución, peso, consumo, cantidad de gabinetes, puertos |
@@ -2087,6 +3524,8 @@ A4 = 210 × 297 mm · A3 = 297 × 420 mm · A5 = 148 × 210 mm · Carta (US Lett
 | **Art-Net (Artistic Licence)** | art-net.org.uk | Especificación Art-Net |
 
 ### 10.4 Redes, datos y utilidades técnicas
+
+<!-- desc: Calculadoras de subredes, regex, conversores y utilidades técnicas. -->
 
 | Recurso | URL | Para qué sirve |
 |---|---|---|
@@ -2113,53 +3552,115 @@ A4 = 210 × 297 mm · A3 = 297 × 420 mm · A5 = 148 × 210 mm · Carta (US Lett
 | **Speedtest / Fast** | speedtest.net · fast.com | Velocidad de internet (verificar subida para streaming) |
 
 ### 10.5 Matemáticas y física de soporte (útil para la carrera)
+
+<!-- desc: Recursos para estudiar cálculo, álgebra, física y ecuaciones diferenciales. -->
 - **Paul's Online Math Notes** (cálculo, ecuaciones diferenciales) · **Khan Academy** · **3Blue1Brown** (intuición visual: Fourier, álgebra lineal) · **MIT OpenCourseWare** · **Hyperphysics** · **Wolfram MathWorld** · **DSPRelated** y **The Scientist and Engineer's Guide to DSP** (dspguide.com, libro gratuito de Steven W. Smith).
+
+### 10.6 Producción de eventos: herramientas por tarea
+
+<!-- desc: Webs y programas para riders, planos, tarimas, perfiles de luminarias, predicción, medición, RF, proyección, cues y control de archivos, con qué comprobar en cada uno. -->
+
+| Necesito… | Recurso | Qué obtengo y qué comprobar |
+|---|---|---|
+| Hacer un rider de banda en una tarde | [Stageplot](https://stage-plot.app/) | Plano, lista de canales, monitores e impresión a PDF. Guarda en el navegador. Revisar la numeración después de mover instrumentos. |
+| Preparar planos para varias agrupaciones | [Stage-Plan](https://www.stage-plan.com/) | Símbolos de escenario. Consultar qué plan habilita PDF, guardado, listas sincronizadas y colaboración. |
+| Dibujar el flujo de señal del escenario a la grabación | [diagrams.net](https://app.diagrams.net/) | Diagrama editable; existe versión de escritorio para trabajar sin conexión. Rotular extremos, protocolo y dirección. |
+| Explorar una tarima por módulos | [StageDeck 3D](https://stagedeck.com/en/build/) | Configurador de un fabricante; confirmar dimensiones contra el sistema disponible. |
+| Modelar un recinto o riser en 3D | [SketchUp Free](https://help.sketchup.com/es/admin/sketchup-free) | Uso personal no comercial; medir cada componente importado. |
+| Plano, elevación y documentación del evento | [Vectorworks Spotlight](https://app-help.vectorworks.net/2026/eng/VW2026_Guide/EventDesign1/Designing_events.htm) | Un modelo para todas las vistas. |
+| Consultar el modo exacto de una luminaria | [GDTF Share](https://gdtf-share.com/) · [Open Fixture Library](https://open-fixture-library.org/) | Fabricante, revisión, modo, huella y procedencia del perfil; contrastar con la tabla DMX del manual. |
+| Pasar una escena entre CAD y visualizador | [GDTF y MVR](https://gdtf.eu/) | Al importar, comprobar unidades, orientación, modos y conteo de equipos. |
+| Previsualizar luces y escenografía | [Capture](https://www.capture.se/Products/Capture/Overview) | Revisar desde FOH, primera fila y laterales. |
+| Predecir cobertura de sistemas JBL | [JBL Venue Synthesis](https://jblpro.com/es/products/venue-synthesis) | Guardar las condiciones del modelo para contrastar con la medición. |
+| Medir la respuesta de una sala | [REW](https://www.roomeqwizard.com/help/help_en-GB/html/welcome.html) | Registrar micrófono, posición, referencia y configuración con cada medición. |
+| Interpretar fase, magnitud y coherencia | [Open Sound Meter](https://opensoundmeter.com/static/manuals/v1.5.pdf) | Conservar la referencia temporal para comparar vías. Ver [Medición de dos canales](#ref:2.10). |
+| Coordinar micrófonos e IEM | [Shure Wireless Workbench](https://www.shure.com/en-US/products/software/wwb) | Guardar modelo, banda, escaneo local y respaldos. Ver [RF de escenario](#ref:1.14). |
+| Estimar distancia de proyección | [ProjectorCentral](https://www.projectorcentral.com/projection-calculator-pro.cfm) | Seleccionar modelo y lente; relacionar ancho, distancia y zoom. |
+| Estudiar legibilidad de una pantalla | [AVIXA, tamaño de imagen](https://www.avixa.org/resources/display-image-size-calculators) | Relaciona tarea visual, tamaño del detalle y espectador más lejano. |
+| Programar audio, video y señales de control | [QLab](https://qlab.app/docs/) | Lista de cues con disparo, espera, fundido y salida; probar desde qué punto se retoma tras una pausa. |
+| Saber el formato real de un archivo | [MediaInfo](https://mediaarea.net/en/MediaInfo) · [ffprobe](https://ffmpeg.org/ffprobe.html) | Contenedor, códec, canales, frecuencia, duración y metadatos. |
+| Medir el archivo de audio terminado | [Youlean Loudness Meter](https://youlean.co/youlean-loudness-meter/) · [FFmpeg ebur128](https://ffmpeg.org/ffmpeg-filters.html#ebur128) | Medir completo y guardar integrado, true peak y configuración. Ver [Loudness y entrega](#ref:1.9). |
+| Evaluar un audiolibro para ACX | [ACX Audio Lab](https://www.acx.com/mp/audiolab) | RMS, picos, bitrate y silencios; escuchar también cortes y respiraciones. |
+| Planificar salón, mesas y público | [Cvent Event Diagramming](https://www.socialtables.com/product/floor-plan-app/) | Distinguir accesos, producción y circulación. |
 
 ---
 ## 11. TABLAS MAESTRAS DE CONSULTA INMEDIATA (CHEAT SHEETS)
 
 ### 11.1 Matriz de interfaces y velocidades
 
-| Interfaz | Versión | Velocidad (bruta) | Distancia típica en cobre | Medio / conector | Uso |
+<!-- desc: Buses de equipo, USB y Thunderbolt, video, redes, almacenamiento y audio digital: qué expresa cada cifra y de dónde sale cada distancia. -->
+
+La cifra de cada interfaz no siempre mide lo mismo: puede ser **velocidad de línea** (bits por segundo en el cable, incluidos los de codificación), **reloj del bus**, **ancho de banda total** de varios carriles o **canales de audio** a una frecuencia de muestreo. La distancia puede venir de la **norma**, del **fabricante** (cables certificados) o de la **práctica**. Cada fila lo indica.
+
+#### 11.1.1 Buses de equipo y control
+
+| Interfaz | Cifra nominal | Qué expresa | Distancia y origen | Conector | Uso |
 |---|---|---|---|---|---|
-| UART TTL | — | Hasta ~1–5 Mbps (típ. 115,2 kbps) | < 1 m | Pines | MCU ↔ módulo |
-| RS-485 | — | 10 Mbps (corto) / 100 kbps @ 1200 m | 1200 m | Par trenzado | DMX, Modbus |
-| I²C | Std / Fast / Fast+ / HS | 100 k / 400 k / 1 M / 3,4 Mbps | < 1 m | 2 hilos | Sensores |
-| SPI | — | 1–80+ MHz | < 30 cm | 4 hilos | Displays, Ethernet, SD |
-| MIDI | 1.0 | 31,25 kbps | 15 m | DIN-5/TRS | Control musical |
-| DMX512 | — | 250 kbps | ~300 m | XLR-5 | Iluminación |
-| USB | 2.0 | 480 Mbps | 5 m | A/B/C | Audio, MIDI |
-| USB | 3.2 Gen 1 | 5 Gbps | 3 m | A/C | Discos |
-| USB | 3.2 Gen 2 | 10 Gbps | 1–2 m | A/C | SSD |
-| USB | 3.2 Gen 2×2 | 20 Gbps | 1 m | C | — |
-| USB4 | v1 | 40 Gbps | 0,8 m pasivo (más con activo) | C | Docks |
-| USB4 | v2 | 80 Gbps (120 asim.) | Corto | C | — |
-| Thunderbolt | 3 / 4 | 40 Gbps | 0,8 m (TB3 pasivo) / 2 m (TB4 pasivo) | C | Interfaces, docks, eGPU |
-| Thunderbolt | 5 | 80 Gbps (120 Boost) | 1 m pasivo | C | Estaciones de trabajo |
-| HDMI | 1.4 | 10,2 Gbps | 10–15 m | Tipo A | 1080p/4K30 |
-| HDMI | 2.0 | 18 Gbps | 5–10 m | Tipo A | 4K60 |
-| HDMI | 2.1 | 48 Gbps | ~3–5 m (pasivo) | Tipo A | 4K120/8K60 |
-| HDMI | 2.2 | 96 Gbps | Corto (Ultra96) | Tipo A | 4K240/8K+ |
-| DisplayPort | 1.2 | 21,6 Gbps | 3 m (pasivo) | DP/mDP | 4K60, MST |
-| DisplayPort | 1.4 | 32,4 Gbps + DSC | 2–3 m | DP/USB-C | 4K120/8K60 |
-| DisplayPort | 2.1 | 40/54/80 Gbps | 1–2 m (DP80) | DP/USB-C | 4K240 |
-| SDI | 3G | 2,97 Gbps | ~100 m | BNC 75 Ω | 1080p60 |
-| SDI | 12G | 11,88 Gbps | ~70–100 m | BNC 75 Ω | 2160p60 |
-| HDBaseT | 2.0 | 10,2 Gbps | 100 m | RJ45 Cat6A | Extensión AV |
-| Ethernet | 100BASE-TX | 100 Mbps | 100 m | RJ45 Cat5e | Control |
-| Ethernet | 1000BASE-T | 1 Gbps | 100 m | RJ45 Cat5e | Dante, Art-Net, NDI |
-| Ethernet | 2.5G/5GBASE-T | 2,5/5 Gbps | 100 m | RJ45 Cat5e/6 | — |
-| Ethernet | 10GBASE-T | 10 Gbps | 55 m Cat6 / 100 m Cat6A | RJ45 | NDI multicanal, NAS |
-| Fibra | 10GBASE-SR / LR | 10 Gbps | 300–400 m (OM3/OM4) / 10 km (OS2) | LC/SFP+ | Backbone |
-| SATA | III | 6 Gbps | 1 m | SATA | SSD/HDD |
-| PCIe | 4.0 ×4 | ≈ 7,9 GB/s | Interno | M.2 | NVMe |
-| AES3 | — | 2 canales | 100 m (110 Ω) | XLR | Audio digital |
-| ADAT | — | 8 canales @ 48 kHz | 10 m | TOSLINK | Expansión de entradas |
-| MADI | — | 64 canales @ 48 kHz | 100 m coax / 2 km fibra | BNC/SC | Multipista |
-| AES50 | — | 48 × 48 @ 48 kHz | 100 m | EtherCON | X32/M32/Wing |
-| Dante | — | Hasta 512 × 512 (según equipo) | 100 m por tramo | RJ45 | AoIP |
+| UART (TTL) | Hasta 1–5 Mbps; 115,2 kbps típico | Velocidad de línea (baudios) | < 1 m, práctica (niveles lógicos sin protección) | Pines | MCU ↔ módulo |
+| RS-232 | Hasta 115,2 kbps típico | Velocidad de línea | ~15 m, norma (por capacitancia del cable) | DB9 | Equipos heredados, control de proyectores |
+| RS-422 | Hasta 10 Mbps | Velocidad de línea, diferencial, un emisor | 1200 m a baja velocidad, norma | DB9, bornera | Control de cámaras, máquinas de video (Sony 9-pin) |
+| RS-485 | 10 Mbps en tramos cortos; 100 kbps a 1200 m | Velocidad de línea, diferencial, varios equipos | 1200 m, guía de la norma TIA-485 | Bornera, XLR en DMX | DMX, Modbus |
+| I²C | 100 k / 400 k / 1 M / 3,4 Mbps | Reloj del bus (Std, Fast, Fast+, HS) | < 1 m, límite de 400 pF de la especificación | 2 hilos | Sensores, pantallas pequeñas |
+| SPI | 1–80+ MHz | Reloj del bus | < 30 cm, práctica | 4 hilos | Displays, memorias, W5500 |
+| MIDI 1.0 | 31,25 kbps | Velocidad de línea | 15 m, especificación MIDI | DIN-5, TRS | Control musical |
+| DMX512-A | 250 kbps | Velocidad de línea (512 canales a unos 44 Hz) | ~300 m con cable de 120 Ω, práctica de fabricantes | XLR-5 | Iluminación |
+
+#### 11.1.2 USB y Thunderbolt
+
+| Interfaz | Cifra nominal | Qué expresa | Distancia y origen | Conector | Uso |
+|---|---|---|---|---|---|
+| USB 2.0 | 480 Mbps | Velocidad de línea (carga útil real ~35–40 MB/s) | 5 m, especificación | A, B, C | Interfaces de audio, MIDI |
+| USB 3.2 Gen 1 | 5 Gbps | Velocidad de línea | ~3 m, práctica | A, C | Discos |
+| USB 3.2 Gen 2 | 10 Gbps | Velocidad de línea | 1–2 m, práctica | A, C | SSD |
+| USB 3.2 Gen 2×2 | 20 Gbps | Dos carriles | ~1 m, práctica | C | SSD rápidos |
+| USB4 v1 / v2 | 40 / 80 Gbps (120 asimétrico) | Ancho de banda total | 0,8 m pasivo, cable certificado | C | Docks |
+| Thunderbolt 3 / 4 | 40 Gbps | Ancho de banda total | 0,8 m (TB3 pasivo) / 2 m (TB4 pasivo), certificación | C | Interfaces de audio, docks, eGPU |
+| Thunderbolt 5 | 80 Gbps (120 en modo Boost) | Ancho de banda total | ~1 m pasivo, certificación | C | Estaciones de trabajo |
+
+#### 11.1.3 Video
+
+| Interfaz | Cifra nominal | Qué expresa | Distancia y origen | Conector | Uso |
+|---|---|---|---|---|---|
+| HDMI 1.4 | 10,2 Gbps | Ancho de banda total (TMDS) | 10–15 m pasivo, práctica | Tipo A | 1080p, 4K30 |
+| HDMI 2.0 | 18 Gbps | Ancho de banda total (TMDS) | 5–10 m pasivo, práctica | Tipo A | 4K60 |
+| HDMI 2.1 | 48 Gbps | Ancho de banda total (FRL) | ~3–5 m pasivo, cable certificado | Tipo A | 4K120, 8K60 |
+| HDMI 2.2 | 96 Gbps | Ancho de banda total | Corta, cable Ultra96 certificado | Tipo A | 4K240, 8K+ |
+| DisplayPort 1.2 / 1.4 | 21,6 / 32,4 Gbps | Velocidad de línea de 4 carriles | 2–3 m pasivo, práctica | DP, mDP, USB-C | 4K60 / 4K120 con DSC |
+| DisplayPort 2.1 | 40 / 54 / 80 Gbps | Velocidad de línea de 4 carriles | 1–2 m (DP80), cable certificado | DP, USB-C | 4K240 |
+| 3G-SDI | 2,97 Gbps | Velocidad de línea | ~100 m, depende del cable (fabricante) | BNC 75 Ω | 1080p60 |
+| 12G-SDI | 11,88 Gbps | Velocidad de línea | ~70–100 m, depende del cable (fabricante) | BNC 75 Ω | 2160p60 |
+| HDBaseT 2.0 | 10,2 Gbps de video | Carga de video equivalente | 100 m, especificación | RJ45 Cat6A | Extensión AV |
+
+#### 11.1.4 Redes y fibra
+
+| Interfaz | Cifra nominal | Qué expresa | Distancia y origen | Conector | Uso |
+|---|---|---|---|---|---|
+| 100BASE-TX | 100 Mbps | Velocidad de línea | 100 m por canal, norma TIA/ISO | RJ45 Cat5e | Control |
+| 1000BASE-T | 1 Gbps | Velocidad de línea | 100 m por canal, norma | RJ45 Cat5e | Dante, Art-Net, NDI |
+| 2.5G / 5GBASE-T | 2,5 / 5 Gbps | Velocidad de línea | 100 m, norma (Cat5e/Cat6) | RJ45 | Switches modernos |
+| 10GBASE-T | 10 Gbps | Velocidad de línea | 55 m Cat6 / 100 m Cat6A, norma | RJ45 | NDI multicanal, NAS |
+| 10GBASE-SR / LR | 10 Gbps | Velocidad de línea | 300–400 m OM3/OM4 / 10 km OS2, norma | LC, SFP+ | Backbone |
+
+#### 11.1.5 Almacenamiento interno
+
+| Interfaz | Cifra nominal | Qué expresa | Distancia y origen | Conector | Uso |
+|---|---|---|---|---|---|
+| SATA III | 6 Gbps | Velocidad de línea (~550 MB/s útiles) | 1 m, especificación | SATA | SSD y HDD |
+| PCIe 4.0 ×4 | ≈ 7,9 GB/s | Carga útil por sentido | Interno | M.2 | NVMe |
+
+#### 11.1.6 Audio digital
+
+| Interfaz | Cifra nominal | Qué expresa | Distancia y origen | Conector | Uso |
+|---|---|---|---|---|---|
+| AES3 | 2 canales | Canales por cable (hasta 192 kHz) | ~100 m con cable de 110 Ω, práctica recomendada por AES | XLR | Audio digital profesional |
+| ADAT | 8 canales a 48 kHz (4 a 96 kHz con S/MUX) | Canales | ~10 m en fibra plástica, práctica | TOSLINK | Expansión de entradas |
+| MADI (AES10) | 64 canales a 48 kHz | Canales | 100 m coaxial, norma; ~2 km fibra multimodo | BNC, SC | Multipista |
+| AES50 | 48 × 48 canales a 48 kHz por puerto | Canales | 100 m Cat5e, fabricante | etherCON | X32, M32, WING |
+| Dante | Hasta 512 × 512 según el equipo | Canales (los define el chip o la tarjeta) | 100 m por tramo de cobre, norma Ethernet | RJ45 | Audio sobre IP |
 
 ### 11.2 Grado de protección IP (IEC 60529)
+
+<!-- desc: Qué significan los dos dígitos del grado IP frente a polvo y agua. -->
 
 **Primer dígito — sólidos**
 
@@ -2194,9 +3695,13 @@ A4 = 210 × 297 mm · A3 = 297 × 420 mm · A5 = 148 × 210 mm · Carta (US Lett
 **Complemento IK (IEC 62262, impacto)**: IK00 (sin protección) … IK06 (1 J) · IK07 (2 J) · IK08 (5 J) · IK09 (10 J) · **IK10 (20 J)**.
 
 ### 11.3 Tabla de pixel pitch LED
+
+<!-- desc: Píxeles por metro cuadrado y distancias de visión según el pitch. -->
 Ver 3.2.1 (incluye píxeles/m², resolución por gabinete, distancias mínima/óptima/retina).
 
 ### 11.4 Referencia rápida de decibeles
+
+<!-- desc: Equivalencias rápidas de decibeles en potencia y tensión, y suma de niveles. -->
 
 | ΔdB | Razón de potencia | Razón de voltaje/presión |
 |---|---|---|
@@ -2241,6 +3746,8 @@ Ver 3.2.1 (incluye píxeles/m², resolución por gabinete, distancias mínima/ó
 
 ### 11.5 Tabla de calibres AWG ↔ mm² (cobre)
 
+<!-- desc: Calibres AWG, sección en mm² y corriente orientativa en cobre. -->
+
 | AWG | Diámetro (mm) | Sección (mm²) | Resistencia (Ω/km a 20 °C) | Ampacidad 60 °C | 75 °C | 90 °C | Uso típico |
 |---|---|---|---|---|---|---|---|
 | 24 | 0,51 | 0,205 | 84,2 | — | — | — | Datos (Cat5e/6) |
@@ -2271,6 +3778,8 @@ Ver 3.2.1 (incluye píxeles/m², resolución por gabinete, distancias mínima/ó
 | > 50 m | 10 AWG o amplificación cercana / línea 70–100 V | 8 AWG o reubicar amplificadores |
 
 ### 11.6 Pinouts de conectores
+
+<!-- desc: Tabla de pinouts y acceso a los diagramas interactivos. -->
 
 Versión interactiva con diagramas: [abrir Pinouts de conectores](#/pin).
 
@@ -2305,6 +3814,8 @@ Versión interactiva con diagramas: [abrir Pinouts de conectores](#/pin).
 **DB25 Tascam/AES59**: ver 1.5.1.
 
 ### 11.7 Guía de decisión rápida ("¿qué formato o protocolo elijo?")
+
+<!-- desc: Qué formato, protocolo o conector elegir según la tarea. -->
 
 | Escenario | Elección recomendada | Por qué |
 |---|---|---|
@@ -2341,6 +3852,8 @@ Versión interactiva con diagramas: [abrir Pinouts de conectores](#/pin).
 
 ### 11.8 Fórmulas esenciales
 
+<!-- desc: Accesos a las fórmulas por materia. -->
+
 Las fórmulas están en su propia sección, con notación matemática, variables y notas desplegables:
 
 - [Audio digital y DSP](#ref:13.12) · [Acústica arquitectónica](#ref:13.13) · [Aislamiento y control de ruido](#ref:13.14) · [Acústica ambiental y ocupacional](#ref:13.15)
@@ -2353,6 +3866,8 @@ Las fórmulas están en su propia sección, con notación matemática, variables
 ## 12. NORMATIVAS
 
 ### 12.1 Organismos de normalización
+
+<!-- desc: Quién publica cada norma: ISO, IEC, AES, SMPTE, ESTA, ICONTEC y más. -->
 
 > Las normas se revisan periódicamente: antes de un informe técnico o una licitación, verifica la edición vigente con el organismo emisor (ISO, IEC, AES, ITU, ICONTEC, ministerios).
 
@@ -2376,6 +3891,8 @@ Las fórmulas están en su propia sección, con notación matemática, variables
 | **OMS** (WHO) | Salud pública | Guías de ruido ambiental, escucha segura |
 
 ### 12.2 Acústica de salas y recintos
+
+<!-- desc: Medición de parámetros de salas, acústica de aulas, oficinas abiertas y espacios por uso. -->
 
 ::: ficha ISO 3382-1
 titulo: Medición de parámetros acústicos de salas — Salas de espectáculos
@@ -2463,6 +3980,8 @@ resumen: Curvas NC y RNC para especificar el ruido de fondo admisible de climati
 
 ### 12.3 Aislamiento acústico en edificios
 
+<!-- desc: Índices de aislamiento, ensayos en laboratorio y en obra, y predicción. -->
+
 ::: ficha ISO 717-1
 titulo: Evaluación del aislamiento a ruido aéreo
 organismo: ISO
@@ -2512,6 +4031,8 @@ resumen: Medición con máquina de impactos y cálculo del IIC (Impact Insulatio
 :::
 
 ### 12.4 Ruido ambiental
+
+<!-- desc: Resolución 0627 con sus tablas, Ley 2450, normas ISO de medición y propagación, y guías de la OMS. -->
 
 ::: ficha Resolución 0627 de 2006
 titulo: Norma nacional de emisión de ruido y ruido ambiental
@@ -2587,7 +4108,17 @@ organismo: OMS
 resumen: Niveles recomendados para proteger la salud: tráfico 53 dB Lden / 45 dB Lnight, ferrocarril 54/44, aviones 45/40, eólico 45 dB Lden y ocio 70 dB LAeq,24h promedio anual.
 :::
 
+::: ficha Ley 2450 de 2025
+titulo: Ley contra el ruido: política de calidad acústica
+organismo: Congreso de Colombia
+resumen: Fija objetivos, lineamientos y competencias de entes territoriales, autoridades ambientales y de policía para formular la política nacional de calidad acústica (ruido y vibraciones).
+---
+Sancionada el 4 de marzo de 2025. Ordenó crear la política nacional en doce meses; en 2026 un tribunal de Santander ordenó al Gobierno acelerar su expedición. La Res. 0627 de 2006 sigue siendo la referencia de límites mientras la nueva política se reglamenta. Texto en el [Gestor Normativo](https://www1.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=259638).
+:::
+
 ### 12.5 Ruido ocupacional y escucha segura
+
+<!-- desc: Exposición laboral al ruido en Colombia y el mundo, protectores auditivos y escucha segura en eventos. -->
 
 ::: ficha Resolución 1792 de 1990
 titulo: Valores límite permisibles para exposición ocupacional al ruido
@@ -2659,6 +4190,8 @@ resumen: Requisitos para audífonos y reproductores personales: medir la dosis s
 
 ### 12.6 Medición e instrumentación acústica
 
+<!-- desc: Sonómetros, calibradores, filtros de banda y micrófonos de medición. -->
+
 ::: ficha IEC 61672
 titulo: Sonómetros
 organismo: IEC
@@ -2726,6 +4259,8 @@ resumen: Método estándar para combinar fuentes de incertidumbre (tipo A y B) y
 :::
 
 ### 12.7 Audio profesional, interfaces y archivos
+
+<!-- desc: Interfaces AES, MADI, AES67, sincronía, archivos BWF y ADM, y producción multicanal. -->
 
 ::: ficha AES3
 titulo: Audio digital serie de dos canales
@@ -2867,6 +4402,8 @@ resumen: Protocolo de control musical: MIDI 1.0 (1983, 31 250 baud, 7 bit) y MID
 
 ### 12.8 Sonoridad, radiodifusión y escucha crítica
 
+<!-- desc: BS.1770, EBU R 128, ATSC A/85 y recomendaciones de escucha crítica. -->
+
 ::: ficha ITU-R BS.1770
 titulo: Algoritmos de medición de sonoridad y pico real
 organismo: ITU
@@ -2989,7 +4526,17 @@ organismo: NFPA
 resumen: Incluye los sistemas de comunicación de emergencia por voz y sus requisitos de audibilidad e inteligibilidad.
 :::
 
+::: ficha AES75
+titulo: Medición del nivel máximo lineal de altavoces con ruido M-Noise
+organismo: AES
+resumen: Método para obtener un nivel máximo de altavoz comparable entre fabricantes, con una señal que imita la densidad espectral y los picos de la música.
+---
+Indica distancia, banda, entorno y criterio de compresión junto al valor. Ver [Medición de dos canales](#ref:2.10) y la norma en [aes.org](https://aes.org/standards/AES75/).
+:::
+
 ### 12.10 Video y radiodifusión
+
+<!-- desc: Timecode, espacios de color, HDR, video por IP y formatos de entrega. -->
 
 ::: ficha SMPTE ST 12-1
 titulo: Código de tiempo
@@ -3052,6 +4599,8 @@ resumen: Estándar de TDT adoptado en Colombia.
 :::
 
 ### 12.11 Espectáculos: iluminación, rigging y escenarios
+
+<!-- desc: DMX, RDM, sACN, RDMnet, truss, estructuras temporales y equipos de elevación. -->
 
 ::: ficha ANSI E1.11 (DMX512-A)
 titulo: Protocolo de control de iluminación
@@ -3127,10 +4676,12 @@ resumen: Código de práctica británico muy usado en giras para diseño, instal
 
 ### 12.12 Seguridad eléctrica, equipos y redes
 
+<!-- desc: RETIE, NTC 2050, RETILAP, compatibilidad electromagnética, conectores y cableado de red. -->
+
 ::: ficha RETIE
 titulo: Reglamento Técnico de Instalaciones Eléctricas
 organismo: MinEnergía (Colombia)
-resumen: Reglamento obligatorio para instalaciones y productos eléctricos en Colombia; actualizado por la Res. 40117 de 2024.
+resumen: Reglamento obligatorio para instalaciones y productos eléctricos en Colombia. Estructura vigente de la Res. 40117 de 2024, modificada por la Res. 40304 de 2025 y la Res. 40284 de junio de 2026.
 :::
 
 ::: ficha NTC 2050
@@ -3199,11 +4750,41 @@ organismo: NFPA
 resumen: Base de la NTC 2050; incluye artículos para escenarios y eventos (518, 520, 525).
 :::
 
+### 12.13 Eventos en Colombia: referencias por consulta
+
+<!-- desc: Ruido, calidad acústica, escucha segura, instalaciones eléctricas, aglomeraciones en Bogotá, espectro RF y estructuras temporales: qué registrar en cada caso. -->
+
+| Consulta | Referencia | Qué registrar en la ficha del evento |
+|---|---|---|
+| Ruido emitido y ruido ambiental | [Res. 0627 de 2006](https://www.minambiente.gov.co/wp-content/uploads/2021/10/Resolucion-0627-de-2006.pdf) · [IDEAM, normatividad de ruido](https://ideam.gov.co/nuestra-entidad/estudios-ambientales/aire/ruido/normatividad) | Tipo de evaluación, tabla aplicable, sector, horario, receptor y método. Consultar el marco vigente para la fecha y el municipio. Ver [Ruido ambiental](#ref:12.4). |
+| Política nacional de calidad acústica | [Ley 2450 de 2025](https://www1.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=259638) | Alcance, competencias y articulación con la reglamentación. |
+| Escucha del público | [OMS, estándar de escucha segura](https://iris.who.int/bitstream/handle/10665/352277/9789240043114-eng.pdf) | Máximo 100 dB LAeq,15 min con medición, protección auditiva, zonas de descanso y otras medidas. Público, personal expuesto y vecinos son tres evaluaciones distintas: una cifra en FOH no resuelve las tres. |
+| Instalaciones eléctricas | [RETIE, MinEnergía](https://www.minenergia.gov.co/es/misional/energia-electrica-2/reglamentos-tecnicos/reglamento-t%C3%A9cnico-de-instalaciones-el%C3%A9ctricas-retie/) | Edición y modificaciones aplicables (Res. 40117 de 2024, modificada en 2025 y por la Res. 40284 de junio de 2026), régimen de transición y responsable técnico. Separar la hoja de consumos del diseño y la inspección. |
+| Eventos con aglomeración en Bogotá | [SUGA, Secretaría de Gobierno](https://www.gobiernobogota.gov.co/noticias/suga-tecnologia-planeacion-servicio) | Recinto, categoría de la actividad, entidad competente, versión del procedimiento y documentos pedidos. En Cúcuta y otras ciudades, consultar la autoridad local. |
+| Espectro para micrófonos e IEM | [Agencia Nacional del Espectro](https://www.ane.gov.co/) | Banda exacta del equipo, disposición vigente y condiciones de uso. El escaneo muestra ocupación; la autorización se consulta en la regulación. Ver [RF de escenario](#ref:1.14). |
+| Estructuras temporales y truss | [ESTA, normas publicadas](https://tsp.esta.org/tsp/documents/published_docs.php) · [ANSI E1.21](https://tsp.esta.org/tsp/documents/docs/ANSI%20E1.21-2023.pdf) | E1.21 trata estructuras temporales al aire libre; E1.2, truss y torres de aluminio. Anotar alcance, edición y documentación del fabricante del sistema real. |
+| Iluminación y redes de control | [ESTA Technical Standards Program](https://tsp.esta.org/tsp/documents/published_docs.php) | E1.11 (DMX512-A), E1.20 (RDM), E1.31 (sACN), E1.33 (RDMnet): qué interoperabilidad se quiere comprobar y qué versión declara el equipo. |
+
+::: ficha SUGA (Bogotá)
+titulo: Sistema Único de Gestión para aglomeraciones de público
+organismo: Alcaldía de Bogotá
+resumen: Plataforma para registrar y obtener la autorización de eventos con aglomeración de público en Bogotá, con los documentos técnicos y de seguridad que pide cada categoría.
+:::
+
+::: ficha ANE
+titulo: Agencia Nacional del Espectro
+organismo: Gobierno de Colombia
+resumen: Entidad técnica que planea, vigila y controla el espectro radioeléctrico. Su información define qué bandas pueden usar micrófonos inalámbricos, IEM y enlaces en el país.
+:::
+
+
 ---
 
 ## 13. FÓRMULAS
 
 ### 13.1 Matemáticas generales
+
+<!-- desc: Logaritmos, ecuación cuadrática, trigonometría, números complejos y decibeles. -->
 
 ::: formula Propiedades de los logaritmos
 $$\log(ab)=\log a+\log b \qquad \log\frac{a}{b}=\log a-\log b \qquad \log a^{n}=n\log a$$
@@ -3252,6 +4833,8 @@ $$L=10\log_{10}\frac{P}{P_0}=20\log_{10}\frac{A}{A_0}$$
 :::
 
 ### 13.2 Álgebra lineal
+
+<!-- desc: Vectores, matrices, determinantes, sistemas lineales, autovalores y transformaciones. -->
 
 ::: formula Producto punto y norma
 $$\mathbf a\cdot\mathbf b=\sum_{i} a_i b_i=\lVert\mathbf a\rVert\,\lVert\mathbf b\rVert\cos\theta \qquad \lVert\mathbf a\rVert=\sqrt{\mathbf a\cdot\mathbf a}$$
@@ -3319,6 +4902,8 @@ $$\operatorname{rango}(A)+\operatorname{nulidad}(A)=n$$
 
 ### 13.3 Cálculo diferencial e integral
 
+<!-- desc: Derivadas, integrales, métodos de integración, series de Taylor y Fourier. -->
+
 ::: formula Definición de derivada y reglas
 $$f'(x)=\lim_{h\to 0}\frac{f(x+h)-f(x)}{h}$$
 $$(fg)'=f'g+fg' \qquad \left(\frac{f}{g}\right)'=\frac{f'g-fg'}{g^{2}} \qquad \frac{d}{dx}f(g(x))=f'(g(x))\,g'(x)$$
@@ -3357,6 +4942,8 @@ $$\lim_{x\to a}\frac{f(x)}{g(x)}=\lim_{x\to a}\frac{f'(x)}{g'(x)}\quad\text{si s
 :::
 
 ### 13.4 Cálculo multivariado y vectorial
+
+<!-- desc: Gradiente, divergencia, rotacional, integrales múltiples, teoremas integrales y optimización con Lagrange. -->
 
 ::: formula Gradiente y derivada direccional
 $$\nabla f=\left(\frac{\partial f}{\partial x},\frac{\partial f}{\partial y},\frac{\partial f}{\partial z}\right) \qquad D_{\mathbf u}f=\nabla f\cdot\hat{\mathbf u}$$
@@ -3401,7 +4988,15 @@ $$\oint_C(P\,dx+Q\,dy)=\iint_D\left(\frac{\partial Q}{\partial x}-\frac{\partial
 $$\oint_C\mathbf F\cdot d\mathbf r=\iint_S(\nabla\times\mathbf F)\cdot d\mathbf S \qquad \oiint_S\mathbf F\cdot d\mathbf S=\iiint_V\nabla\cdot\mathbf F\,dV$$
 :::
 
+::: formula Lagrange con dos restricciones
+$$\nabla f=\lambda\nabla g+\mu\nabla h \qquad g(x,y,z)=c_1 \qquad h(x,y,z)=c_2$$
+- Resolver el sistema completo (cinco ecuaciones en \(x, y, z, \lambda, \mu\)) y comprobar que \(\nabla g\) y \(\nabla h\) no sean paralelos en el punto.
+- Ejemplo: minimizar \(x^2+y^2+z^2\) con \(x+y+z=3\) y \(x-y=0\). Resultado: punto \((1,1,1)\), valor mínimo 3.
+:::
+
 ### 13.5 Ecuaciones diferenciales y transformada de Laplace
+
+<!-- desc: EDO de primer y segundo orden, oscilador amortiguado, transformada de Laplace y sistemas de primer orden. -->
 
 ::: formula EDO lineal de primer orden (factor integrante)
 $$y'+P(x)\,y=Q(x) \qquad \mu(x)=e^{\int P\,dx} \qquad y=\frac{1}{\mu}\left[\int\mu\,Q\,dx+C\right]$$
@@ -3447,6 +5042,8 @@ $$f(0^{+})=\lim_{s\to\infty}sF(s) \qquad f(\infty)=\lim_{s\to 0}sF(s)$$
 :::
 
 ### 13.6 Física: mecánica, oscilaciones y fluidos
+
+<!-- desc: Cinemática, dinámica, energía, rotación, oscilaciones y fluidos, incluido el sistema de tanques acoplados. -->
 
 ::: formula Movimiento rectilíneo uniformemente acelerado
 $$v=v_0+at \qquad x=x_0+v_0t+\tfrac12at^{2} \qquad v^{2}=v_0^{2}+2a\,\Delta x$$
@@ -3503,6 +5100,8 @@ $$F=G\frac{m_1m_2}{r^{2}} \qquad G=6{,}674\times10^{-11}\ \text{N·m}^{2}/\text{
 
 ### 13.7 Ondas y acústica física
 
+<!-- desc: Ecuación de onda, velocidad del sonido, impedancia, intensidad, nivel y efecto Doppler. -->
+
 ::: formula Ecuación de onda acústica
 $$\frac{\partial^{2}p}{\partial x^{2}}=\frac{1}{c^{2}}\frac{\partial^{2}p}{\partial t^{2}} \qquad \nabla^{2}p=\frac{1}{c^{2}}\frac{\partial^{2}p}{\partial t^{2}}$$
 :::
@@ -3558,6 +5157,8 @@ $$|p|=2P\left|\cos\frac{\Delta\varphi}{2}\right| \qquad \Delta\varphi=\frac{2\pi
 :::
 
 ### 13.8 Electricidad y magnetismo
+
+<!-- desc: Coulomb, Gauss, potencial, capacitancia, Ampère, Faraday, inductancia y Maxwell. -->
 
 ::: formula Ley de Coulomb y campo eléctrico
 $$F=k\frac{q_1q_2}{r^{2}} \qquad E=\frac{F}{q}=k\frac{q}{r^{2}} \qquad k=\frac{1}{4\pi\varepsilon_0}\approx8{,}99\times10^{9}\ \text{N·m}^{2}/\text{C}^{2}$$
@@ -3619,6 +5220,8 @@ $$\nabla\times\mathbf E=-\frac{\partial\mathbf B}{\partial t} \qquad \nabla\time
 
 ### 13.9 Circuitos de corriente continua
 
+<!-- desc: Ohm, Kirchhoff, divisores, Thévenin, Norton y potencia en corriente continua. -->
+
 ::: formula Ley de Ohm y potencia
 $$V=IR \qquad P=VI=I^{2}R=\frac{V^{2}}{R}$$
 :::
@@ -3656,6 +5259,8 @@ $$R_a=\frac{R_{ab}R_{ac}}{R_{ab}+R_{ac}+R_{bc}} \qquad R_{ab}=\frac{R_aR_b+R_bR_
 :::
 
 ### 13.10 Circuitos de corriente alterna y filtros
+
+<!-- desc: Fasores, impedancias, RLC, resonancia, potencia en AC, trifásica y filtros RC y RL. -->
 
 ::: formula Señal senoidal y valores característicos
 $$v(t)=V_p\sin(\omega t+\varphi) \qquad V_{\text{rms}}=\frac{V_p}{\sqrt2} \qquad V_{pp}=2V_p \qquad \omega=2\pi f$$
@@ -3711,6 +5316,8 @@ $$\frac{V_2}{V_1}=\frac{N_2}{N_1}=\frac{I_1}{I_2} \qquad Z_{\text{entrada}}=Z_{\
 
 ### 13.11 Electrónica analógica
 
+<!-- desc: Amplificadores operacionales, filtros activos, transistores, ruido térmico y bits efectivos de un convertidor. -->
+
 ::: formula Amplificadores operacionales básicos
 $$G_{\text{inv}}=-\frac{R_f}{R_{\text{in}}} \qquad G_{\text{no inv}}=1+\frac{R_f}{R_g} \qquad V_{\text{dif}}=\frac{R_2}{R_1}(V_2-V_1)$$
 $$V_{\text{sum}}=-R_f\left(\frac{V_1}{R_1}+\frac{V_2}{R_2}+\cdots\right) \qquad V_{\text{int}}=-\frac{1}{RC}\int V_{\text{in}}\,dt$$
@@ -3745,7 +5352,15 @@ $$P_{\text{reg}}=(V_{\text{in}}-V_{\text{out}})\,I \qquad R_{\text{LED}}=\frac{V
 $$f_{555}=\frac{1{,}44}{(R_1+2R_2)C} \qquad D=\frac{R_1+R_2}{R_1+2R_2} \qquad t_{\text{mono}}=1{,}1\,RC$$
 :::
 
+::: formula Bits efectivos de un convertidor (ENOB)
+$$ENOB=\frac{SINAD-1{,}76}{6{,}02}$$
+- \(SINAD\) en dB, medido con un seno a escala completa; anotar amplitud, frecuencia y ancho de banda de la medición.
+- 74 dB de SINAD equivalen a unos 12 bits efectivos.
+:::
+
 ### 13.12 Audio digital y procesamiento de señales (DSP)
+
+<!-- desc: Muestreo, cuantización, dither, DFT, convolución, biquads, filtros peine, coherencia y estimación de retardo. -->
 
 ::: formula Muestreo y teorema de Nyquist
 $$x[n]=x(nT_s) \qquad T_s=\frac{1}{f_s} \qquad f_{\max}<\frac{f_s}{2}$$
@@ -3861,7 +5476,27 @@ $$SNR_{\text{jitter}}=-20\log_{10}\left(2\pi f\,t_j\right)$$
 - \(t_j\): jitter rms del reloj [s]. A 20 kHz con 1 ns de jitter → ≈78 dB.
 :::
 
+::: formula Función de transferencia y coherencia
+$$H(f)=\frac{S_{xy}(f)}{S_{xx}(f)} \qquad \gamma^{2}(f)=\frac{\left|S_{xy}(f)\right|^{2}}{S_{xx}(f)\,S_{yy}(f)}$$
+- \(x\): referencia; \(y\): medición; \(S_{xy}\): espectro cruzado promediado; \(S_{xx}, S_{yy}\): espectros de potencia.
+- \(\gamma^2\) va de 0 a 1. Indicar longitud de segmento, ventana y número de promedios; confiar solo en las frecuencias con coherencia alta. Ver [Medición de dos canales](#ref:2.10).
+:::
+
+::: formula Retardo por correlación cruzada
+$$k_p=\arg\max_{k}\,R_{xy}[k] \qquad \hat\tau=\frac{k_p}{f_s}$$
+- \(k_p\): desfase en muestras del pico de la correlación cruzada. 144 muestras a 48 kHz dan 3 ms.
+- Definir el orden de las entradas y el signo; reflexiones o señales periódicas pueden dar varios picos.
+:::
+
+::: formula Ancho de banda equivalente de ruido de una ventana (ENBW)
+$$ENBW=f_s\,\frac{\sum_n w[n]^{2}}{\left(\sum_n w[n]\right)^{2}}\ [\text{Hz}] \qquad ENBW_{\text{bins}}=N\,\frac{\sum_n w[n]^{2}}{\left(\sum_n w[n]\right)^{2}}$$
+- Rectangular: 1 bin; Hann: 1,5 bins; Blackman-Harris de 4 términos: unos 2 bins.
+- Necesario para pasar de un espectro a densidad espectral (V²/Hz) y comparar ruido medido con ventanas distintas.
+:::
+
 ### 13.13 Acústica arquitectónica
+
+<!-- desc: Sabine, Eyring, distancia crítica, modos, Schroeder, parámetros ISO 3382 e inteligibilidad. -->
 
 ::: formula Tiempo de reverberación (Sabine)
 $$T_{60}=\frac{0{,}161\,V}{A+4mV} \qquad A=\sum_i S_i\alpha_i+\sum_j N_jA_j$$
@@ -3950,6 +5585,8 @@ $$\%AL_{\text{cons}}\approx\frac{200\,r^{2}\,T_{60}^{2}\,(n+1)}{V\,Q}$$
 
 ### 13.14 Aislamiento acústico y control de ruido
 
+<!-- desc: Índice de reducción, ley de masa, coincidencia, pared doble, suma de niveles y barreras. -->
+
 ::: formula Índice de reducción sonora
 $$\tau=\frac{W_t}{W_i} \qquad R=10\log\frac1\tau$$
 :::
@@ -3999,6 +5636,8 @@ $$L_{\text{fuente}}=10\log\left(10^{L_{\text{total}}/10}-10^{L_{\text{fondo}}/10
 :::
 
 ### 13.15 Acústica ambiental y ocupacional
+
+<!-- desc: Leq, SEL, Lden, nivel de evaluación con correcciones K y dosis de exposición al ruido. -->
 
 ::: formula Nivel continuo equivalente
 $$L_{eq,T}=10\log\left[\frac1T\int_0^{T}10^{L(t)/10}\,dt\right]$$
@@ -4060,6 +5699,8 @@ $$D=100\sum_i\frac{C_i}{T_i}\ [\%] \qquad T_i=\frac{8\ \text{h}}{2^{(L_i-L_c)/q}
 
 ### 13.16 Electroacústica y altavoces
 
+<!-- desc: Thiele-Small, sensibilidad, desplazamiento, bass-reflex, crossovers y potencia de amplificación. -->
+
 ::: formula Parámetros Thiele-Small: relaciones
 $$Q_{ts}=\frac{Q_{ms}Q_{es}}{Q_{ms}+Q_{es}} \qquad f_s=\frac{1}{2\pi\sqrt{M_{ms}C_{ms}}} \qquad V_{as}=\rho c^{2}S_d^{2}C_{ms}$$
 $$Q_{es}=\frac{2\pi f_sM_{ms}R_e}{(Bl)^{2}} \qquad Q_{ms}=\frac{2\pi f_sM_{ms}}{R_{ms}}$$
@@ -4119,10 +5760,18 @@ $$Z_{\text{serie}}=\sum Z_i \qquad \frac{1}{Z_{\text{par}}}=\sum\frac{1}{Z_i}$$
 
 ### 13.17 Sonido en vivo y sistemas
 
+<!-- desc: Retardos de refuerzos, nivel con la distancia, SPL de un sistema, line arrays, subwoofers y ganancia antes de realimentación. -->
+
 ::: formula Retardo por distancia
-$$t=\frac{d}{c} \qquad t_{\text{torre}}=\frac{d}{c}+(10\text{–}15\ \text{ms}) \qquad N_{\text{muestras}}=t\,f_s$$
+$$t=\frac{d}{c} \qquad N_{\text{muestras}}=t\,f_s$$
+- A 20 °C, \(c \approx 343\) m/s: unos 2,92 ms por metro.
 :::
 
+::: formula Retardo de un refuerzo (torre de delay o fill)
+$$\tau_{\text{añadido}}=\frac{d_{\text{principal}}-d_{\text{refuerzo}}}{c}+\tau_{e,\text{principal}}-\tau_{e,\text{refuerzo}}$$
+- \(d\): distancia de cada fuente al mismo punto de escucha; \(\tau_e\): latencias electrónicas ya existentes en cada camino (procesadores, red, amplificadores).
+- Ejemplo: 24 m al principal y 7 m al refuerzo, a 343 m/s y misma latencia: unos 49,6 ms. Es un punto de partida: se verifica midiendo, y el ajuste de precedencia (unos milisegundos extra) se decide después de alinear.
+:::
 ::: formula Variación de nivel con la distancia
 $$\Delta L=20\log\frac{r_2}{r_1}\ \text{(fuente puntual)} \qquad \Delta L=10\log\frac{r_2}{r_1}\ \text{(fuente lineal, campo cercano)}$$
 :::
@@ -4151,16 +5800,19 @@ $$f_{\text{nulo},n}=\frac{2n+1}{2\,\Delta t} \qquad \Delta t=\frac{\Delta d}{c}$
 :::
 
 ::: formula Ganancia acústica potencial y necesaria
-$$PAG=20\log\frac{D_1\,D_0}{D_s\,D_2} \qquad NAG=20\log\frac{D_0}{EAD}+10\log NOM+6$$
-- \(D_0\): orador–oyente más lejano; \(D_1\): micrófono–altavoz; \(D_2\): altavoz–oyente más lejano; \(D_s\): orador–micrófono; \(EAD\): distancia acústica equivalente; \(NOM\): micrófonos abiertos. Debe cumplirse \(PAG\ge NAG\).
+$$PAG=20\log\frac{D_1\,D_0}{D_s\,D_2}-10\log NOM-6 \qquad NAG=20\log\frac{D_0}{EAD}$$
+- \(D_0\): orador–oyente más lejano; \(D_1\): micrófono–altavoz; \(D_2\): altavoz–oyente más lejano; \(D_s\): orador–micrófono; \(EAD\): distancia acústica equivalente (a qué distancia se oiría bien sin sistema); \(NOM\): micrófonos abiertos. Todas las distancias en el mismo plano y unidad.
+- Convención de Shure: la penalización por micrófonos abiertos y el margen de estabilidad de 6 dB se restan de PAG. El sistema funciona si \(PAG \ge NAG\).
+- Ejemplo: \(D_0=20\), \(D_1=6\), \(D_2=15\), \(D_s=0{,}6\), \(EAD=2\) m y dos micrófonos abiertos: PAG ≈ 13,5 dB y NAG = 20 dB, no alcanza. Acercar el micrófono a 0,3 m (+6 dB) y cerrar el segundo (+3 dB) da PAG ≈ 22,5 dB ≥ 20 dB.
 :::
-
 ::: formula Cobertura de un altavoz
 $$W=2d\tan\frac{\theta}{2}$$
 - \(\theta\): ángulo de cobertura (−6 dB); \(d\): distancia al plano de audiencia.
 :::
 
 ### 13.18 Video, pantallas y energía eléctrica
+
+<!-- desc: Ancho de banda de video, pantallas LED, proyección, potencia, corriente y caída de tensión. -->
 
 ::: formula Ancho de banda de video sin compresión
 $$R=W\cdot H\cdot fps\cdot b \qquad b_{4:2:2}=2\,N_{\text{bit}} \qquad b_{4:4:4}=3\,N_{\text{bit}} \qquad b_{4:2:0}=1{,}5\,N_{\text{bit}}$$
@@ -4188,11 +5840,110 @@ $$\Delta V_{1\varphi}=\frac{2\,L\,I\,R_{\text{km}}}{1000} \qquad \Delta V_{3\var
 $$E=P\cdot t\ [\text{kWh}] \qquad \text{costo}=E\cdot\text{tarifa}$$
 :::
 
+### 13.19 Estadística, metrología e incertidumbre
+
+<!-- desc: Media y varianza, incertidumbre de la media y de una medida derivada, incertidumbre expandida, promedios en dB y regresión lineal. -->
+
+::: formula Media y varianza muestral
+$$\bar x=\frac1n\sum_{i=1}^{n}x_i \qquad s^{2}=\frac{1}{n-1}\sum_{i=1}^{n}\left(x_i-\bar x\right)^{2}$$
+- \(s\): desviación típica muestral. Se divide entre \(n-1\) porque la media se estimó con los mismos datos.
+:::
+
+::: formula Incertidumbre típica de la media (tipo A)
+$$u(\bar x)=\frac{s}{\sqrt n}$$
+- Para observaciones independientes en condiciones comparables (la misma posición, repetida). La dispersión entre butacas describe variación espacial: responde otra pregunta.
+:::
+
+::: formula Incertidumbre por resolución o por límites (tipo B)
+$$u=\frac{a}{\sqrt3} \qquad u_{\text{resolución}}=\frac{\delta}{2\sqrt3}$$
+- \(a\): semiamplitud de un intervalo donde el valor puede estar con igual probabilidad (distribución rectangular); \(\delta\): resolución del instrumento. Un sonómetro que muestra décimas tiene \(u \approx 0{,}03\) dB por resolución.
+:::
+
+::: formula Propagación de incertidumbre
+$$u_c^{2}(y)=\sum_{i}\left(\frac{\partial f}{\partial x_i}\right)^{2}u^{2}(x_i)+2\sum_{i<j}\frac{\partial f}{\partial x_i}\frac{\partial f}{\partial x_j}\,u(x_i,x_j)$$
+- Aproximación de primer orden para \(y=f(x_1,\dots,x_n)\). Con entradas independientes, el término de covarianza desaparece.
+- Ejemplo: diferencia de dos distancias con incertidumbres independientes de 0,10 m: \(\sqrt{0{,}10^2+0{,}10^2}\approx0{,}14\) m. Referencia: [JCGM, Guía GUM](https://www.bipm.org/en/committees/jc/jcgm/publications).
+:::
+
+::: formula Incertidumbre expandida
+$$U=k\,u_c$$
+- \(k=2\) da un intervalo de aproximadamente 95 % si la distribución es cercana a la normal. Expresar el resultado como \(y \pm U\) e indicar \(k\).
+:::
+
+::: formula Promedio de niveles en decibeles
+$$\bar L=10\log\left(\frac1n\sum_{i=1}^{n}10^{L_i/10}\right)$$
+- Promedio energético: 90 y 80 dB promedian 87,4 dB, no 85. El promedio aritmético solo es aceptable si los valores difieren poco.
+:::
+
+::: formula Regresión lineal por mínimos cuadrados
+$$m=\frac{\sum(x_i-\bar x)(y_i-\bar y)}{\sum(x_i-\bar x)^{2}} \qquad b=\bar y-m\bar x \qquad R^{2}=1-\frac{\sum(y_i-\hat y_i)^{2}}{\sum(y_i-\bar y)^{2}}$$
+- \(m\): pendiente; \(b\): intercepto; \(R^2\): fracción de la variación explicada por la recta. Revisar siempre los residuos: un \(R^2\) alto no garantiza que el modelo sea lineal.
+:::
+
+::: formula Coeficiente de correlación de Pearson
+$$r=\frac{\sum(x_i-\bar x)(y_i-\bar y)}{\sqrt{\sum(x_i-\bar x)^{2}\,\sum(y_i-\bar y)^{2}}}$$
+- Va de −1 a 1 y mide relación lineal, no causalidad.
+:::
+
+### 13.20 Control, redes, sincronía y fabricación
+
+<!-- desc: Direccionamiento DMX, reloj de bits I²S/TDM, margen óptico, deriva entre relojes, conversiones muestras-ms-cuadros, resolución LED y tolerancias. -->
+
+::: formula Direccionamiento DMX por bloques
+$$\text{fin}=\text{inicio}+\text{huella}-1 \qquad N_{\max}=\left\lfloor\frac{513-\text{inicio}}{\text{huella}}\right\rfloor$$
+- Bloques iguales y contiguos en un universo, con inicio de 1 a 512. Desde 001 caben 9 luminarias de 53 canales (001–477) y quedan libres 478–512.
+- Con huellas distintas, sumar huellas en orden y comprobar que ningún fin pase de 512 ni se solape con el inicio siguiente.
+:::
+
+::: formula Reloj de bits de audio serial
+$$f_{BCLK}=f_s\times N_{\text{ranuras}}\times N_{\text{bits por ranura}}$$
+- I²S estéreo: 2 ranuras. TDM: 4, 8 o 16. A 48 kHz, 8 ranuras de 32 bits dan 12,288 MHz. Cuentan las ranuras físicas, no los bits útiles. Ver [Audio serial](#ref:5.7).
+:::
+
+::: formula Ancho de banda de audio sin comprimir
+$$R=N_{\text{canales}}\,f_s\,N_{\text{bits}}$$
+- 64 canales a 48 kHz y 24 bits: 73,7 Mb/s de carga útil, sin contar encabezados de paquete.
+:::
+
+::: formula Margen de un enlace de fibra
+$$M=P_{Tx,\min}-S_{Rx}-\left(\alpha L+N_c\,L_c+N_e\,L_e\right)$$
+- \(P_{Tx,\min}\) [dBm]: potencia mínima del transmisor; \(S_{Rx}\) [dBm]: sensibilidad del receptor; \(\alpha\) [dB/km]: atenuación de la fibra; \(L_c, L_e\): pérdida por conector y por empalme.
+- Ejemplo: −5 dBm, −17 dBm y 7 dB de pérdidas dejan 5 dB. Ver [Fallas de red y presupuestos](#ref:8.8).
+:::
+
+::: formula Deriva entre dos relojes libres
+$$\Delta t\approx T\,\Delta_{\text{ppm}}\times10^{-6}$$
+- Con 50 ppm de diferencia durante una hora: 0,18 s, unos 4,5 cuadros a 25 fps. Un desfase fijo al inicio no crece; la deriva sí, y se corrige con un reloj común.
+:::
+
+::: formula Conversión entre muestras, tiempo y cuadros
+$$t=\frac{N}{f_s} \qquad N_{\text{cuadros}}=t\cdot fps \qquad N_{\text{muestras por cuadro}}=\frac{f_s}{fps}$$
+- Un cuadro a 25 fps dura 40 ms, que son 1920 muestras a 48 kHz. A 29,97 fps no hay un número entero de muestras por cuadro.
+:::
+
+::: formula Resolución de una pantalla LED por gabinetes
+$$W_{px}=N_{\text{columnas}}\,W_{\text{gabinete,px}} \qquad H_{px}=N_{\text{filas}}\,H_{\text{gabinete,px}}$$
+- 12 × 6 gabinetes de 128 × 128 píxeles: 1536 × 768. Repartir los píxeles por puerto del procesador según su límite. Ver [Cadena de señal de video](#ref:3.6).
+:::
+
+::: formula Acumulación de tolerancias
+$$T_{\text{peor caso}}=\sum_i\left|t_i\right| \qquad T_{\text{RSS}}=\sqrt{\sum_i t_i^{2}}$$
+- Para una cadena lineal de cotas con coeficientes ±1. Tres piezas de ±0,2 mm: ±0,6 mm en el peor caso y unos ±0,35 mm estadísticos (esto último supone variaciones independientes y centradas).
+:::
+
+::: formula Compensación de kerf
+$$d_{\text{trayectoria}}=d_{\text{pieza}}\pm\frac{k}{2}$$
+- \(k\): ancho del corte. Hacia afuera en contornos exteriores y hacia adentro en agujeros. Ver [Tolerancias y kerf](#ref:6.7).
+:::
+
+
 ---
 
 ## 14. FORMATOS DE ARCHIVO
 
 ### 14.1 Audio sin compresión (PCM)
+
+<!-- desc: WAV, BWF, RF64, W64, AIFF y CAF: audio sin comprimir para grabar, editar y entregar. -->
 
 ::: ficha WAV
 titulo: Waveform Audio File Format
@@ -4264,6 +6015,8 @@ specs: Tamaño máx.=64 bit; Códecs=PCM, ALAC, AAC, Opus, etc.; Soporte=Apple (
 
 ### 14.2 Audio sin pérdidas (lossless)
 
+<!-- desc: FLAC, ALAC, WavPack y APE: compresión que reconstruye la señal exacta. -->
+
 ::: ficha FLAC
 titulo: Free Lossless Audio Codec
 ext: .flac
@@ -4304,6 +6057,8 @@ specs: Profundidad=8–32 bit; Soporte=limitado
 :::
 
 ### 14.3 Audio con pérdida (lossy)
+
+<!-- desc: MP3, AAC, Vorbis, Opus y WMA: compresión perceptual para distribución. -->
 
 ::: ficha MP3
 titulo: MPEG-1/2 Audio Layer III
@@ -4360,6 +6115,8 @@ specs: Estado=legado; Soporte=Windows, limitado en otros sistemas
 :::
 
 ### 14.4 Alta resolución, multicanal e inmersivo
+
+<!-- desc: DSD, Dolby, DTS, ADM, MPEG-H, Ambisonics e IAMF: alta resolución, multicanal e inmersivo. -->
 
 ::: ficha DSD (DSF / DFF)
 titulo: Direct Stream Digital
@@ -4428,6 +6185,8 @@ specs: Códecs=Opus, AAC, FLAC, PCM; Uso=streaming (YouTube) y televisores
 :::
 
 ### 14.5 Control, partituras y proyectos de audio
+
+<!-- desc: MIDI, MusicXML, AAF, OMF, DAWproject, sesiones de DAW, SFZ, DDP y CUE. -->
 
 ::: ficha MIDI (SMF)
 titulo: Standard MIDI File
@@ -4502,6 +6261,8 @@ resumen: Describe las pistas y tiempos de un archivo de audio continuo (álbum e
 
 ### 14.6 Contenedores de video
 
+<!-- desc: MP4, MOV, MKV, MXF, WebM, MPEG-TS y AVI: qué transporta cada contenedor. -->
+
 ::: ficha MP4
 titulo: MPEG-4 Part 14
 ext: .mp4 .m4v .m4a
@@ -4563,6 +6324,8 @@ specs: Estado=legado
 
 ### 14.7 Códecs de edición, intermedios y para servidores de medios
 
+<!-- desc: ProRes, DNxHR, CineForm, HAP, NotchLC y códecs de cámara para editar y reproducir en vivo. -->
+
 ::: ficha Apple ProRes
 titulo: ProRes 422 Proxy, LT, 422, HQ, 4444, 4444 XQ
 ext: .mov (también .mxf)
@@ -4623,6 +6386,8 @@ resumen: Para gráficos y overlays con transparencia usa ProRes 4444, HAP Alpha,
 :::
 
 ### 14.8 Códecs de entrega y distribución
+
+<!-- desc: H.264, H.265, AV1, VP9, VVC, MPEG-2 y JPEG 2000 para entregar y distribuir. -->
 
 ::: ficha H.264 / AVC
 titulo: Advanced Video Coding (ITU-T H.264 / MPEG-4 Part 10)
@@ -4686,6 +6451,8 @@ specs: Profundidad=hasta 16 bit; Modos=con o sin pérdida; Uso=DCP (hasta 250 Mb
 
 ### 14.9 Formatos RAW de cámara
 
+<!-- desc: BRAW, ProRes RAW, R3D, ARRIRAW, CinemaDNG y RAW de Canon y Sony. -->
+
 ::: ficha Blackmagic RAW (BRAW)
 titulo: Blackmagic RAW
 ext: .braw
@@ -4734,6 +6501,8 @@ resumen: Formatos RAW de las cámaras de cine de Canon (Cinema RAW Light) y Sony
 :::
 
 ### 14.10 Subtítulos, listas de edición y metadatos
+
+<!-- desc: SRT, WebVTT, closed captions, TTML, ASS, EDL y líneas de tiempo intercambiables. -->
 
 ::: ficha SRT
 titulo: SubRip Subtitle
@@ -4787,3 +6556,64 @@ resumen: FCPXML (Final Cut Pro), XML de Premiere/FCP7 y OpenTimelineIO (abierto,
 :::
 
 ---
+
+### 14.11 Datos de equipos, escenas y mediciones
+
+<!-- desc: GDTF, MVR, GLL, CLF, FRD y ZMA, IES y LDT, y SOFA: formatos con los que se intercambian datos de luminarias, altavoces y mediciones. -->
+
+::: ficha GDTF
+titulo: General Device Type Format (DIN SPEC 15800)
+ext: .gdtf
+tipo: Descripción de luminarias
+resumen: Archivo abierto que describe una luminaria: modos DMX, geometría, ruedas, emisores y modelo 3D. Lo leen consolas, visualizadores y CAD.
+---
+Contenedor ZIP con XML y modelos 3D. Lo publican los fabricantes en GDTF Share. Comprobar revisión y modo frente al manual del equipo. Ver [Perfiles GDTF y escenas MVR](#ref:4.6).
+:::
+
+::: ficha MVR
+titulo: My Virtual Rig
+ext: .mvr
+tipo: Escena de iluminación y escenografía
+resumen: Intercambia una escena completa (posiciones, direcciones DMX, capas, truss y GDTF de cada equipo) entre CAD, consola y visualizador.
+---
+Al importar, revisar unidades, orientación, modos y conteo de equipos. Usado por Vectorworks, grandMA3, Capture, Depence y otros.
+:::
+
+::: ficha GLL
+titulo: Generic Loudspeaker Library (AFMG)
+ext: .gll
+tipo: Datos de directividad de altavoces
+resumen: Describe un altavoz o un arreglo con su geometría, directividad por frecuencia, sensibilidad y filtros; se usa en EASE y EASE Focus.
+---
+Los fabricantes los publican por modelo; el GLL Viewer gratuito muestra polares y respuestas. Confirmar que el GLL corresponde a la versión de firmware y preset usados.
+:::
+
+::: ficha CLF
+titulo: Common Loudspeaker Format
+ext: .cf2 (.cf1 en la versión anterior)
+tipo: Datos de directividad de altavoces
+resumen: Formato abierto de directividad y respuesta de altavoces, independiente del programa de simulación, con visor gratuito.
+:::
+
+::: ficha FRD y ZMA
+titulo: Respuesta en frecuencia e impedancia en texto
+ext: .frd · .zma
+tipo: Mediciones de transductores
+resumen: Archivos de texto con columnas frecuencia, magnitud y fase (FRD) o frecuencia, impedancia y fase (ZMA). Son la entrada de simuladores de crossover como VituixCAD o XSim.
+---
+Anotar con qué micrófono, distancia, ventana y referencia de fase se midieron; dos FRD solo se pueden sumar si comparten la misma referencia temporal.
+:::
+
+::: ficha IES y LDT
+titulo: Distribución fotométrica de luminarias
+ext: .ies · .ldt
+tipo: Fotometría
+resumen: Describen cómo reparte la luz una luminaria (IES LM-63 en América, EULUMDAT en Europa). Se usan en DIALux, Relux, AGi32 y visualizadores.
+:::
+
+::: ficha SOFA
+titulo: Spatially Oriented Format for Acoustics (AES69)
+ext: .sofa
+tipo: Datos acústicos espaciales
+resumen: Formato estándar para funciones de transferencia relacionadas con la cabeza (HRTF) y respuestas al impulso direccionales, usado en audio binaural y espacial.
+:::

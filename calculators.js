@@ -238,8 +238,9 @@
   function save(id, vals) { try { localStorage.setItem("enc-calc-" + id, JSON.stringify(vals)); } catch (e) {} }
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-  function renderCalculators(root, focusId) {
-    root.innerHTML = CALCS.map((c) => {
+  function renderCalculators(root, focusId, list) {
+    const items = list || CALCS;
+    root.innerHTML = items.map((c) => {
       const saved = load(c.id);
       const fields = c.fields.map((fd) => {
         const val = saved[fd.k] ?? fd.v;

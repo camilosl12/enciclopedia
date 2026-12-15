@@ -1,5 +1,5 @@
 // Service worker generado por tools/build.py — permite usar la enciclopedia sin internet.
-const CACHE = "enciclopedia-26becb3982";
+const CACHE = "enciclopedia-2dee327d00";
 const ASSETS = [
   "./",
   "index.html",
@@ -14,6 +14,7 @@ const ASSETS = [
   "fonts/source-sans-3-latin-400-normal.woff2",
   "fonts/source-sans-3-latin-600-normal.woff2",
   "fonts/source-sans-3-latin-700-normal.woff2",
+  "fonts/archivo-latin-wdth-normal.woff2",
   "katex/katex.min.css",
   "katex/fonts/KaTeX_AMS-Regular.woff2",
   "katex/fonts/KaTeX_Caligraphic-Bold.woff2",

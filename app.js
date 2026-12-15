@@ -19,7 +19,7 @@
   const TYPES = ["Software", "Formato", "Protocolo", "Conector", "Fórmula", "Norma", "Tabla", "Guía de decisión", "Glosario", "Herramienta web", "Guía"];
   const SO = { Mac: "macOS", Win: "Windows", Lin: "Linux", Web: "Navegador", iOS: "iOS/iPad", And: "Android" };
   const LIC = { OSS: "Código abierto", Gratis: "Gratis", Freemium: "Freemium", Pago: "Pago único", Sub: "Suscripción" };
-  const KIND = { calc: "Calculadora", pin: "Pinout", sec: "Sección", formula: "Fórmula" };
+  const KIND = { calc: "Calculadora", pin: "Pinout", sec: "Sección", formula: "Fórmula", term: "Término" };
   // Áreas de consulta rápida (no aparecen en «Temas»)
   const REF_AREAS = ["formulas", "normas", "formatos", "tablas"];
   const CALC_KW = {
@@ -37,6 +37,8 @@
   const SYN = {
     terminador: ["terminador", "terminacion", "terminar", "terminal"], terminacion: ["terminacion", "terminador", "terminar"],
     delay: ["delay", "retardo"], retardo: ["retardo", "delay"],
+    law: ["law", "ley"], direcciones: ["direcciones", "direccion", "direccionamiento"], direccion: ["direccion", "direccionamiento"],
+    glosario: ["glosario", "termino"], significado: ["significado", "glosario"],
     pinout: ["pinout", "pines", "conector", "pin"], pinouts: ["pinout", "pines", "conector", "pin"], pines: ["pines", "pinout", "pin"],
     conector: ["conector", "conectores", "pinout"], cable: ["cable", "cableado"], calibre: ["calibre", "awg"],
     altavoz: ["altavoz", "altavoces", "parlante", "bafle"], parlante: ["parlante", "altavoz"], microfono: ["microfono", "micro", "mic"],
@@ -45,6 +47,7 @@
 
   // Entrada principal para siglas ambiguas: si se busca solo la sigla, esta ficha va primero.
   const CANON = {
+    rist: "video sobre ip", nmos: "video sobre ip", visca: "visca",
     dmx: "dmx512-a", midi: "midi 1.0", osc: "osc", rdm: "rdm", sacn: "sacn", "art-net": "art-net", artnet: "art-net",
     dante: "dante", aes67: "aes67", avb: "avb", madi: "madi", adat: "adat", aes3: "aes3", spdif: "s/pdif",
     hdmi: "hdmi", sdi: "sdi", ndi: "ndi", srt: "srt", poe: "802.3af", xlr: "xlr-3", trs: "trs 6,35", rj45: "rj45",
@@ -63,8 +66,9 @@
 
   /* ---------- Utilidades ---------- */
   const DIA = /[̀-ͯ]/g;
-  const norm = (s) => (s || "").normalize("NFD").replace(DIA, "").toLowerCase();
-  const normKeep = (s) => [...(s || "")].map((c) => { const n = c.normalize("NFD").replace(DIA, "").toLowerCase(); return n.length === 1 ? n : (c.toLowerCase().slice(0, 1) || " "); }).join("");
+  const SUP = { "¹": "1", "²": "2", "³": "3" };
+  const norm = (s) => (s || "").replace(/[¹²³]/g, (c) => SUP[c]).normalize("NFD").replace(DIA, "").toLowerCase();
+  const normKeep = (s) => [...(s || "")].map((c) => { if (SUP[c]) return SUP[c]; const n = c.normalize("NFD").replace(DIA, "").toLowerCase(); return n.length === 1 ? n : (c.toLowerCase().slice(0, 1) || " "); }).join("");
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const pad = (n) => String(n).padStart(2, "0");
   const store = {
@@ -169,7 +173,7 @@
     if (e.kind === "calc") total += 4;
     else if (e.kind === "pin") total += terms.some((t) => PIN_INTENT.has(t.t)) ? 8 : 2;
     else if (e.kind === "sec" && labelHits) total += 3;
-    else if (e.kind === "ficha") total += 3;
+    else if (e.kind === "ficha" || e.kind === "term") total += 3;
     else if (e.kind === "formula") total += 2;
     else if (e.kind === "row") total += 1;
     if (e.area === "acerca") total -= 15;
@@ -238,15 +242,14 @@
   function quickLinks() {
     const tablas = AREAS.find((a) => a.id === "tablas");
     const decision = tablas && tablas.subs.find((s) => s.type === "Guía de decisión");
-    const count = (id) => { const a = AREAS.find((x) => x.id === id); return a ? a.subs.reduce((n, s) => n + s.items.filter((it) => it.k === "formula" || it.k === "ficha").length, 0) : 0; };
     return [
-      { route: "calc", href: "#/calc", ico: ICON.calc, t: "Calculadoras", d: `${(window.CALCS || []).length} herramientas: delay, dB, LED, carga eléctrica…` },
-      { route: "formulas", href: "#/a/formulas", ico: ICON.sigma, t: "Fórmulas", d: `${count("formulas")} fórmulas por materia, con variables` },
-      { route: "normas", href: "#/a/normas", ico: ICON.book, t: "Normativas", d: `${count("normas")} normas de acústica, ruido, audio y video` },
-      { route: "formatos", href: "#/a/formatos", ico: ICON.file, t: "Formatos de archivo", d: `${count("formatos")} fichas de audio y video: WAV, FLAC, ProRes, H.264…` },
-      { route: "pin", href: "#/pin", ico: ICON.plug, t: "Pinouts de conectores", d: "XLR, DMX, TRS, RJ45, Speakon, USB-C, MIDI…" },
-      { route: "tablas", href: "#/a/tablas", ico: ICON.table, t: "Tablas de referencia", d: "IP, decibeles, AWG, interfaces" },
-      decision && { route: "decision", href: `#/s/${decision.id}`, ico: ICON.route, t: "Guías de decisión", d: "¿Qué formato o protocolo elijo?", side: true },
+      { route: "calc", href: "#/calc", ico: ICON.calc, t: "Calculadoras", d: "Delay, decibeles, modos de sala, LED, carga eléctrica, subredes" },
+      { route: "formulas", href: "#/a/formulas", ico: ICON.sigma, t: "Fórmulas", d: "Por materia, desde álgebra lineal hasta acústica ambiental" },
+      { route: "normas", href: "#/a/normas", ico: ICON.book, t: "Normativas", d: "Acústica, ruido, audio, video, eventos y electricidad" },
+      { route: "formatos", href: "#/a/formatos", ico: ICON.file, t: "Formatos de archivo", d: "Audio y video, con especificaciones y usos" },
+      { route: "pin", href: "#/pin", ico: ICON.plug, t: "Pinouts", d: "XLR, DMX, TRS, RJ45, Speakon, USB-C, MIDI" },
+      { route: "tablas", href: "#/a/tablas", ico: ICON.table, t: "Tablas de referencia", d: "Interfaces, grados IP, decibeles, calibres AWG" },
+      decision && { route: "decision", href: `#/s/${decision.id}`, ico: ICON.route, t: "Guías de decisión", d: "Qué formato, protocolo o conector elegir", side: true },
     ].filter(Boolean);
   }
 
@@ -258,13 +261,13 @@
     for (const a of AREAS) {
       if (a.id === "acerca" || REF_AREAS.includes(a.id)) continue;
       h += `<div class="nav-group" data-area="${a.id}">
-        <a class="nav-area" href="#/a/${a.id}"><span class="nav-num">${pad(a.n)}</span><span>${esc(a.short)}</span></a>
+        <a class="nav-area" href="#/a/${a.id}"><span class="strip"></span><span>${esc(a.short)}</span></a>
         <div class="nav-subs">${a.subs.map((s) => `<a href="#/s/${s.id}" data-sub="${s.id}"><span class="sn">${esc(s.num)}</span>${esc(s.t)}</a>`).join("")}</div>
       </div>`;
     }
     h += `<div class="nav-sep"></div>
       <a class="nav-link" href="#/a/acerca" data-route="acerca"><span class="ni">${ICON.info}</span>Acerca del proyecto</a>
-      <button class="nav-link" id="themeSide"><span class="ni">${ICON.moon}</span>Tema claro / oscuro</button>`;
+      <button class="nav-link" id="themeSide"><span class="ni">${ICON.moon}</span>Cambiar tema</button>`;
     sidebar.innerHTML = h;
     sidebar.addEventListener("click", (e) => { if (e.target.closest("a")) document.body.classList.remove("nav-open"); });
   }
@@ -320,7 +323,7 @@
     const note = root.querySelector(".filter-note");
     if (note) {
       note.hidden = !hidden;
-      note.querySelector("span").textContent = `${hidden} filas ocultas por los filtros de sistema/licencia.`;
+      note.querySelector("span").textContent = "Algunas filas están ocultas por los filtros de sistema o licencia.";
     }
   }
 
@@ -341,89 +344,80 @@
   function pushRecent(id) { const r = store.get("enc-recent", []).filter((x) => x !== id); r.unshift(id); store.set("enc-recent", r.slice(0, 8)); }
 
   /* ---------- Vistas ---------- */
-  function setView(name) { document.body.dataset.view = name; }
+  function setView(name, area) {
+    document.body.dataset.view = name;
+    if (area) main.dataset.area = area; else delete main.dataset.area;
+  }
 
   function viewHome() {
     setView("home");
     const content = AREAS.filter((a) => a.id !== "acerca" && !REF_AREAS.includes(a.id));
-    const nItems = INDEX.filter((e) => e.kind !== "sec" && e.kind !== "calc" && e.kind !== "pin").length;
-    const nForm = INDEX.filter((e) => e.kind === "formula").length;
-    const v = (window.ENC_META && window.ENC_META.version) || "";
-    const examples = ["pinout XLR", "Sabine", "Res. 0627", "ProRes", "delay por distancia", "IP65", "ley de masa", "Opus"];
-    const quick = quickLinks().filter((q) => !q.side).map((q) => [q.href, q.ico, q.t, q.d]);
+    const examples = ["pinout XLR", "Sabine", "Res. 0627", "ProRes", "delay por distancia", "compresor", "ley de masa"];
+    const quick = quickLinks().filter((q) => !q.side);
     const mine = [...new Set([...favs(), ...store.get("enc-recent", [])])].filter((id) => SUBS.has(id)).slice(0, 6);
+    const exLinks = examples.map((x) => `<a href="#/q/${encodeURIComponent(x)}">${esc(x)}</a>`);
     main.innerHTML = `
-      <section class="home-hero">
-        <h1>¿Qué necesitas consultar?</h1>
-        <form class="hero-search" id="heroForm" role="search">
-          <span class="hs-ico">${ICON.search}</span>
-          <input id="heroQ" type="search" placeholder="Busca un protocolo, conector, fórmula o software…" autocomplete="off" spellcheck="false" aria-label="Buscar">
-          <button class="btn" type="submit">Buscar</button>
-        </form>
-        <div class="examples"><span>Prueba:</span>${examples.map((x) => `<a href="#/q/${encodeURIComponent(x)}">${esc(x)}</a>`).join("")}</div>
-      </section>
+      <div class="home">
+        <section class="home-head">
+          <h1>Enciclopedia técnica</h1>
+          <p>Consulta de audio, acústica, video, iluminación, electrónica, fabricación, programación y redes.</p>
+          <form class="hero-search" id="heroForm" role="search">
+            <span class="hs-ico">${ICON.search}</span>
+            <input id="heroQ" type="search" placeholder="Protocolo, conector, fórmula, norma o software" autocomplete="off" spellcheck="false" aria-label="Buscar">
+            <button class="btn" type="submit">Buscar</button>
+          </form>
+          <p class="examples">Prueba con ${exLinks.slice(0, -1).join(", ")} o ${exLinks[exLinks.length - 1]}.</p>
+        </section>
 
-      <h2 class="block-title">Consulta rápida</h2>
-      <div class="quick-grid">${quick.map(([href, ico, t, d]) => `
-        <a class="quick" href="${href}"><span class="q-ico">${ico}</span><span><b>${t}</b><small>${d}</small></span></a>`).join("")}
-      </div>
-
-      ${mine.length ? `<h2 class="block-title">Tus accesos <small>guardados y recientes</small></h2>
-      <div class="mine">${mine.map((id) => { const { sub, area } = SUBS.get(id); return `<a class="mine-link" href="#/s/${id}">${isFav(id) ? `<span class="fav-dot">${ICON.star}</span>` : ""}<span><b>${esc(sub.t)}</b><small>${esc(area.short)}</small></span></a>`; }).join("")}</div>` : ""}
-
-      <h2 class="block-title">Explorar por tema</h2>
-      <div class="topic-grid">${content.map((a) => `
-        <a class="topic" href="#/a/${a.id}">
-          <span class="t-num">${pad(a.n)}</span>
-          <span class="t-body"><b>${esc(a.short)}</b><small>${esc(a.desc)}</small><em>${a.subs.length} ${a.subs.length === 1 ? "sección" : "secciones"}</em></span>
-        </a>`).join("")}
-      </div>
-
-      <section class="about">
-        <h2 class="block-title">Acerca de esta edición</h2>
-        <div class="about-grid">
-          <div><b>${nItems.toLocaleString("es-CO")}</b><span>entradas</span></div>
-          <div><b>${nForm}</b><span>fórmulas</span></div>
-          <div><b>${(window.CALCS || []).length}</b><span>calculadoras</span></div>
-          <div><b>${esc(v || "—")}</b><span>actualización</span></div>
+        <div class="home-cols">
+          <section>
+            <h2 class="sec-title">Consulta rápida</h2>
+            <nav class="tool-list">${quick.map((q) => `
+              <a href="${q.href}">${q.ico}<b>${esc(q.t)}</b><small>${esc(q.d)}</small></a>`).join("")}
+            </nav>
+          </section>
+          <section>
+            <h2 class="sec-title">Temas</h2>
+            <nav class="topic-list">${content.map((a) => `
+              <a href="#/a/${a.id}" data-area="${a.id}"><span class="tab">${a.n}</span><b>${esc(a.short)}</b><small>${esc(a.desc)}</small></a>`).join("")}
+            </nav>
+          </section>
         </div>
-        <p>Funciona sin internet después de abrirla una vez; en el celular puedes agregarla a la pantalla de inicio. <a href="#/a/acerca">Historial de cambios y documentación</a> · <a href="https://github.com/camilosl12/enciclopedia" target="_blank" rel="noopener">Repositorio</a></p>
-      </section>`;
+
+        ${mine.length ? `<section class="mine">
+          <h2 class="sec-title">Guardados y recientes</h2>
+          <div class="mine-links">${mine.map((id) => { const { sub, area } = SUBS.get(id); return `<a href="#/s/${id}" data-area="${area.id}">${isFav(id) ? ICON.star : '<span class="strip"></span>'}${esc(sub.t)}</a>`; }).join("")}</div>
+        </section>` : ""}
+      </div>`;
     $("#heroForm").addEventListener("submit", (ev) => { ev.preventDefault(); const v2 = $("#heroQ").value.trim(); if (v2) location.hash = `#/q/${encodeURIComponent(v2)}`; });
     markSidebar("home");
-    document.title = "Enciclopedia Técnica Personal";
+    document.title = "Enciclopedia técnica";
     window.scrollTo(0, 0);
   }
 
   function viewArea(areaId) {
     const area = AREAS.find((a) => a.id === areaId);
     if (!area) return viewHome();
-    setView("area");
+    setView("area", area.id);
     main.innerHTML = `
-      <nav class="crumbs"><a href="#/">Inicio</a><span>›</span>${esc(area.short)}</nav>
+      <nav class="crumbs"><a href="#/">Inicio</a></nav>
       <header class="page-head">
-        <div class="eyebrow">${area.id === "acerca" ? "Proyecto" : REF_AREAS.includes(area.id) ? "Consulta rápida" : `Área ${pad(area.n)}`}</div>
-        <h1>${esc(area.title)}</h1>
+        <h1>${REF_AREAS.includes(area.id) || area.id === "acerca" ? "" : `<span class="tab">${area.n}</span>`}<span>${esc(area.title)}</span></h1>
         ${area.desc ? `<p class="lead">${esc(area.desc)}</p>` : ""}
       </header>
-      <div class="sec-grid">${area.subs.map((s) => `
-        <a class="sec-card" href="#/s/${s.id}">
-          <span class="sc-top"><span class="sc-num">${esc(s.num)}</span><span class="tag">${esc(s.type)}</span>${s.new ? '<span class="tag new">Nuevo</span>' : ""}</span>
-          <b>${esc(s.t)}</b>
-          <small>${esc(s.desc)}</small>
-          <em>${s.items.length} ${area.id === "formulas" ? "fórmulas" : area.id === "normas" ? "normas" : area.id === "formatos" ? "formatos" : "entradas"}${s.toc.length ? ` · ${s.toc.length} apartados` : ""}</em>
-        </a>`).join("")}
-      </div>`;
+      <nav class="sec-list">${area.subs.map((s) => `
+        <a class="sec-row" href="#/s/${s.id}"><span class="tab">${esc(s.num)}</span><b>${esc(s.t)}</b><small>${esc(s.desc)}</small></a>`).join("")}
+      </nav>`;
     markSidebar(null, area.id);
-    document.title = `${area.short} · Enciclopedia`;
+    document.title = `${area.short} · Enciclopedia técnica`;
     window.scrollTo(0, 0);
   }
 
   function viewSection(subId, anchor) {
     const ref = SUBS.get(subId);
     if (!ref) return viewHome();
-    setView("section");
     const { sub, area, i } = ref;
+    setView("section", area.id);
     const prev = area.subs[i - 1], next = area.subs[i + 1];
     const last = store.sget("enc-last-search", null);
     const fromSearch = last && last.fresh;
@@ -442,19 +436,18 @@
     main.innerHTML = `
       <div class="reader">
         <article class="reader-main">
-          ${fromSearch ? `<a class="back-search" href="#/q/${encodeURIComponent(last.q)}" data-back="1">${ICON.back}Volver a los ${last.n} resultados de «${esc(last.q || "filtros")}»</a>` : ""}
-          <nav class="crumbs"><a href="#/">Inicio</a><span>›</span><a href="#/a/${area.id}">${esc(area.short)}</a><span>›</span>${anchorLabel ? `<a href="#/s/${sub.id}">${esc(sub.t)}</a><span>›</span>${esc(anchorLabel)}` : esc(sub.t)}</nav>
+          ${fromSearch ? `<a class="back-search" href="#/q/${encodeURIComponent(last.q)}" data-back="1">${ICON.back}Volver a los resultados de «${esc(last.q || "filtros")}»</a>` : ""}
+          <nav class="crumbs"><a href="#/">Inicio</a><span>/</span><a class="crumb-area" href="#/a/${area.id}">${esc(area.short)}</a>${anchorLabel ? `<span>/</span><a href="#/s/${sub.id}">${esc(sub.t)}</a>` : ""}</nav>
           <header class="page-head">
-            <div class="eyebrow">${esc(sub.num)} · ${esc(sub.type)}${sub.new ? " · Nuevo" : ""}</div>
             <div class="title-row">
-              <h1>${esc(sub.t)}</h1>
+              <h1><span class="tab">${esc(sub.num)}</span><span>${esc(sub.t)}</span></h1>
               <div class="head-actions">
                 ${/<details/.test(sub.html) ? `<button class="tool-btn" id="expandAll" aria-pressed="false" title="Abrir o cerrar todos los desplegables">${ICON.expand}<span>Expandir todo</span></button>` : ""}
                 <button class="fav-btn${isFav(sub.id) ? " on" : ""}" id="favBtn" aria-pressed="${isFav(sub.id)}" title="Guardar en tus accesos">${ICON.star}<span>${isFav(sub.id) ? "Guardado" : "Guardar"}</span></button>
               </div>
             </div>
           </header>
-          ${tocInline ? `<nav class="toc-inline"><span>En esta sección:</span>${sub.toc.map((t) => `<a href="#/s/${sub.id}/${t.id}">${esc(t.t)}</a>`).join("")}</nav>` : ""}
+          ${tocInline ? `<nav class="toc-inline"><span>En esta sección</span>${sub.toc.map((t) => `<a href="#/s/${sub.id}/${t.id}">${esc(t.t)}</a>`).join("")}</nav>` : ""}
           ${hasFilterable ? `<div class="filter-note" hidden><span></span> <button class="link-btn" data-clear-row="1">Mostrar todo</button></div>` : ""}
           <div class="content">${sub.html}</div>
           <nav class="pager">
@@ -473,7 +466,7 @@
     });
     applyRowFilters();
     pushRecent(sub.id);
-    document.title = `${sub.t} · Enciclopedia`;
+    document.title = `${sub.t} · Enciclopedia técnica`;
     markSidebar(null, area.id, sub.id);
     $("#expandAll")?.addEventListener("click", (ev) => {
       const b = ev.currentTarget, on = b.getAttribute("aria-pressed") !== "true";
@@ -524,11 +517,11 @@
   function resultRow(e, terms, big) {
     const snip = e.d && e.d !== e.l ? snippet(e.d, terms, big ? 190 : 140) : "";
     const tags = [...(e.so || []).map((x) => SO[x]), ...(e.lic || []).map((x) => LIC[x])];
-    return `<a class="res${big ? " big" : ""}" href="${hrefFor(e)}">
-      <span class="res-top"><span class="tag k-${e.kind}">${esc(kindLabel(e))}</span><span class="res-path">${esc(pathFor(e))}</span></span>
+    return `<a class="res${big ? " big" : ""}" href="${hrefFor(e)}" data-area="${e.area || "ref"}">
+      <span class="res-path">${esc(pathFor(e))}</span>
       <span class="res-title">${highlight(e.l, terms)}</span>
       ${snip ? `<span class="res-snip">${highlight(snip, terms)}</span>` : ""}
-      ${tags.length ? `<span class="res-tags">${tags.map((t) => `<span class="mini">${esc(t)}</span>`).join("")}</span>` : ""}
+      ${tags.length ? `<span class="res-tags">${tags.map((t) => `<span>${esc(t)}</span>`).join("")}</span>` : ""}
     </a>`;
   }
 
@@ -539,14 +532,13 @@
     const empty = !terms.length;
     let h = `<header class="results-head">
         <h1>${empty ? (onlyRowFilters() ? "Software filtrado" : "Secciones filtradas") : `Resultados para «${esc(q)}»`}</h1>
-        <span>${results.length} ${results.length === 1 ? "coincidencia" : "coincidencias"}</span>
       </header>${activeFilterChips()}`;
     if (!results.length) {
-      h += `<div class="empty"><b>Sin resultados.</b> Prueba con menos palabras o sinónimos (por ejemplo «retardo» en vez de «delay»)${filtersActive() ? ", o quita algún filtro" : ""}.</div>`;
+      h += `<p class="empty">No hay coincidencias. Prueba con menos palabras o con un sinónimo, por ejemplo «retardo» en vez de «delay»${filtersActive() ? ", o quita algún filtro" : ""}.</p>`;
     } else if (!empty) {
       const top = results.slice(0, 3);
       const rest = results.slice(3);
-      h += `<h2 class="block-title">Mejores coincidencias</h2><div class="top-res">${top.map((e) => resultRow(e, terms, true)).join("")}</div>`;
+      h += `<section class="res-section"><div class="res-list top-res">${top.map((e) => resultRow(e, terms, true)).join("")}</div></section>`;
       if (rest.length) {
         const groups = new Map();
         for (const e of rest.slice(0, 400)) {
@@ -554,53 +546,56 @@
           if (!groups.has(key)) groups.set(key, []);
           groups.get(key).push(e);
         }
-        h += `<h2 class="block-title">Más resultados</h2>`;
+        h += `<section class="res-section"><h2 class="sec-title">Más resultados</h2>`;
         const order = ["_quick", ...AREAS.map((a) => a.id)];
         for (const k of order) {
           const arr = groups.get(k);
           if (!arr) continue;
           const name = k === "_quick" ? "Consulta rápida" : AREAS.find((a) => a.id === k).short;
-          h += `<details class="res-group" ${arr.length <= 8 || groups.size <= 2 ? "open" : ""}><summary>${esc(name)} <span>${arr.length}</span></summary>
+          h += `<details class="res-group" ${arr.length <= 8 || groups.size <= 2 ? "open" : ""}><summary>${esc(name)}</summary>
             <div class="res-list">${arr.map((e) => resultRow(e, terms, false)).join("")}</div></details>`;
         }
+        h += "</section>";
       }
     } else {
       h += `<div class="res-list">${results.slice(0, 400).map((e) => resultRow(e, terms, false)).join("")}</div>`;
     }
     main.innerHTML = h;
     markSidebar("search");
-    document.title = `${q || "Filtros"} · Enciclopedia`;
+    document.title = `${q || "Filtros"} · Enciclopedia técnica`;
     const saved = store.sget("enc-restore-scroll", null);
     if (saved !== null) { requestAnimationFrame(() => window.scrollTo(0, saved)); store.sset("enc-restore-scroll", null); } else window.scrollTo(0, 0);
   }
 
   function viewCalc(id) {
-    setView("tool");
-    const cats = [...new Set((window.CALCS || []).map((c) => c.cat))];
+    setView("tool", "ref");
+    const calcs = window.CALCS || [];
+    const cats = [...new Set(calcs.map((c) => c.cat))];
     main.innerHTML = `
-      <nav class="crumbs"><a href="#/">Inicio</a><span>›</span>Calculadoras</nav>
-      <header class="page-head"><div class="eyebrow">Consulta rápida</div><h1>Calculadoras</h1>
-        <p class="lead">Elige una herramienta. Los resultados se recalculan al escribir y tus valores quedan guardados en este navegador.</p></header>
-      <div class="tool-index">${cats.map((cat) => `<div class="ti-group"><div class="fg-label">${esc(cat)}</div><div class="chips">${
-        (window.CALCS || []).filter((c) => c.cat === cat).map((c) => `<a class="chip" href="#/calc/${c.id}">${esc(c.title)}</a>`).join("")}</div></div>`).join("")}</div>
-      <div class="calc-grid" id="calcGrid"></div>`;
-    window.renderCalculators($("#calcGrid"), id);
+      <nav class="crumbs"><a href="#/">Inicio</a></nav>
+      <header class="page-head"><h1><span>Calculadoras</span></h1>
+        <p class="lead">Los resultados se recalculan al escribir y tus valores quedan guardados en este navegador.</p></header>
+      <div class="tool-index">${cats.map((cat) => `<div class="ti-group"><div class="fg-label">${esc(cat)}</div><div class="ti-links">${
+        calcs.filter((c) => c.cat === cat).map((c) => `<a href="#/calc/${c.id}">${esc(c.title)}</a>`).join("")}</div></div>`).join("")}</div>
+      ${cats.map((cat) => `<section class="calc-section"><h2 class="sec-title">${esc(cat)}</h2><div class="calc-grid" data-cat="${esc(cat)}"></div></section>`).join("")}`;
+    main.querySelectorAll(".calc-grid").forEach((g) => window.renderCalculators(g, id, calcs.filter((c) => c.cat === g.dataset.cat)));
     markSidebar("calc");
-    document.title = "Calculadoras · Enciclopedia";
-    if (!id) window.scrollTo(0, 0);
+    document.title = "Calculadoras · Enciclopedia técnica";
+    if (id) { const el = document.getElementById(`calc-${id}`); if (el) requestAnimationFrame(() => el.scrollIntoView({ block: "start" })); }
+    else window.scrollTo(0, 0);
   }
 
   function viewPin(n) {
-    setView("tool");
+    setView("tool", "ref");
     main.innerHTML = `
-      <nav class="crumbs"><a href="#/">Inicio</a><span>›</span>Pinouts de conectores</nav>
-      <header class="page-head"><div class="eyebrow">Consulta rápida</div><h1>Pinouts de conectores</h1>
-        <p class="lead">Diagramas de referencia. Confirma siempre con los números grabados en el conector y el manual del equipo.</p></header>
-      <div class="tool-index"><div class="chips">${(window.PINOUTS || []).map((p, i) => `<a class="chip" href="#/pin/${i}">${esc(p.short || p.t)}</a>`).join("")}</div></div>
+      <nav class="crumbs"><a href="#/">Inicio</a></nav>
+      <header class="page-head"><h1><span>Pinouts de conectores</span></h1>
+        <p class="lead">Diagramas de referencia. Confirma siempre con los números grabados en el conector y con el manual del equipo.</p></header>
+      <div class="tool-index"><div class="ti-links">${(window.PINOUTS || []).map((p, i) => `<a href="#/pin/${i}">${esc(p.short || p.t)}</a>`).join("")}</div></div>
       <div class="pin-grid" id="pinGrid"></div>`;
     window.renderPinouts($("#pinGrid"));
     markSidebar("pin");
-    document.title = "Pinouts · Enciclopedia";
+    document.title = "Pinouts · Enciclopedia técnica";
     if (n !== undefined && n !== "") {
       const el = document.getElementById(`pin-${n}`);
       if (el) requestAnimationFrame(() => { el.scrollIntoView({ block: "start" }); el.classList.add("focus"); });
@@ -635,9 +630,10 @@
 
   /* ---------- Eventos ---------- */
   function toggleTheme() {
-    const cur = document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
-    const next = cur === "light" ? "dark" : "light";
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = next;
+    const m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.content = next === "dark" ? "#121a21" : "#eef1f2";
     try { localStorage.setItem("enc-theme", next); } catch (e) {}
   }
 

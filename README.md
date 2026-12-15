@@ -1,12 +1,19 @@
 # Enciclopedia Técnica Personal
 
-Guía de consulta técnica: audio, acústica, video y pantallas LED, iluminación y energía, electrónica, CAD y fabricación, programación y redes, más páginas de consulta rápida con fórmulas por materia, normativas y formatos de archivo. Sitio estático para GitHub Pages, sin dependencias externas, instalable como app (PWA) y utilizable sin internet.
+Guía de consulta técnica personal: audio, acústica, video y pantallas LED, iluminación y energía, electrónica, CAD y fabricación, programación y redes, más páginas de consulta rápida con fórmulas por materia, normativas y formatos de archivo. Sitio estático para GitHub Pages, sin dependencias externas, instalable como app (PWA) y utilizable sin internet.
 
 ## Cómo editar el contenido
 
 1. Edita **`content/enciclopedia.md`** (única fuente de contenido).
    - `## N. Título` = área · `### N.N Título` = sección · tablas Markdown normales.
-   - `#### N.N.N Título` = apartado; en secciones con 3 o más apartados se muestran como bloques desplegables.
+   - Justo debajo de `### N.N Título` puede ir `<!-- desc: Una frase. -->`: es la descripción que aparece en el índice del área.
+   - `#### N.N.N Título` = apartado; en secciones con 3 o más apartados se muestran como bloques desplegables (el primero abierto, salvo en glosarios).
+   - Glosarios con listas de definición (término, significado y uso); cada término queda indexado en la búsqueda:
+     ```
+     Compresor
+     :   Qué es y cómo funciona.
+     :   **Uso:** para qué sirve en la práctica.
+     ```
    - Las tablas con columnas **SO** y **Licencia** se vuelven filtrables automáticamente.
    - Tablas de 6+ columnas con texto largo: las columnas a partir de la 5.ª se pliegan en una fila que se abre al tocarla.
    - Fórmulas en LaTeX: `\(x^2\)` en línea y `$$...$$` en bloque (se renderizan con KaTeX al construir; no hay JS de fórmulas en el navegador). Un `\quad` o `\qquad` de primer nivel separa ecuaciones que se acomodan solas en pantallas angostas.
@@ -40,7 +47,7 @@ Guía de consulta técnica: audio, acústica, video y pantallas LED, iluminació
 
 ```
 index.html            interfaz
-styles.css            tema claro/oscuro
+styles.css            diseño: tema claro (por defecto) y oscuro, un color por área
 app.js                rutas, búsqueda, filtros
 calculators.js        calculadoras (agregar objetos al arreglo CALCS)
 pinouts.js            diagramas SVG de conectores

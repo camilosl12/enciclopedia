@@ -313,7 +313,7 @@ def extract_blocks(md):
 
 
 def md_to_html(md):
-    return markdown.markdown(preprocess(md), extensions=["tables", "fenced_code", "sane_lists"], output_format="html5")
+    return markdown.markdown(preprocess(md), extensions=["tables", "fenced_code", "sane_lists", "def_list"], output_format="html5")
 
 
 DOMAIN_RE = re.compile(r"\b([a-z0-9][a-z0-9.-]*\.(?:com|org|net|nl|co|uk|xyz|app|io|ai|de|guru|edu|fm|gov)(?:/[\w./-]*)?)", re.I)
@@ -463,11 +463,13 @@ def collapse_blocks(soup, open_all):
     if len(h4s) < 2:
         return
     closed = not open_all and len(h4s) >= 3
-    for h in h4s:
+    # En secciones de contenido el primer bloque queda abierto; en glosarios, todos cerrados.
+    open_first = closed and soup.find("dl", class_="gloss") is None
+    for idx, h in enumerate(h4s):
         if h.parent is not soup:
             continue
         det = soup.new_tag("details", attrs={"class": "block"})
-        if not closed:
+        if not closed or (open_first and idx == 0):
             det["open"] = ""
         summ = soup.new_tag("summary")
         h.insert_before(det)
@@ -522,6 +524,36 @@ def enrich(html, sub_id, refs, open_all=False):
         hid = f"{sub_id}--h-{slug(txt)}"
         h["id"] = hid
         toc.append({"id": hid, "t": untoken_plain(split_num(txt)[1])})
+        # El número del subtítulo (1.1.1) se muestra discreto
+        first = h.contents[0] if h.contents else None
+        if isinstance(first, str):
+            m = re.match(r"^(\d+(?:\.\d+)+)\s+(.*)$", first, flags=re.S)
+            if m:
+                num_span = soup.new_tag("span", attrs={"class": "hn"})
+                num_span.string = m.group(1)
+                first.replace_with(m.group(2))
+                h.insert(0, num_span)
+    # Glosarios (listas de definición): término, significado y uso
+    for dl in soup.find_all("dl"):
+        if dl.get("class"):
+            continue
+        dl["class"] = ["gloss"]
+        for dt in dl.find_all("dt", recursive=False):
+            term = dt.get_text(" ", strip=True)
+            tid = f"{sub_id}--t-{slug(term)}"
+            while tid in used:
+                tid += "-b"
+            used.add(tid)
+            dt["id"] = tid
+            defs = []
+            sib = dt.find_next_sibling()
+            while sib is not None and sib.name == "dd":
+                strong = sib.find("strong")
+                if strong is not None and strong.get_text(strip=True).lower().startswith("uso") and sib.get_text(strip=True).lower().startswith("uso"):
+                    sib["class"] = ["use"]
+                defs.append(sib.get_text(" ", strip=True))
+                sib = sib.find_next_sibling()
+            items.append({"id": tid, "l": untoken_plain(term)[:90], "d": untoken_plain(" ".join(defs))[:600], "k": "term"})
     for table in soup.find_all("table"):
         heads_raw = [th.get_text(" ", strip=True) for th in table.find_all("th")]
         heads = [plain(h) for h in heads_raw]
@@ -574,7 +606,7 @@ def enrich(html, sub_id, refs, open_all=False):
         if hint:
             wrap.insert_before(hint)
     for el in soup.find_all(["li", "p"]):
-        if el.find_parent("table") or (el.name == "p" and el.find_parent("li")) or el.find_parent(class_=["fcard", "ficha"]) or "x-hint" in (el.get("class") or []):
+        if el.find_parent("table") or (el.name == "p" and el.find_parent("li")) or el.find_parent(class_=["fcard", "ficha"]) or el.find_parent("dl") or "x-hint" in (el.get("class") or []):
             continue
         txt = el.get_text(" ", strip=True)
         if len(txt) < 12:
@@ -599,29 +631,37 @@ def enrich(html, sub_id, refs, open_all=False):
     return str(soup), items, toc
 
 
+def nat_join(names, n=4):
+    names = [x for x in names if x]
+    if not names:
+        return ""
+    head = names[:n]
+    if len(names) > n:
+        return ", ".join(head) + " y más"
+    return head[0] if len(head) == 1 else ", ".join(head[:-1]) + " y " + head[-1]
+
+
 def describe(html, toc):
+    """Descripción de respaldo para el índice (cuando la sección no trae <!-- desc: … -->)."""
     soup0 = BeautifulSoup(html, "html.parser")
     cards = soup0.select(".fcard")
     if cards:
-        names = [untoken_plain(c["data-name"]) for c in cards]
-        return f"{len(names)} fórmulas: " + " · ".join(names[:4]) + (" …" if len(names) > 4 else "")
+        return nat_join([untoken_plain(c["data-name"]) for c in cards]) + "."
     fichas = soup0.select(".ficha")
     if fichas:
-        codes = [c["data-code"] for c in fichas]
-        return f"{len(codes)} fichas: " + " · ".join(codes[:5]) + (" …" if len(codes) > 5 else "")
+        return nat_join([c["data-code"] for c in fichas], 5) + "."
     if toc:
-        names = [t["t"] for t in toc]
-        return "Incluye: " + " · ".join(names[:5]) + (" …" if len(names) > 5 else "")
-    soup = BeautifulSoup(html, "html.parser")
-    first = soup.find(["p", "table", "ul"])
+        return nat_join([t["t"] for t in toc]) + "."
+    first = soup0.find(["p", "table", "ul", "dl"])
     if first is not None and first.name == "p":
         t = first.get_text(" ", strip=True)
-        return (t[:150] + "…") if len(t) > 150 else t
-    ths = [th.get_text(" ", strip=True) for th in soup.find_all("th")][:5]
-    if ths:
-        rows = [tr.find("td").get_text(" ", strip=True) for tr in soup.select("tbody tr") if tr.find("td")][:5]
-        return " · ".join(rows) + (" …" if len(rows) == 5 else "")
-    li = soup.find("li")
+        return (t[:150].rsplit(" ", 1)[0] + "…") if len(t) > 150 else t
+    if first is not None and first.name == "dl":
+        return nat_join([dt.get_text(" ", strip=True) for dt in first.find_all("dt")], 5) + "."
+    rows = [tr.find("td").get_text(" ", strip=True) for tr in soup0.select("tbody tr") if tr.find("td")]
+    if rows:
+        return nat_join(rows, 5) + "."
+    li = soup0.find("li")
     return li.get_text(" ", strip=True)[:150] if li else ""
 
 
@@ -649,11 +689,15 @@ def main():
             st = re.sub(TAG_RE, "", raw, flags=re.I).strip()
             snum, sname = split_num(st)
             sbody = re.sub(r"(\n|^)-{3,}\s*$", "", chunks[j + 1].strip()).strip()
+            mdesc = re.match(r"^<!--\s*desc:\s*(.*?)\s*-->\s*", sbody, flags=re.S)
+            sdesc = mdesc.group(1) if mdesc else None
+            if mdesc:
+                sbody = sbody[mdesc.end():]
             sbody = extract_blocks(protect_math(sbody))
             html, items, toc = enrich(md_to_html(sbody), sid, refs, open_all=aid in OPEN_AREAS)
             subs.append({
                 "id": sid, "num": snum, "t": sname, "type": AREA_TYPE.get(aid) or sub_type(st), "new": is_new,
-                "desc": describe(html, toc), "toc": toc, "html": html, "items": items,
+                "desc": sdesc or describe(html, toc), "toc": toc, "html": html, "items": items,
             })
         areas.append({"n": num, "id": aid, "short": short, "title": title, "desc": adesc, "subs": subs})
 
@@ -690,7 +734,7 @@ def main():
     assets = ["./", "index.html", "styles.css", "app.js", "calculators.js", "pinouts.js",
               "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/icon.svg",
               "fonts/source-sans-3-latin-400-normal.woff2", "fonts/source-sans-3-latin-600-normal.woff2",
-              "fonts/source-sans-3-latin-700-normal.woff2", "katex/katex.min.css"] + \
+              "fonts/source-sans-3-latin-700-normal.woff2", "fonts/archivo-latin-wdth-normal.woff2", "katex/katex.min.css"] + \
              sorted(f"katex/fonts/{p.name}" for p in (ROOT / "katex" / "fonts").glob("*.woff2")) + ["data/meta.js"] + files
     h = hashlib.sha1()
     for f in assets:
