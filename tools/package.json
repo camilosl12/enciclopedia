@@ -1,0 +1,6 @@
+{
+  "name": "enciclopedia-build",
+  "private": true,
+  "description": "Dependencias del build (renderizado de fórmulas con KaTeX). Ejecuta: npm install",
+  "dependencies": { "katex": "^0.16.11" }
+}

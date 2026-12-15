@@ -16,10 +16,12 @@
   const qInput = $("#q");
 
   /* ---------- Etiquetas legibles ---------- */
-  const TYPES = ["Software", "Formato", "Protocolo", "Conector", "Fórmula", "Tabla", "Guía de decisión", "Glosario", "Herramienta web", "Guía"];
+  const TYPES = ["Software", "Formato", "Protocolo", "Conector", "Fórmula", "Norma", "Tabla", "Guía de decisión", "Glosario", "Herramienta web", "Guía"];
   const SO = { Mac: "macOS", Win: "Windows", Lin: "Linux", Web: "Navegador", iOS: "iOS/iPad", And: "Android" };
   const LIC = { OSS: "Código abierto", Gratis: "Gratis", Freemium: "Freemium", Pago: "Pago único", Sub: "Suscripción" };
-  const KIND = { calc: "Calculadora", pin: "Pinout", sec: "Sección" };
+  const KIND = { calc: "Calculadora", pin: "Pinout", sec: "Sección", formula: "Fórmula" };
+  // Áreas de consulta rápida (no aparecen en «Temas»)
+  const REF_AREAS = ["formulas", "normas", "formatos", "tablas"];
   const CALC_KW = {
     niveles: "conversion nivel voltaje dbu dbv", sumadb: "suma decibeles niveles", razondb: "ganancia razon ratio decibeles",
     delay: "delay retardo distancia alineacion torres haas tiempo", tempo: "bpm tempo delay reverb lfo figura",
@@ -47,7 +49,9 @@
     dante: "dante", aes67: "aes67", avb: "avb", madi: "madi", adat: "adat", aes3: "aes3", spdif: "s/pdif",
     hdmi: "hdmi", sdi: "sdi", ndi: "ndi", srt: "srt", poe: "802.3af", xlr: "xlr-3", trs: "trs 6,35", rj45: "rj45",
     i2c: "i²c", spi: "spi", uart: "uart", rs485: "rs-485", "rs-485": "rs-485", can: "can / can fd", usb: "usb 2.0",
-    wav: "wav", flac: "flac", mp3: "mp3", opus: "opus", step: "step", stl: ".stl", dxf: ".dxf", "3mf": ".3mf",
+    wav: "wav", flac: "flac", mp3: "mp3", opus: "opus", aac: "aac", aiff: "aiff", bwf: "bwf", alac: "alac", dsd: "dsd",
+    prores: "apple prores", dnxhr: "avid dnxhd", hap: "hap", "h.264": "h.264", h264: "h.264", "h.265": "h.265", h265: "h.265", hevc: "h.265",
+    av1: "av1", vp9: "vp9", mp4: "mp4", mov: "mov", mkv: "mkv", mxf: "mxf", webm: "webm", braw: "blackmagic raw", step: "step", stl: ".stl", dxf: ".dxf", "3mf": ".3mf",
   };
   const PIN_INTENT = new Set(["pinout", "pinouts", "pines", "pin", "conector", "conectores"]);
 
@@ -81,6 +85,10 @@
     next: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',
     home: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>',
     info: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>',
+    sigma: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5H6l6 7-6 7h12"/></svg>',
+    book: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l4 4v12H5z"/><path d="M15 4v4h4M8 12h8M8 16h6"/></svg>',
+    file: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 13v4M12 11v6M15 14v3"/></svg>',
+    expand: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9l5-5 5 5M7 15l5 5 5-5"/></svg>',
     moon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>',
   };
 
@@ -155,12 +163,14 @@
       total += best;
     }
     if (labelHits === terms.length) total += 4;
-    const core = e.l.replace(/\s*\(.*?\)\s*/g, " ").trim();
+    const core = (e.kind === "ficha" ? e.l.split(" · ")[0] : e.l).replace(/\s*\(.*?\)\s*/g, " ").trim();
     if (labelHits) total += 3 * Math.min(1, len / Math.max(core.length, 1));
     if (terms.length === 1 && CANON[terms[0].t] && e.nl.startsWith(norm(CANON[terms[0].t])) && e.kind !== "txt") total += 15;
     if (e.kind === "calc") total += 4;
     else if (e.kind === "pin") total += terms.some((t) => PIN_INTENT.has(t.t)) ? 8 : 2;
     else if (e.kind === "sec" && labelHits) total += 3;
+    else if (e.kind === "ficha") total += 3;
+    else if (e.kind === "formula") total += 2;
     else if (e.kind === "row") total += 1;
     if (e.area === "acerca") total -= 15;
     return total;
@@ -225,18 +235,28 @@
   const kindLabel = (e) => KIND[e.kind] || e.type;
 
   /* ---------- Barra lateral ---------- */
-  function renderSidebar() {
+  function quickLinks() {
     const tablas = AREAS.find((a) => a.id === "tablas");
     const decision = tablas && tablas.subs.find((s) => s.type === "Guía de decisión");
+    const count = (id) => { const a = AREAS.find((x) => x.id === id); return a ? a.subs.reduce((n, s) => n + s.items.length, 0) : 0; };
+    return [
+      { route: "calc", href: "#/calc", ico: ICON.calc, t: "Calculadoras", d: `${(window.CALCS || []).length} herramientas: delay, dB, LED, carga eléctrica…` },
+      { route: "formulas", href: "#/a/formulas", ico: ICON.sigma, t: "Fórmulas", d: `${count("formulas")} fórmulas por materia, con variables` },
+      { route: "normas", href: "#/a/normas", ico: ICON.book, t: "Normativas", d: `${count("normas")} normas de acústica, ruido, audio y video` },
+      { route: "formatos", href: "#/a/formatos", ico: ICON.file, t: "Formatos de archivo", d: "Audio y video: WAV, FLAC, ProRes, H.264…" },
+      { route: "pin", href: "#/pin", ico: ICON.plug, t: "Pinouts de conectores", d: "XLR, DMX, TRS, RJ45, Speakon, USB-C, MIDI…" },
+      { route: "tablas", href: "#/a/tablas", ico: ICON.table, t: "Tablas de referencia", d: "IP, decibeles, AWG, interfaces" },
+      decision && { route: "decision", href: `#/s/${decision.id}`, ico: ICON.route, t: "Guías de decisión", d: "¿Qué formato o protocolo elijo?", side: true },
+    ].filter(Boolean);
+  }
+
+  function renderSidebar() {
     let h = `<a class="nav-link" href="#/" data-route="home"><span class="ni">${ICON.home}</span>Inicio</a>
       <div class="nav-label">Consulta rápida</div>
-      <a class="nav-link" href="#/calc" data-route="calc"><span class="ni">${ICON.calc}</span>Calculadoras</a>
-      <a class="nav-link" href="#/pin" data-route="pin"><span class="ni">${ICON.plug}</span>Pinouts de conectores</a>
-      <a class="nav-link" href="#/a/tablas" data-route="tablas"><span class="ni">${ICON.table}</span>Tablas de referencia</a>
-      ${decision ? `<a class="nav-link" href="#/s/${decision.id}" data-route="decision"><span class="ni">${ICON.route}</span>Guías de decisión</a>` : ""}
+      ${quickLinks().map((q) => `<a class="nav-link" href="${q.href}" data-route="${q.route}"><span class="ni">${q.ico}</span>${q.t}</a>`).join("")}
       <div class="nav-label">Temas</div>`;
     for (const a of AREAS) {
-      if (a.id === "acerca") continue;
+      if (a.id === "acerca" || REF_AREAS.includes(a.id)) continue;
       h += `<div class="nav-group" data-area="${a.id}">
         <a class="nav-area" href="#/a/${a.id}"><span class="nav-num">${pad(a.n)}</span><span>${esc(a.short)}</span></a>
         <div class="nav-subs">${a.subs.map((s) => `<a href="#/s/${s.id}" data-sub="${s.id}"><span class="sn">${esc(s.num)}</span>${esc(s.t)}</a>`).join("")}</div>
@@ -255,8 +275,7 @@
     if (areaId) {
       const g = sidebar.querySelector(`.nav-group[data-area="${areaId}"]`);
       if (g) { g.classList.add("open"); g.querySelector(".nav-area").classList.add("active"); }
-      if (areaId === "tablas") sidebar.querySelector('[data-route="tablas"]')?.classList.add("active");
-      if (areaId === "acerca") sidebar.querySelector('[data-route="acerca"]')?.classList.add("active");
+      if (REF_AREAS.includes(areaId) || areaId === "acerca") sidebar.querySelector(`[data-route="${areaId}"]`)?.classList.add("active");
     }
     if (subId) {
       const l = sidebar.querySelector(`a[data-sub="${subId}"]`);
@@ -289,11 +308,13 @@
 
   function applyRowFilters(root = main) {
     let hidden = 0;
-    root.querySelectorAll("table.filterable tbody tr").forEach((tr) => {
+    root.querySelectorAll("table.filterable tbody tr:not(.xrow)").forEach((tr) => {
       let ok = true;
       if (state.so.size) ok = (tr.dataset.so || "").split(" ").some((x) => state.so.has(x));
       if (ok && state.lic.size) ok = (tr.dataset.lic || "").split(" ").some((x) => state.lic.has(x));
       tr.classList.toggle("hidden-by-filter", !ok);
+      const x = tr.nextElementSibling;
+      if (x && x.classList.contains("xrow")) x.classList.toggle("hidden-by-filter", !ok);
       if (!ok) hidden++;
     });
     const note = root.querySelector(".filter-note");
@@ -324,18 +345,12 @@
 
   function viewHome() {
     setView("home");
-    const content = AREAS.filter((a) => a.id !== "acerca");
-    const tablas = AREAS.find((a) => a.id === "tablas");
-    const decision = tablas && tablas.subs.find((s) => s.type === "Guía de decisión");
-    const nItems = INDEX.filter((e) => e.kind === "row" || e.kind === "txt").length;
+    const content = AREAS.filter((a) => a.id !== "acerca" && !REF_AREAS.includes(a.id));
+    const nItems = INDEX.filter((e) => e.kind !== "sec" && e.kind !== "calc" && e.kind !== "pin").length;
+    const nForm = INDEX.filter((e) => e.kind === "formula").length;
     const v = (window.ENC_META && window.ENC_META.version) || "";
-    const examples = ["pinout XLR", "Art-Net", "delay por distancia", "IP65", "LR24", "subred /24", "phantom", "HDMI 2.1"];
-    const quick = [
-      ["#/calc", ICON.calc, "Calculadoras", `${(window.CALCS || []).length} herramientas: delay, dB, LED, carga eléctrica…`],
-      ["#/pin", ICON.plug, "Pinouts de conectores", "XLR, DMX, TRS, RJ45, Speakon, USB-C, MIDI…"],
-      ["#/a/tablas", ICON.table, "Tablas de referencia", "IP, decibeles, AWG, interfaces, fórmulas"],
-      [decision ? `#/s/${decision.id}` : "#/a/tablas", ICON.route, "Guías de decisión", "¿Qué formato o protocolo elijo?"],
-    ];
+    const examples = ["pinout XLR", "Sabine", "Res. 0627", "ProRes", "delay por distancia", "IP65", "ley de masa", "Opus"];
+    const quick = quickLinks().filter((q) => !q.side).map((q) => [q.href, q.ico, q.t, q.d]);
     const mine = [...new Set([...favs(), ...store.get("enc-recent", [])])].filter((id) => SUBS.has(id)).slice(0, 6);
     main.innerHTML = `
       <section class="home-hero">
@@ -368,7 +383,7 @@
         <h2 class="block-title">Acerca de esta edición</h2>
         <div class="about-grid">
           <div><b>${nItems.toLocaleString("es-CO")}</b><span>entradas</span></div>
-          <div><b>${AREAS.reduce((s, a) => s + a.subs.length, 0)}</b><span>secciones</span></div>
+          <div><b>${nForm}</b><span>fórmulas</span></div>
           <div><b>${(window.CALCS || []).length}</b><span>calculadoras</span></div>
           <div><b>${esc(v || "—")}</b><span>actualización</span></div>
         </div>
@@ -387,7 +402,7 @@
     main.innerHTML = `
       <nav class="crumbs"><a href="#/">Inicio</a><span>›</span>${esc(area.short)}</nav>
       <header class="page-head">
-        <div class="eyebrow">${area.id === "acerca" ? "Proyecto" : `Área ${pad(area.n)}`}</div>
+        <div class="eyebrow">${area.id === "acerca" ? "Proyecto" : REF_AREAS.includes(area.id) ? "Consulta rápida" : `Área ${pad(area.n)}`}</div>
         <h1>${esc(area.title)}</h1>
         ${area.desc ? `<p class="lead">${esc(area.desc)}</p>` : ""}
       </header>
@@ -396,10 +411,10 @@
           <span class="sc-top"><span class="sc-num">${esc(s.num)}</span><span class="tag">${esc(s.type)}</span>${s.new ? '<span class="tag new">Nuevo</span>' : ""}</span>
           <b>${esc(s.t)}</b>
           <small>${esc(s.desc)}</small>
-          <em>${s.items.length} entradas${s.toc.length ? ` · ${s.toc.length} apartados` : ""}</em>
+          <em>${s.items.length} ${area.id === "formulas" ? "fórmulas" : area.id === "normas" ? "normas" : area.id === "formatos" ? "formatos" : "entradas"}${s.toc.length ? ` · ${s.toc.length} apartados` : ""}</em>
         </a>`).join("")}
       </div>`;
-    markSidebar(area.id === "tablas" ? "tablas" : null, area.id);
+    markSidebar(null, area.id);
     document.title = `${area.short} · Enciclopedia`;
     window.scrollTo(0, 0);
   }
@@ -421,7 +436,9 @@
     }
     const hasFilterable = sub.html.includes("filterable");
     const hasWide = /class="[^"]*\bwide\b/.test(sub.html);
-    const tocInline = sub.toc.length && hasWide;
+    const hasBlocks = sub.html.includes('class="block"');
+    const tocInline = sub.toc.length && hasWide && !hasBlocks;
+    const tocAside = sub.toc.length && !hasWide && !hasBlocks;
     main.innerHTML = `
       <div class="reader">
         <article class="reader-main">
@@ -431,7 +448,10 @@
             <div class="eyebrow">${esc(sub.num)} · ${esc(sub.type)}${sub.new ? " · Nuevo" : ""}</div>
             <div class="title-row">
               <h1>${esc(sub.t)}</h1>
-              <button class="fav-btn${isFav(sub.id) ? " on" : ""}" id="favBtn" aria-pressed="${isFav(sub.id)}" title="Guardar en tus accesos">${ICON.star}<span>${isFav(sub.id) ? "Guardado" : "Guardar"}</span></button>
+              <div class="head-actions">
+                ${/<details/.test(sub.html) ? `<button class="tool-btn" id="expandAll" aria-pressed="false" title="Abrir o cerrar todos los desplegables">${ICON.expand}<span>Expandir todo</span></button>` : ""}
+                <button class="fav-btn${isFav(sub.id) ? " on" : ""}" id="favBtn" aria-pressed="${isFav(sub.id)}" title="Guardar en tus accesos">${ICON.star}<span>${isFav(sub.id) ? "Guardado" : "Guardar"}</span></button>
+              </div>
             </div>
           </header>
           ${tocInline ? `<nav class="toc-inline"><span>En esta sección:</span>${sub.toc.map((t) => `<a href="#/s/${sub.id}/${t.id}">${esc(t.t)}</a>`).join("")}</nav>` : ""}
@@ -442,7 +462,7 @@
             ${next ? `<a class="pg next" href="#/s/${next.id}"><small>Siguiente ${ICON.next}</small><b>${esc(subTitle(next))}</b></a>` : "<span></span>"}
           </nav>
         </article>
-        ${sub.toc.length && !tocInline ? `<aside class="reader-toc"><div class="toc-title">En esta sección</div>${sub.toc.map((t) => `<a href="#/s/${sub.id}/${t.id}" data-toc="${t.id}">${esc(t.t)}</a>`).join("")}</aside>` : ""}
+        ${tocAside ? `<aside class="reader-toc"><div class="toc-title">En esta sección</div>${sub.toc.map((t) => `<a href="#/s/${sub.id}/${t.id}" data-toc="${t.id}">${esc(t.t)}</a>`).join("")}</aside>` : ""}
       </div>`;
     if (last && last.fresh) store.sset("enc-last-search", { ...last, fresh: false });
     $("#favBtn").addEventListener("click", () => {
@@ -455,14 +475,37 @@
     pushRecent(sub.id);
     document.title = `${sub.t} · Enciclopedia`;
     markSidebar(null, area.id, sub.id);
+    $("#expandAll")?.addEventListener("click", (ev) => {
+      const b = ev.currentTarget, on = b.getAttribute("aria-pressed") !== "true";
+      main.querySelectorAll(".content details").forEach((d) => { d.open = on; });
+      main.querySelectorAll(".content tr.has-x").forEach((tr) => toggleRow(tr, on));
+      b.setAttribute("aria-pressed", on); b.querySelector("span").textContent = on ? "Contraer todo" : "Expandir todo";
+    });
     if (anchor) {
       const el = document.getElementById(anchor);
+      if (el) revealTarget(el);
       if (el) requestAnimationFrame(() => {
         el.scrollIntoView({ block: el.tagName === "H4" ? "start" : "center" });
         if (el.tagName !== "H4") { el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
       });
     } else window.scrollTo(0, 0);
     trackToc();
+  }
+
+  // Abre los desplegables que contienen el destino (y el detalle de la ficha o fila buscada).
+  function revealTarget(el) {
+    for (let d = el.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+    if (el.matches(".ficha, .fcard")) el.querySelectorAll("details").forEach((d) => { d.open = true; });
+    if (el.matches("tr.has-x")) toggleRow(el, true);
+  }
+
+  function toggleRow(tr, force) {
+    const x = tr.nextElementSibling;
+    if (!x || !x.classList.contains("xrow")) return;
+    const on = force === undefined ? x.hidden : force;
+    x.hidden = !on;
+    tr.classList.toggle("open", on);
+    tr.querySelector(".xbtn")?.setAttribute("aria-expanded", on);
   }
 
   let tocObserver;
@@ -631,6 +674,8 @@
       if (back) { const last = store.sget("enc-last-search", null); if (last) store.sset("enc-restore-scroll", last.scroll || 0); }
       const rm = e.target.closest("[data-rm]");
       if (rm) { state[rm.dataset.rm].delete(rm.dataset.v); renderFilters(); rerenderForFilters(); }
+      const xr = e.target.closest("tr.has-x");
+      if (xr && !e.target.closest("a")) toggleRow(xr);
       if (e.target.closest("[data-clear-row]")) { state.so.clear(); state.lic.clear(); renderFilters(); applyRowFilters(); }
     });
     document.addEventListener("keydown", (e) => {

@@ -1,5 +1,5 @@
 // Service worker generado por tools/build.py — permite usar la enciclopedia sin internet.
-const CACHE = "enciclopedia-3ca6bdba53";
+const CACHE = "enciclopedia-8cf5a586ad";
 const ASSETS = [
   "./",
   "index.html",
@@ -14,6 +14,27 @@ const ASSETS = [
   "fonts/source-sans-3-latin-400-normal.woff2",
   "fonts/source-sans-3-latin-600-normal.woff2",
   "fonts/source-sans-3-latin-700-normal.woff2",
+  "katex/katex.min.css",
+  "katex/fonts/KaTeX_AMS-Regular.woff2",
+  "katex/fonts/KaTeX_Caligraphic-Bold.woff2",
+  "katex/fonts/KaTeX_Caligraphic-Regular.woff2",
+  "katex/fonts/KaTeX_Fraktur-Bold.woff2",
+  "katex/fonts/KaTeX_Fraktur-Regular.woff2",
+  "katex/fonts/KaTeX_Main-Bold.woff2",
+  "katex/fonts/KaTeX_Main-BoldItalic.woff2",
+  "katex/fonts/KaTeX_Main-Italic.woff2",
+  "katex/fonts/KaTeX_Main-Regular.woff2",
+  "katex/fonts/KaTeX_Math-BoldItalic.woff2",
+  "katex/fonts/KaTeX_Math-Italic.woff2",
+  "katex/fonts/KaTeX_SansSerif-Bold.woff2",
+  "katex/fonts/KaTeX_SansSerif-Italic.woff2",
+  "katex/fonts/KaTeX_SansSerif-Regular.woff2",
+  "katex/fonts/KaTeX_Script-Regular.woff2",
+  "katex/fonts/KaTeX_Size1-Regular.woff2",
+  "katex/fonts/KaTeX_Size2-Regular.woff2",
+  "katex/fonts/KaTeX_Size3-Regular.woff2",
+  "katex/fonts/KaTeX_Size4-Regular.woff2",
+  "katex/fonts/KaTeX_Typewriter-Regular.woff2",
   "data/meta.js",
   "data/00-acerca.js",
   "data/01-audio.js",
@@ -27,7 +48,9 @@ const ASSETS = [
   "data/09-documentos.js",
   "data/10-web.js",
   "data/11-tablas.js",
-  "data/12-normas.js"
+  "data/12-normas.js",
+  "data/13-formulas.js",
+  "data/14-formatos.js"
 ];
 
 self.addEventListener("install", (e) => {

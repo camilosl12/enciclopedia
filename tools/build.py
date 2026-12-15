@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Convierte content/enciclopedia.md en los archivos de datos del sitio.
+r"""Convierte content/enciclopedia.md en los archivos de datos del sitio.
 
 Uso:  python3 tools/build.py
 Edita SOLO content/enciclopedia.md y vuelve a ejecutar este script.
@@ -12,10 +12,16 @@ Convenciones del Markdown:
   "Ver 3.2.1" / "ver 11.5" se convierten en enlaces con el nombre de la sección destino.
   [texto](#ref:3.2)       enlace explícito a una sección por número.
   [texto](#/pin)          enlace interno a una vista de la app.
+  \(x^2\)  y  $$...$$     fórmulas LaTeX (en línea / en bloque), renderizadas con KaTeX en el build.
+  ::: formula Nombre      tarjeta de fórmula: líneas $$...$$ y luego la lista de variables (oculta).
+  ::: ficha CÓDIGO        ficha de norma o formato: titulo:, organismo:, ext:, tipo:, resumen:,
+                          specs: Clave=valor; Clave=valor, estado:  y, tras una línea ---, el detalle.
+Requiere Node y `npm install` dentro de tools/ (KaTeX).
 """
 import hashlib
 import json
 import re
+import subprocess
 import unicodedata
 from pathlib import Path
 
@@ -39,9 +45,14 @@ AREAS = {
     8: ("redes", "Redes AV/IT", "Redes, conectividad e infraestructura AV/IT", "Direccionamiento y subredes, modelo OSI y puertos, switches para Dante, PoE, cableado, fibra y diagnóstico."),
     9: ("documentos", "Documentos y formatos", "Documentos, texto, imágenes, diseño gráfico y formatos de datos", "Formatos de texto, datos e imagen, normas de citación, tamaños de papel y software de diseño y documentación."),
     10: ("web", "Herramientas web", "Directorio de páginas web, calculadoras y herramientas online", "Sitios y calculadoras online para audio, acústica, electrónica, video, iluminación, redes y matemáticas."),
-    11: ("tablas", "Tablas de referencia", "Tablas maestras de consulta inmediata", "Interfaces y velocidades, grados IP, decibeles, calibres AWG, pinouts, guía de decisión y fórmulas."),
-    12: ("normas", "Normas y organismos", "Normas y organismos de referencia", "AES, IEC, ISO, SMPTE, ESTA, IEEE, ICONTEC, RETIE y demás organismos que definen los estándares."),
+    11: ("tablas", "Tablas de referencia", "Tablas maestras de consulta inmediata", "Interfaces y velocidades, grados IP, decibeles, calibres AWG, pinouts y guía de decisión."),
+    12: ("normas", "Normativas", "Normativas y estándares", "Normas de acústica, ruido ambiental y ocupacional, medición, audio profesional, sonoridad, video, espectáculos y seguridad eléctrica, cada una con una descripción breve."),
+    13: ("formulas", "Fórmulas", "Fórmulas por materia", "Matemáticas, álgebra lineal, cálculo, física, electricidad, circuitos, audio digital, acústica arquitectónica y ambiental, electroacústica y video."),
+    14: ("formatos", "Formatos de archivo", "Formatos de archivo de audio y video", "Fichas completas de formatos de audio (PCM, lossless, lossy, inmersivos) y de video (contenedores, códecs, RAW, subtítulos e intercambio)."),
 }
+AREA_TYPE = {"normas": "Norma", "formulas": "Fórmula", "formatos": "Formato"}
+# Áreas de consulta: su contenido se muestra abierto (las tarjetas ya ocultan el detalle).
+OPEN_AREAS = {"normas", "formulas", "formatos"}
 
 SO_RE = {
     "Mac": r"\bmac(os)?\b", "Win": r"\bwin(dows)?\b", "Lin": r"\blin(ux)?\b",
@@ -113,6 +124,192 @@ def preprocess(md):
                     out.append("")
         out.append(line)
     return "\n".join(out)
+
+
+# ---------- Fórmulas (KaTeX) ----------
+MATH = []  # [{tex, display}]; el índice es el número del token
+
+
+def _mtok(tex, display):
+    MATH.append({"tex": tex.strip(), "display": display})
+    return f"MATH{'D' if display else 'I'}TOK{len(MATH) - 1}Z"
+
+
+TOK_RE = re.compile(r"MATH([DI])TOK(\d+)Z")
+
+
+def split_top(tex):
+    """Divide una fórmula en bloque por los \\quad y \\qquad de primer nivel (cada parte se acomoda sola)."""
+    parts, depth, i, start = [], 0, 0, 0
+    while i < len(tex):
+        m = re.match(r"\\q?quad(?![A-Za-z])", tex[i:i + 7])
+        if m and depth == 0:
+            parts.append(tex[start:i])
+            i += len(m.group(0))
+            start = i
+            continue
+        if tex.startswith("\\begin{", i) or re.match(r"\\left(?![A-Za-z])", tex[i:i + 6]):
+            depth += 1
+        elif tex.startswith("\\end{", i) or re.match(r"\\right(?![A-Za-z])", tex[i:i + 7]):
+            depth -= 1
+        c = tex[i]
+        if c == "{":
+            depth += 1
+        elif c == "}":
+            depth -= 1
+        elif c == "\\":
+            i += 2
+            continue
+        i += 1
+    parts.append(tex[start:])
+    return [x.strip() for x in parts if x.strip()]
+
+
+def protect_math(md):
+    """Sustituye $$..$$ y \\(..\\) por tokens alfanuméricos (fuera de bloques de código)."""
+    parts = re.split(r"(^```.*?^```)", md, flags=re.M | re.S)
+    for i in range(0, len(parts), 2):
+        t = re.sub(r"\$\$(.+?)\$\$", lambda m: " ".join(_mtok(x, True) for x in split_top(m.group(1))), parts[i], flags=re.S)
+        t = re.sub(r"\\\((.+?)\\\)", lambda m: _mtok(m.group(1), False), t, flags=re.S)
+        parts[i] = t
+    return "".join(parts)
+
+
+GREEK = {
+    "alpha": "α", "beta": "β", "gamma": "γ", "delta": "δ", "epsilon": "ε", "varepsilon": "ε", "zeta": "ζ", "eta": "η",
+    "theta": "θ", "vartheta": "θ", "kappa": "κ", "lambda": "λ", "mu": "μ", "nu": "ν", "xi": "ξ", "pi": "π", "rho": "ρ",
+    "sigma": "σ", "tau": "τ", "phi": "φ", "varphi": "φ", "chi": "χ", "psi": "ψ", "omega": "ω", "Gamma": "Γ", "Delta": "Δ",
+    "Theta": "Θ", "Lambda": "Λ", "Pi": "Π", "Sigma": "Σ", "Phi": "Φ", "Psi": "Ψ", "Omega": "Ω",
+    "cdot": "·", "times": "×", "approx": "≈", "le": "≤", "leq": "≤", "ge": "≥", "geq": "≥", "neq": "≠", "pm": "±", "mp": "∓",
+    "sum": "Σ", "prod": "Π", "int": "∫", "iint": "∬", "oint": "∮", "oiint": "∯", "partial": "∂", "nabla": "∇",
+    "infty": "∞", "to": "→", "rightarrow": "→", "Rightarrow": "⇒", "leftrightarrow": "↔", "propto": "∝", "sim": "∼",
+    "bar": "", "hat": "", "vec": "", "tilde": "", "mathbf": "", "boldsymbol": "", "displaystyle": "", "limits": "",
+    "ell": "ℓ", "hbar": "ħ", "angle": "∠", "perp": "⊥", "parallel": "∥", "cap": "∩", "cup": "∪", "forall": "∀", "exists": "∃",
+    "equiv": "≡", "in": "∈", "circ": "°", "deg": "°", "ldots": "…", "cdots": "…", "dots": "…",
+}
+
+
+def tex_plain(tex):
+    """Versión en texto plano de una expresión LaTeX (para búsqueda y lectores de pantalla)."""
+    t = tex.replace("{,}", ",")
+    t = re.sub(r"\\(?:text|mathrm|operatorname|mathbf|boldsymbol|mathit|textbf|mathcal|vec|hat|bar|overline|dot|ddot|tilde)\s*\{([^{}]*)\}", r"\1", t)
+    for _ in range(5):
+        t = re.sub(r"([\^_])\{([^{}]*)\}", lambda m: m.group(1) + (m.group(2) if len(m.group(2)) <= 2 else "(" + m.group(2) + ")"), t)
+        t = re.sub(r"\\(?:text|mathrm|operatorname|mathbf|boldsymbol|mathit|textbf|mathcal|vec|hat|bar|overline|dot|ddot|tilde)\s*\{([^{}]*)\}", r"\1", t)
+        t = re.sub(r"\\[dt]?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}", r"(\1)/(\2)", t)
+        t = re.sub(r"\\sqrt\s*(?:\[([^\]]*)\])?\s*\{([^{}]*)\}", lambda m: ("√" if not m.group(1) else m.group(1) + "√") + "(" + m.group(2) + ")", t)
+    t = re.sub(r"\\begin\{\w+\*?\}|\\end\{\w+\*?\}", " ", t)
+    t = re.sub(r"\\(left|right|big|Big|bigg|Bigg)\b", "", t)
+    t = t.replace("{,}", ",").replace("\\,", " ").replace("\\;", " ").replace("\\!", "").replace("\\quad", "  ").replace("\\qquad", "   ")
+    t = t.replace("\\\\", "; ").replace("&", " ").replace("\\lVert", "‖").replace("\\rVert", "‖").replace("\\|", "‖")
+    t = re.sub(r"\\([A-Za-z]+)", lambda m: GREEK.get(m.group(1), " " + m.group(1) + " "), t)
+    t = re.sub(r"\^\{([^{}]*)\}", r"^\1", t)
+    t = re.sub(r"_\{([^{}]*)\}", r"_\1", t)
+    t = t.replace("{", "").replace("}", "").replace("\\", "")
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def untoken_plain(text):
+    return TOK_RE.sub(lambda m: tex_plain(MATH[int(m.group(2))]["tex"]), text)
+
+
+def render_math():
+    """Renderiza todas las fórmulas en un solo llamado a Node + KaTeX."""
+    if not MATH:
+        return []
+    proc = subprocess.run(["node", str(ROOT / "tools" / "katex-render.js")], input=json.dumps(MATH),
+                          capture_output=True, text=True, check=True)
+    out = json.loads(proc.stdout)
+    for i, r in enumerate(out):
+        if r["error"]:
+            print(f"  ! LaTeX {i}: {r['error'][:140]}\n    {MATH[i]['tex'][:140]}")
+    return [r["html"] for r in out]
+
+
+def inline_md(text):
+    h = markdown.markdown(text, output_format="html5").strip()
+    return re.sub(r"^<p>(.*)</p>$", r"\1", h, flags=re.S)
+
+
+# ---------- Bloques ::: formula / ::: ficha ----------
+BLOCKS = {}  # token -> html
+FICHA_KEYS = ("titulo", "organismo", "ext", "tipo", "resumen", "specs", "estado")
+
+
+def _btok(html):
+    k = f"BLOCKTOK{len(BLOCKS)}Z"
+    BLOCKS[k] = html
+    return f"\n\n{k}\n\n"
+
+
+def esc_html(t):
+    return t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+
+
+def formula_html(name, body):
+    math_lines, rest = [], []
+    for line in body.strip("\n").split("\n"):
+        if re.fullmatch(r"\s*(MATHDTOK\d+Z\s*)+", line):
+            math_lines += re.findall(r"MATHDTOK\d+Z", line)
+        else:
+            rest.append(line)
+    more = md_to_html("\n".join(rest).strip()) if "".join(rest).strip() else ""
+    items_ = re.findall(r"^\s*- (.*)$", "\n".join(rest), flags=re.M)
+    has_vars = any(x.startswith("MATHITOK") for x in items_)
+    label = ("Variables y notas" if len(items_) > 1 else "Variables") if has_vars else ("Notas" if len(items_) > 1 else "Nota")
+    h = f'<div class="fcard" data-name="{esc_html(name)}"><div class="fc-name">{inline_md(name)}</div>'
+    h += '<div class="fc-math">' + "".join(math_lines) + "</div>"
+    if more:
+        h += f'<details class="fc-more"><summary>{label}</summary>{more}</details>'
+    return h + "</div>"
+
+
+def ficha_html(code, body):
+    lines = body.strip("\n").split("\n")
+    meta, i = {}, 0
+    while i < len(lines):
+        m = re.match(r"^([a-z]+):\s*(.*)$", lines[i])
+        if not m or m.group(1) not in FICHA_KEYS:
+            break
+        meta[m.group(1)] = m.group(2).strip()
+        i += 1
+    if i < len(lines) and lines[i].strip() == "---":
+        i += 1
+    detail = "\n".join(lines[i:]).strip()
+    chips = []
+    if meta.get("organismo"):
+        chips.append(f'<span class="fi-chip org">{inline_md(meta["organismo"])}</span>')
+    if meta.get("ext"):
+        chips.append(f'<span class="fi-chip ext">{inline_md(meta["ext"])}</span>')
+    if meta.get("tipo"):
+        chips.append(f'<span class="fi-chip">{inline_md(meta["tipo"])}</span>')
+    if meta.get("estado"):
+        chips.append(f'<span class="fi-chip warn">{inline_md(meta["estado"])}</span>')
+    h = f'<article class="ficha{" fi-norma" if meta.get("organismo") else ""}" data-code="{esc_html(code)}">'
+    h += f'<header class="fi-head"><span class="fi-code">{inline_md(code)}</span>'
+    if meta.get("titulo"):
+        h += f'<span class="fi-title">{inline_md(meta["titulo"])}</span>'
+    h += "</header>"
+    if chips:
+        h += '<div class="fi-chips">' + "".join(chips) + "</div>"
+    if meta.get("resumen"):
+        h += f'<p class="fi-sum">{inline_md(meta["resumen"])}</p>'
+    if meta.get("specs"):
+        pairs = [p.split("=", 1) for p in re.split(r";\s*", meta["specs"]) if "=" in p]
+        h += '<dl class="fi-specs">' + "".join(f"<div><dt>{inline_md(k.strip())}</dt><dd>{inline_md(v.strip())}</dd></div>" for k, v in pairs) + "</dl>"
+    if detail:
+        h += f'<details class="fi-more"><summary>Descripción completa</summary>{md_to_html(detail)}</details>'
+    return h + "</article>"
+
+
+BLOCK_RE = re.compile(r"^::: (formula|ficha) (.+?)\n(.*?)^:::[ \t]*$", re.M | re.S)
+
+
+def extract_blocks(md):
+    def rep(m):
+        kind, name, body = m.group(1), m.group(2).strip(), m.group(3)
+        return _btok(formula_html(name, body) if kind == "formula" else ficha_html(name, body))
+    return BLOCK_RE.sub(rep, md)
 
 
 def md_to_html(md):
@@ -187,10 +384,133 @@ def href_for(num, refs):
     return f"#/s/{r['sub']}" + (f"/{r['h']}" if r["h"] else "")
 
 
-def enrich(html, sub_id, refs):
+def place_blocks(soup):
+    """Coloca las tarjetas de fórmula y fichas y agrupa las contiguas en una cuadrícula."""
+    for p in soup.find_all("p"):
+        k = p.get_text(strip=True)
+        if k in BLOCKS:
+            frag = BeautifulSoup(BLOCKS[k], "html.parser")
+            p.replace_with(frag)
+    for cls, wrap_cls in (("fcard", "fgrid"), ("ficha", "figrid")):
+        for el in soup.find_all(class_=cls):
+            if el.parent is not None and wrap_cls in (el.parent.get("class") or []):
+                continue
+            group = [el]
+            sib = el.next_sibling
+            while sib is not None:
+                if isinstance(sib, str) and not sib.strip():
+                    sib = sib.next_sibling
+                    continue
+                if getattr(sib, "get", None) and cls in (sib.get("class") or []):
+                    group.append(sib)
+                    sib = sib.next_sibling
+                    continue
+                break
+            w = soup.new_tag("div", attrs={"class": wrap_cls})
+            el.insert_before(w)
+            for g in group:
+                w.append(g.extract())
+
+
+LONG_COL = 22  # longitud media a partir de la cual una columna extra se pliega
+
+
+def fold_columns(soup, table, heads_raw):
+    """Tablas de 6+ columnas: las columnas de texto largo más allá de la 4.ª pasan a una fila desplegable."""
+    if len(heads_raw) < 6:
+        return 0
+    rows = table.select("tbody tr")
+    extra = list(range(4, len(heads_raw)))
+    avg = sum(len(td.get_text(strip=True)) for tr in rows for td in tr.find_all("td")[4:]) / max(1, len(rows) * len(extra))
+    if avg < LONG_COL:
+        return 0
+    ths = table.find_all("th")
+    for th in ths[4:]:
+        th.decompose()
+    for tr in rows:
+        tds = tr.find_all("td")
+        dl = soup.new_tag("dl", attrs={"class": "xdl"})
+        for i, td in enumerate(tds[4:], start=4):
+            if td.get_text(strip=True) in ("", "—", "-"):
+                td.decompose()
+                continue
+            d = soup.new_tag("div")
+            dt = soup.new_tag("dt")
+            dt.string = heads_raw[i] if i < len(heads_raw) else ""
+            dd = soup.new_tag("dd")
+            for c in list(td.contents):
+                dd.append(c.extract())
+            d.append(dt)
+            d.append(dd)
+            dl.append(d)
+            td.decompose()
+        x = soup.new_tag("tr", attrs={"class": "xrow", "hidden": ""})
+        cell = soup.new_tag("td", attrs={"colspan": "4"})
+        cell.append(dl)
+        x.append(cell)
+        tr.insert_after(x)
+        tr["class"] = tr.get("class", []) + ["has-x"]
+        btn = soup.new_tag("button", attrs={"class": "xbtn", "type": "button", "aria-expanded": "false", "aria-label": "Ver más"})
+        tds[0].append(btn)
+    hint = soup.new_tag("p", attrs={"class": "x-hint"})
+    hint.string = "Toca una fila para ver: " + ", ".join(heads_raw[4:]) + "."
+    return hint
+
+
+def collapse_blocks(soup, open_all):
+    """Cada subtítulo h4 y su contenido pasa a un bloque desplegable."""
+    h4s = soup.find_all("h4")
+    if len(h4s) < 2:
+        return
+    closed = not open_all and len(h4s) >= 3
+    for h in h4s:
+        if h.parent is not soup:
+            continue
+        det = soup.new_tag("details", attrs={"class": "block"})
+        if not closed:
+            det["open"] = ""
+        summ = soup.new_tag("summary")
+        h.insert_before(det)
+        nodes = []
+        sib = h.next_sibling
+        while sib is not None and not (getattr(sib, "name", None) in ("h4", "h3", "h2")):
+            nodes.append(sib)
+            sib = sib.next_sibling
+        summ.append(h.extract())
+        det.append(summ)
+        body = soup.new_tag("div", attrs={"class": "block-body"})
+        for nd in nodes:
+            body.append(nd.extract())
+        det.append(body)
+
+
+def enrich(html, sub_id, refs, open_all=False):
     soup = BeautifulSoup(html, "html.parser")
+    place_blocks(soup)
     items, toc = [], []
     n = 0
+    used = set()
+    for card in soup.find_all(class_=["fcard", "ficha"]):
+        is_f = "fcard" in card["class"]
+        key = card.get("data-name") if is_f else card.get("data-code")
+        fid = f"{sub_id}--f-{slug(key)}"
+        while fid in used:
+            fid += "-b"
+        used.add(fid)
+        card["id"] = fid
+        if is_f:
+            maths = [untoken_plain(t) for t in re.findall(r"MATHDTOK\d+Z", str(card.find(class_="fc-math")))]
+            more = card.find(class_="fc-more")
+            vars_txt = untoken_plain(" ".join(x.get_text(" ", strip=True) for x in more.find_all(["li", "p"]))) if more else ""
+            items.append({"id": fid, "l": untoken_plain(key), "d": (" · ".join(maths) + (" — " + vars_txt if vars_txt else ""))[:600], "k": "formula"})
+        else:
+            title = card.find(class_="fi-title")
+            summ = card.find(class_="fi-sum")
+            specs = card.find(class_="fi-specs")
+            label = key + (" · " + title.get_text(" ", strip=True) if title else "")
+            spec_txt = " · ".join(f"{dv.find('dt').get_text(' ', strip=True)}: {dv.find('dd').get_text(' ', strip=True)}" for dv in specs.find_all("div")) if specs else ""
+            d = " · ".join(x for x in ((summ.get_text(" ", strip=True) if summ else ""), spec_txt) if x)
+            items.append({"id": fid, "l": untoken_plain(label)[:120], "d": untoken_plain(d)[:600], "k": "ficha"})
     for a in soup.find_all("a", href=True):
         if a["href"].startswith("#ref:"):
             a["href"] = href_for(a["href"][5:], refs)
@@ -201,7 +521,7 @@ def enrich(html, sub_id, refs):
         txt = h.get_text(" ", strip=True)
         hid = f"{sub_id}--h-{slug(txt)}"
         h["id"] = hid
-        toc.append({"id": hid, "t": split_num(txt)[1]})
+        toc.append({"id": hid, "t": untoken_plain(split_num(txt)[1])})
     for table in soup.find_all("table"):
         heads_raw = [th.get_text(" ", strip=True) for th in table.find_all("th")]
         heads = [plain(h) for h in heads_raw]
@@ -211,9 +531,9 @@ def enrich(html, sub_id, refs):
         classes = list(table.get("class", []))
         if so_col is not None or lic_col is not None:
             classes.append("filterable")
-        if len(heads) >= 4:
+        in_card = table.find_parent(class_=["ficha", "fcard"]) is not None
+        if len(heads) >= 4 and not in_card:
             classes.append("wide")
-            table["style"] = f"min-width:{len(heads) * 165}px"
         if classes:
             table["class"] = classes
         for tr in table.select("tbody tr"):
@@ -233,7 +553,7 @@ def enrich(html, sub_id, refs):
             if lic_col is not None and lic_col < len(tds):
                 lic = [k for k, rx in LIC_RE.items() if re.search(rx, plain(tds[lic_col].get_text()))]
                 tr["data-lic"] = " ".join(lic)
-            cells = [td.get_text(" ", strip=True) for td in tds]
+            cells = [untoken_plain(td.get_text(" ", strip=True)) for td in tds]
             label = cells[0] if cells else ""
             detail = " · ".join(
                 (f"{heads_raw[i]}: {c}" if i < len(heads_raw) else c)
@@ -245,10 +565,16 @@ def enrich(html, sub_id, refs):
             if lic_col is not None:
                 item["lic"] = lic
             items.append(item)
+        hint = fold_columns(soup, table, heads_raw)
+        vis = min(len(heads), 4) if hint else len(heads)
+        if "wide" in classes:
+            table["style"] = f"min-width:{max(vis, 4) * 165}px"
         wrap = soup.new_tag("div", attrs={"class": "table-wrap"})
         table.wrap(wrap)
+        if hint:
+            wrap.insert_before(hint)
     for el in soup.find_all(["li", "p"]):
-        if el.find_parent("table") or (el.name == "p" and el.find_parent("li")):
+        if el.find_parent("table") or (el.name == "p" and el.find_parent("li")) or el.find_parent(class_=["fcard", "ficha"]) or "x-hint" in (el.get("class") or []):
             continue
         txt = el.get_text(" ", strip=True)
         if len(txt) < 12:
@@ -263,16 +589,26 @@ def enrich(html, sub_id, refs):
             label = strong.get_text(" ", strip=True)
         else:
             label = txt.split(":")[0] if ":" in txt[:70] else txt[:70]
-        items.append({"id": rid, "l": label[:90], "d": txt[:600], "k": "txt"})
+        items.append({"id": rid, "l": untoken_plain(label)[:90], "d": untoken_plain(txt)[:600], "k": "txt"})
     for pre in soup.find_all("pre"):
         n += 1
         rid = f"{sub_id}--{n}"
         pre["id"] = rid
         items.append({"id": rid, "l": "Código / ejemplo", "d": pre.get_text()[:300], "k": "code"})
+    collapse_blocks(soup, open_all)
     return str(soup), items, toc
 
 
 def describe(html, toc):
+    soup0 = BeautifulSoup(html, "html.parser")
+    cards = soup0.select(".fcard")
+    if cards:
+        names = [untoken_plain(c["data-name"]) for c in cards]
+        return f"{len(names)} fórmulas: " + " · ".join(names[:4]) + (" …" if len(names) > 4 else "")
+    fichas = soup0.select(".ficha")
+    if fichas:
+        codes = [c["data-code"] for c in fichas]
+        return f"{len(codes)} fichas: " + " · ".join(codes[:5]) + (" …" if len(codes) > 5 else "")
     if toc:
         names = [t["t"] for t in toc]
         return "Incluye: " + " · ".join(names[:5]) + (" …" if len(names) > 5 else "")
@@ -313,12 +649,29 @@ def main():
             st = re.sub(TAG_RE, "", raw, flags=re.I).strip()
             snum, sname = split_num(st)
             sbody = re.sub(r"(\n|^)-{3,}\s*$", "", chunks[j + 1].strip()).strip()
-            html, items, toc = enrich(md_to_html(sbody), sid, refs)
+            sbody = extract_blocks(protect_math(sbody))
+            html, items, toc = enrich(md_to_html(sbody), sid, refs, open_all=aid in OPEN_AREAS)
             subs.append({
-                "id": sid, "num": snum, "t": sname, "type": sub_type(st), "new": is_new,
+                "id": sid, "num": snum, "t": sname, "type": AREA_TYPE.get(aid) or sub_type(st), "new": is_new,
                 "desc": describe(html, toc), "toc": toc, "html": html, "items": items,
             })
         areas.append({"n": num, "id": aid, "short": short, "title": title, "desc": adesc, "subs": subs})
+
+    # Fórmulas: sustituye los tokens por el HTML de KaTeX (con texto alternativo).
+    rendered = render_math()
+
+    def sub_math(m):
+        i = int(m.group(2))
+        alt = esc_html(tex_plain(MATH[i]["tex"]))
+        tag = "div" if m.group(1) == "D" else "span"
+        return f'<{tag} class="m{"d" if tag == "div" else "i"}" role="img" aria-label="{alt}">{rendered[i]}</{tag}>'
+
+    for a in areas:
+        for sub in a["subs"]:
+            sub["html"] = re.sub(r"<p>((?:MATHDTOK\d+Z\s*)+)</p>", r'<div class="fc-math">\1</div>', sub["html"])
+            sub["html"] = TOK_RE.sub(sub_math, sub["html"])
+            sub["desc"] = untoken_plain(sub["desc"])
+            sub["t"] = untoken_plain(sub["t"])
 
     m = re.search(r"Versión de contenido: ([^·\n]+)", head)
     version_txt = m.group(1).strip() if m else ""
@@ -337,7 +690,8 @@ def main():
     assets = ["./", "index.html", "styles.css", "app.js", "calculators.js", "pinouts.js",
               "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/icon.svg",
               "fonts/source-sans-3-latin-400-normal.woff2", "fonts/source-sans-3-latin-600-normal.woff2",
-              "fonts/source-sans-3-latin-700-normal.woff2", "data/meta.js"] + files
+              "fonts/source-sans-3-latin-700-normal.woff2", "katex/katex.min.css"] + \
+             sorted(f"katex/fonts/{p.name}" for p in (ROOT / "katex" / "fonts").glob("*.woff2")) + ["data/meta.js"] + files
     h = hashlib.sha1()
     for f in assets:
         p = ROOT / f
@@ -348,7 +702,7 @@ def main():
     (ROOT / "sw.js").write_text(sw, encoding="utf-8")
 
     n_items = sum(len(s["items"]) for a in areas for s in a["subs"])
-    print(f"{len(areas)} áreas · {sum(len(a['subs']) for a in areas)} secciones · {n_items} entradas · {len(refs)} referencias")
+    print(f"{len(areas)} áreas · {sum(len(a['subs']) for a in areas)} secciones · {n_items} entradas · {len(refs)} referencias · {len(MATH)} fórmulas")
 
 
 if __name__ == "__main__":

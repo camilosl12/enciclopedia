@@ -36,6 +36,8 @@ Las tablas de software usan siempre las columnas: **Nombre | SO | Licencia | Uso
 
 13. **Rediseño de la interfaz (diciembre 2026)**: buscador con ranking (títulos, siglas y sinónimos pesan más que menciones en párrafos; «Mejores coincidencias» arriba), portada organizada por tareas (buscar → consulta rápida → temas), lectura por sección con índice lateral y anterior/siguiente, «Volver a los resultados», fichas verticales para tablas anchas en el celular, tipografía Source Sans 3 local, filtros con nombres claros, favoritos y recientes, remisiones enlazadas por nombre y notas internas movidas a *Acerca del proyecto*.
 
+14. **Ampliación (diciembre 2026)**: nuevas páginas de **Normativas** (acústica, ruido, audio, video, espectáculos y electricidad, con la Res. 0627/2006 detallada), **Fórmulas** por materia con notación matemática renderizada (KaTeX) y **Formatos de archivo** con fichas completas de audio y video; detalles secundarios ocultos en desplegables y tablas con columnas extensas plegables.
+
 ### 0.3 Esquema de datos
 
 Cada área se guarda como un archivo `data/<area>.js` que exporta un arreglo de entradas. Todas las entradas comparten campos base y añaden campos según su `tipo`.
@@ -260,6 +262,8 @@ Regla práctica: grabar con 64–128, mezclar con 512–2048.
 ---
 
 ### 1.4 Formatos de audio
+
+Fichas completas con descripción, ventajas y usos: [Formatos de archivo › audio](#ref:14.1).
 
 | Formato | Tipo | Extensión | Características | Uso recomendado |
 |---|---|---|---|---|
@@ -682,9 +686,9 @@ Frecuencia LFO sincronizada: `Hz = BPM / 60 × (notas por negra)`.
 | **η0** | Eficiencia de referencia = (4π²/c³)·(Fs³·Vas/Qes) | % | SPL ≈ 112 + 10·log10(η0) dB/1W/1m |
 
 **Fórmulas de cajas**:
-- **Sellada**: Qtc objetivo 0,707 (Butterworth, máxima planitud); 0,5 (transitoria, crítica); 1,0+ (más pegada, pico). α = Vas/Vb; Qtc = Qts·√(α+1); Fc = Fs·√(α+1).
-- **Bass-reflex (Helmholtz)**: Fb = (c / 2π)·√(Sv / (Vb·Leff)).
-- **Longitud de puerto (práctica)**: Lv (cm) = (23 562,5 · Dv² · Np) / (Fb² · Vb) − 0,732·Dv (Dv en cm, Vb en litros, Np = número de puertos, corrección para un extremo con brida). Velocidad del aire en el puerto < ~17 m/s (≈ 5 % de c) para evitar ruido (chuffing); usar bordes redondeados.
+- **Sellada**: \(Q_{tc}\) objetivo 0,707 (Butterworth, máxima planitud); 0,5 (transitoria, crítica); 1,0+ (más pegada, pico). \(\alpha=V_{as}/V_b\); \(Q_{tc}=Q_{ts}\sqrt{1+\alpha}\); \(f_c=f_s\sqrt{1+\alpha}\).
+- **Bass-reflex (Helmholtz)**: \(f_b=\dfrac{c}{2\pi}\sqrt{\dfrac{S_v}{V_b\,L_{ef}}}\).
+- **Longitud de puerto (práctica)**: \(L_v[\text{cm}]=\dfrac{23\,562{,}5\,D_v^{2}N_p}{f_b^{2}V_b}-0{,}732\,D_v\) (\(D_v\) en cm, Vb en litros, Np = número de puertos, corrección para un extremo con brida). Velocidad del aire en el puerto < ~17 m/s (≈ 5 % de c) para evitar ruido (chuffing); usar bordes redondeados.
 - **Volumen neto**: restar volumen del driver, puertos y refuerzos (≈ 5–10 %).
 
 **Tipos de recinto**: sellada · bass-reflex (puerto/ventilada) · radiador pasivo · pasa-banda (4º/6º orden) · baffle infinito · línea de transmisión · bocina frontal / bocina trasera (folded horn) · tapped horn · cardioide (activo o pasivo) · dipolo.
@@ -702,11 +706,11 @@ Frecuencia LFO sincronizada: `Hz = BPM / 60 × (notas por negra)`.
 | FIR de fase lineal | Muy empinada | Fase lineal | Latencia; procesadores modernos |
 
 **Componentes de crossover pasivo** (R = impedancia nominal en Ω, f en Hz, resultados en H y F):
-- 1er orden: L = R / (2π·f) · C = 1 / (2π·f·R)
-- 2º orden Butterworth: L = √2·R / (2π·f) ≈ 0,2251·R/f · C = 1 / (2√2·π·f·R) ≈ 0,1125/(R·f)
-- 2º orden Linkwitz-Riley: L = R / (π·f) ≈ 0,3183·R/f · C = 1 / (4π·f·R) ≈ 0,0796/(R·f)
-- **L-pad** (atenuación A dB, impedancia R): k = 10^(−A/20) · Rs (serie) = R·(1 − k) · Rp (paralelo) = R·k / (1 − k)
-- **Red Zobel** (compensación de inductancia): Rz ≈ 1,25·Re · Cz = Le / Rz²
+- 1.er orden: \(L=\dfrac{R}{2\pi f}\) · \(C=\dfrac{1}{2\pi fR}\)
+- 2.º orden Butterworth: \(L=\dfrac{\sqrt2\,R}{2\pi f}\approx\dfrac{0{,}2251\,R}{f}\) · \(C=\dfrac{1}{2\sqrt2\,\pi fR}\approx\dfrac{0{,}1125}{Rf}\)
+- 2.º orden Linkwitz-Riley: \(L=\dfrac{R}{\pi f}\approx\dfrac{0{,}3183\,R}{f}\) · \(C=\dfrac{1}{4\pi fR}\approx\dfrac{0{,}0796}{Rf}\)
+- **L-pad** (atenuación \(A\) dB, impedancia \(R\)): \(k=10^{-A/20}\) · \(R_s=R(1-k)\) (serie) · \(R_p=\dfrac{Rk}{1-k}\) (paralelo)
+- **Red Zobel** (compensación de inductancia): \(R_z\approx1{,}25\,R_e\) · \(C_z=L_e/R_z^{2}\)
 - En la práctica, la impedancia real varía con la frecuencia: simular con mediciones (VituixCAD/XSim) en lugar de usar R nominal.
 
 ### 2.6 Acústica de salas
@@ -714,8 +718,8 @@ Frecuencia LFO sincronizada: `Hz = BPM / 60 × (notas por negra)`.
 | Parámetro | Definición | Valores de referencia |
 |---|---|---|
 | **RT60** | Tiempo en que el sonido decae 60 dB | Estudio de control 0,2–0,4 s; sala de grabación 0,4–1,0 s; aula 0,4–0,8 s; teatro 1–1,5 s; sala de concierto sinfónica 1,8–2,2 s; iglesia 2–4+ s |
-| **Sabine** | RT60 = 0,161 · V / A, con A = Σ Sᵢ·αᵢ (m², sabinos métricos) | Válido para salas "vivas" (ᾱ < 0,2) |
-| **Eyring** | RT60 = 0,161 · V / (−S · ln(1 − ᾱ)) | Mejor para salas absorbentes |
+| **Sabine** | \(T_{60}=\dfrac{0{,}161\,V}{A}\), con \(A=\sum S_i\alpha_i\) (m² Sabine) | Válido para salas "vivas" (ᾱ < 0,2) |
+| **Eyring** | \(T_{60}=\dfrac{0{,}161\,V}{-S\ln(1-\bar\alpha)}\) | Mejor para salas absorbentes |
 | **Absorción del aire** | Añadir 4·m·V al denominador | Importante en salas grandes y > 2 kHz |
 | **EDT** | Early Decay Time (primeros 10 dB × 6) | Percepción de reverberación |
 | **T20 / T30** | RT medido con 20 o 30 dB de decaimiento y extrapolado | ISO 3382 |
@@ -726,11 +730,11 @@ Frecuencia LFO sincronizada: `Hz = BPM / 60 × (notas por negra)`.
 | **Ruido de fondo (NC/NR/RC)** | Curvas de criterio | Estudio NC 15–20; sala de conciertos NC 15–20; aula ≤ 35 dBA (ANSI S12.60); oficina NC 30–40 |
 
 **Modos propios (resonancias de sala rectangular)**:
-f = (c/2)·√((nx/Lx)² + (ny/Ly)² + (nz/Lz)²)
-- **Axiales** (una dimensión, los más fuertes): f = n·c / (2L). Sala de 5 m → 34,3 Hz, 68,6 Hz, 102,9 Hz…
+$$f=\frac c2\sqrt{\left(\frac{n_x}{L_x}\right)^{2}+\left(\frac{n_y}{L_y}\right)^{2}+\left(\frac{n_z}{L_z}\right)^{2}}$$
+- **Axiales** (una dimensión, los más fuertes): \(f=\dfrac{nc}{2L}\). Sala de 5 m → 34,3 Hz, 68,6 Hz, 102,9 Hz…
 - **Tangenciales** (dos dimensiones, −3 dB) y **oblicuos** (tres dimensiones, −6 dB).
 - **Proporciones recomendadas** (altura:ancho:largo): Sepmeyer 1 : 1,14 : 1,39 · 1 : 1,28 : 1,54 · 1 : 1,60 : 2,33; Louden 1 : 1,4 : 1,9. Verificar con criterio de Bonello o área de Bolt (calculadora AMROC).
-- **Frecuencia de Schroeder**: fs ≈ 2000·√(RT60 / V). Por debajo dominan los modos (tratar con trampas de graves/EQ/posición); por encima, comportamiento estadístico (absorción/difusión).
+- **Frecuencia de Schroeder**: \(f_s\approx2000\sqrt{T_{60}/V}\). Por debajo dominan los modos (tratar con trampas de graves/EQ/posición); por encima, comportamiento estadístico (absorción/difusión).
 - **SBIR** (Speaker Boundary Interference Response): cancelaciones por reflexión en la pared trasera/frontal; f = c / (4·d).
 
 ### 2.7 Control de ruido y aislamiento
@@ -738,9 +742,9 @@ f = (c/2)·√((nx/Lx)² + (ny/Ly)² + (nz/Lz)²)
 | Concepto | Detalle |
 |---|---|
 | **Aislamiento ≠ absorción** | Aislar = impedir que el sonido pase (masa, hermeticidad, desacople). Absorber = reducir reflexiones dentro de la sala. Espuma/paneles **no aíslan**. |
-| **Ley de masa** | TL ≈ 20·log10(m·f) − 47 dB (incidencia de campo, m en kg/m², f en Hz). Duplicar masa o frecuencia ≈ +6 dB (en la práctica +4 a +5 dB). |
+| **Ley de masa** | \(TL\approx20\log_{10}(mf)-47\) dB (incidencia de campo, \(m\) en kg/m², \(f\) en Hz). Duplicar masa o frecuencia ≈ +6 dB (en la práctica +4 a +5 dB). |
 | **Frecuencia de coincidencia** | Caída de aislamiento donde la longitud de onda de flexión iguala la del aire: fc = (c²/2π)·√(m/B). Ej. aprox.: placa de yeso de 12,5 mm ≈ 2,5–3 kHz; vidrio de 6 mm ≈ 2 kHz. |
-| **Resonancia masa-aire-masa** | Doble pared: f0 ≈ 60·√((m1 + m2) / (m1·m2·d)) (m en kg/m², d en m). Por debajo de f0 la doble pared aísla peor que una simple. |
+| **Resonancia masa-aire-masa** | Doble pared: \(f_0\approx60\sqrt{\dfrac{m_1+m_2}{m_1m_2\,d}}\) (\(m\) en kg/m², \(d\) en m). Por debajo de f0 la doble pared aísla peor que una simple. |
 | **Puentes acústicos** | Cualquier conexión rígida entre hojas anula el desacople; usar perfiles resilientes, clips, montantes independientes, lana en la cámara. |
 | **Flanqueo** | Transmisión por estructuras laterales, ductos, puertas y ventanas; una rendija del 1 % puede limitar el aislamiento a ~20 dB. |
 | **STC** (ASTM E413) vs **Rw** (ISO 717-1) | Índices de aislamiento ponderado de un número; **C** y **Ctr** corrigen para ruido rosa y tráfico (bajas frecuencias). |
@@ -748,7 +752,7 @@ f = (c/2)·√((nx/Lx)² + (ny/Ly)² + (nz/Lz)²)
 | **TL / NR / D** | Pérdida por transmisión (de un elemento) vs reducción de ruido entre recintos (NR = TL + 10·log(A/S)); **DnT,w** aislamiento in situ normalizado. |
 | **Ponderaciones** | **A** (aprox. sensibilidad del oído a nivel bajo; normativa ambiental y ocupacional), **C** (más plana; picos y graves en conciertos), **Z** (plana). |
 | **Leq** | Nivel continuo equivalente; **Lmax/Lmin**, **L10/L90** (percentiles; L90 ≈ ruido de fondo), **Ldn/Lden**, **SEL**. |
-| **Exposición ocupacional** | NIOSH: 85 dBA durante 8 h con intercambio de 3 dB (88 dBA = 4 h, 91 = 2 h, 94 = 1 h, 100 = 15 min). OSHA: 90 dBA/8 h con intercambio de 5 dB. En Colombia, el marco ocupacional de referencia es la Res. 1792 de 1990 (85 dBA/8 h) y el ruido ambiental se rige por la **Res. 0627 de 2006** (MinAmbiente) — verificar valores vigentes por sector. |
+| **Exposición ocupacional** | NIOSH: 85 dBA durante 8 h con intercambio de 3 dB (88 dBA = 4 h, 91 = 2 h, 94 = 1 h, 100 = 15 min). OSHA: 90 dBA/8 h con intercambio de 5 dB. En Colombia, la Res. 1792 de 1990 fija 85 dBA/8 h con intercambio de 5 dB (algunas compilaciones la consideran derogada por la Res. 2844 de 2007, guía GATI-HNIR, con criterio de 3 dB) y el ruido ambiental se rige por la **Res. 0627 de 2006**. Detalle en [Ruido ocupacional y escucha segura](#ref:12.5). |
 
 ### 2.8 Tratamiento acústico (diseño)
 
@@ -975,6 +979,8 @@ Gabinete 500×500 P2.9 típico: máx. ≈ 150–200 W, promedio ≈ 50–70 W (v
 ---
 
 ### 3.5 Contenedores, códecs y ciencia del color
+
+Fichas completas de cada formato: [contenedores](#ref:14.6), [códecs de edición](#ref:14.7), [códecs de entrega](#ref:14.8) y [RAW de cámara](#ref:14.9).
 
 #### 3.5.1 Contenedores
 
@@ -2333,62 +2339,2451 @@ Versión interactiva con diagramas: [abrir Pinouts de conectores](#/pin).
 | Base de datos local de una app de escritorio | **SQLite** | Sin servidor |
 | Publicar esta enciclopedia | Sitio estático (HTML/CSS/JS) en **GitHub Pages / Cloudflare Pages** + PWA offline | Gratis y accesible en celular/iPad |
 
-### 11.8 Fórmulas esenciales (todas las áreas)
+### 11.8 Fórmulas esenciales
 
-| Área | Fórmula |
-|---|---|
-| Ohm / potencia | V = I·R · P = V·I = I²R = V²/R |
-| Potencia AC | P = V·I·FP (1φ) · P = √3·V_LL·I·FP (3φ) |
-| Resistencias | Serie R = ΣRi · Paralelo 1/R = Σ1/Ri (dos: R1·R2/(R1+R2)) |
-| Altavoces en paralelo | Z = Z1·Z2/(Z1+Z2): dos de 8 Ω = 4 Ω |
-| Velocidad del sonido | c = 331,3 + 0,606·T (m/s) |
-| Longitud de onda | λ = c/f |
-| Retardo por distancia | t (ms) = d (m) / 0,343 |
-| Período | T = 1/f |
-| Fase por retardo | φ = 360·f·t |
-| Filtro RC | fc = 1/(2πRC) |
-| Resonancia LC | f0 = 1/(2π√(LC)) |
-| Modo axial | f = n·c/(2L) |
-| RT60 Sabine | 0,161·V/A |
-| Schroeder | fs = 2000·√(RT60/V) |
-| Helmholtz | f = (c/2π)·√(S/(V·Leff)) |
-| Ley de masa | TL ≈ 20·log(m·f) − 47 |
-| SPL a distancia | SPL = Sens + 10·log(P) − 20·log(d) |
-| Distancia crítica | Dc ≈ 0,057·√(Q·V/RT60) |
-| Rango dinámico digital | ≈ 6,02·N + 1,76 dB |
-| Latencia de buffer | t = N/fs |
-| Tamaño de audio PCM | fs · bits/8 · canales · s |
-| Bitrate de video sin comprimir | W·H·fps·bpp |
-| ms por negra | 60 000/BPM |
-| Frecuencia de nota | f = 440·2^((n−69)/12) |
-| Iluminancia | E = I/d² (lux) |
-| Diámetro de haz | D = 2·d·tan(θ/2) |
-| Píxeles LED por m² | (1000/pitch)² |
-| Caída de tensión 1φ | ΔV = 2·L·I·R_km/1000 |
-| 555 astable | f = 1,44/((R1+2R2)·C) |
-| Resistencia de LED | R = (Vs − Vf)/I |
-| Avance CNC | Avance = RPM · filos · chip load |
+Las fórmulas están en su propia sección, con notación matemática, variables y notas desplegables:
+
+- [Audio digital y DSP](#ref:13.12) · [Acústica arquitectónica](#ref:13.13) · [Aislamiento y control de ruido](#ref:13.14) · [Acústica ambiental y ocupacional](#ref:13.15)
+- [Electroacústica y altavoces](#ref:13.16) · [Sonido en vivo y sistemas](#ref:13.17) · [Ondas y acústica física](#ref:13.7)
+- [Circuitos DC](#ref:13.9) · [Circuitos AC y filtros](#ref:13.10) · [Electrónica analógica](#ref:13.11) · [Electricidad y magnetismo](#ref:13.8)
+- [Álgebra lineal](#ref:13.2) · [Cálculo](#ref:13.3) · [Cálculo multivariado](#ref:13.4) · [Ecuaciones diferenciales y Laplace](#ref:13.5) · [Física](#ref:13.6)
 
 ---
-## 12. NORMAS Y ORGANISMOS
 
-### 12.1 Organismos de normalización y referencias
+## 12. NORMATIVAS
+
+### 12.1 Organismos de normalización
+
+> Las normas se revisan periódicamente: antes de un informe técnico o una licitación, verifica la edición vigente con el organismo emisor (ISO, IEC, AES, ITU, ICONTEC, ministerios).
 
 | Organismo | Ámbito | Normas relevantes |
 |---|---|---|
-| **AES** (Audio Engineering Society) | Audio profesional | AES3, AES10 (MADI), AES17, AES67, AES59, AES70 (OCA, control de dispositivos) |
-| **IEC** | Electrotecnia internacional | IEC 60268 (equipos de audio), IEC 60529 (IP), IEC 61938 (phantom), IEC 60309 (CEE), IEC 60320 (conectores de equipo), IEC 61672 (sonómetros) |
-| **ISO** | Normas internacionales | ISO 3382 (acústica de salas), ISO 717 (aislamiento), ISO 354 (absorción), ISO 226 (curvas isofónicas), ISO 128 (dibujo técnico), ISO 10303 (STEP) |
-| **ITU** | Telecomunicaciones/broadcast | ITU-R BS.1770 (loudness), BT.709, BT.2020, BT.2100 (HDR) |
-| **EBU** | Broadcast europeo | R128 (loudness), Tech 3341/3342 |
-| **SMPTE** | Cine y TV | ST 12 (timecode), ST 2110, ST 2059, ST 2084 (PQ), ST 292/424/2082 (SDI) |
-| **ESTA / ANSI E1** | Entretenimiento (iluminación, rigging) | E1.11 (DMX512-A), E1.20 (RDM), E1.31 (sACN), E1.33 (RDMnet) |
-| **IEEE** | Electricidad/electrónica/redes | 802.3 (Ethernet, PoE), 802.11 (Wi-Fi), 802.1 (AVB/TSN), 1588 (PTP) |
-| **TIA / ISO/IEC 11801** | Cableado estructurado | TIA-568 (T568A/B, categorías) |
-| **USB-IF / VESA / HDMI Forum / Bluetooth SIG** | Interfaces | USB, DisplayPort, HDMI, Bluetooth |
-| **MMA / AMEI** | MIDI | MIDI 1.0, MIDI 2.0 |
-| **NFPA / NEC** | Electricidad (EE. UU.) | NFPA 70 (NEC) |
-| **ICONTEC (Colombia)** | Normas técnicas colombianas | NTC 2050 (código eléctrico), NTC 1486 (presentación de trabajos), adopciones de ISO/IEC |
-| **MinEnergía (Colombia)** | Reglamentos técnicos | **RETIE** (instalaciones eléctricas), RETILAP (iluminación y alumbrado público) |
-| **MinAmbiente (Colombia)** | Ruido ambiental | Res. 0627 de 2006 |
-| **ANE (Colombia)** | Espectro radioeléctrico | Atribución de bandas (inalámbricos, Wi-Fi) |
+| **ISO** | Normas internacionales | Acústica de salas (3382), aislamiento (717, 10140, 16283), absorción (354), ruido ambiental (1996, 9613), curvas isofónicas (226) |
+| **IEC** | Electrotecnia internacional | Equipos de audio (60268), sonómetros (61672), filtros de octava (61260), phantom (61938), IP (60529), seguridad de equipos AV (62368-1) |
+| **AES** (Audio Engineering Society) | Audio profesional | AES3, AES5, AES10, AES11, AES17, AES50, AES67, AES70 |
+| **ITU** (UIT) | Telecomunicaciones y radiodifusión | ITU-R BS.1770 (sonoridad), BS.775 y BS.2051 (configuraciones de altavoces), BT.709, BT.2020, BT.2100 |
+| **EBU** | Radiodifusión europea | R128, Tech 3341–3344, Tech 3285 (BWF) |
+| **SMPTE** | Cine y televisión | ST 12 (timecode), SDI, ST 2110, ST 2084 (PQ) |
+| **ANSI / ASA / ASTM** | Normas de EE. UU. | S12.60 (aulas), C423, E90, E413 (STC) |
+| **ESTA** (ANSI E1) | Tecnología del entretenimiento | DMX512-A, RDM, sACN, truss, polipastos |
+| **IEEE / TIA** | Redes y electrónica | 802.3 (Ethernet, PoE), 1588 (PTP), TIA-568 |
+| **CEN / CENELEC** | Normas europeas (EN) | EN 54 (alarma por voz), EN 50849, EN 17206 |
+| **ICONTEC** (Colombia) | Normas técnicas colombianas | NTC 2050, adopciones NTC-ISO/IEC |
+| **MinAmbiente** (Colombia) | Ruido ambiental | Res. 0627 de 2006 |
+| **MinTrabajo / MinSalud** (Colombia) | Salud ocupacional | Res. 1792 de 1990, Res. 2844 de 2007 (guías GATISO) |
+| **MinEnergía** (Colombia) | Reglamentos técnicos | RETIE, RETILAP |
+| **ANE** (Colombia) | Espectro radioeléctrico | Bandas para micrófonos inalámbricos y Wi-Fi |
+| **OMS** (WHO) | Salud pública | Guías de ruido ambiental, escucha segura |
+
+### 12.2 Acústica de salas y recintos
+
+::: ficha ISO 3382-1
+titulo: Medición de parámetros acústicos de salas — Salas de espectáculos
+organismo: ISO
+resumen: Define cómo medir el tiempo de reverberación y los parámetros derivados de la respuesta al impulso en teatros, auditorios y salas de concierto.
+---
+Parámetros: T20/T30, EDT, claridad C80 y C50, definición D50, tiempo central Ts, fuerza sonora G, fracción de energía lateral (LF, LFC) e IACC. Especifica fuentes omnidireccionales, número mínimo de posiciones de fuente y micrófono, condiciones (sala ocupada o vacía) y presentación de resultados por bandas de octava.
+:::
+
+::: ficha ISO 3382-2
+titulo: Tiempo de reverberación en salas ordinarias
+organismo: ISO
+resumen: Métodos de control, ingeniería y precisión para medir el T60 en aulas, oficinas, viviendas y recintos comunes.
+---
+Admite el método del ruido interrumpido y el de la respuesta impulsiva integrada (Schroeder). Los tres grados de exactitud difieren en el número de posiciones y bandas. Es la referencia habitual para informes de acondicionamiento acústico.
+:::
+
+::: ficha ISO 3382-3
+titulo: Oficinas de planta abierta
+organismo: ISO
+resumen: Mide cómo decae la voz con la distancia en oficinas abiertas para evaluar privacidad y distracción.
+---
+Parámetros: tasa de decaimiento espacial de la voz por duplicación de distancia (D2,S), nivel de voz a 4 m (Lp,A,S,4m), distancia de distracción rD (STI = 0,50) y distancia de privacidad rP (STI = 0,20).
+:::
+
+::: ficha ISO 22955
+titulo: Calidad acústica de espacios de oficina abiertos
+organismo: ISO
+resumen: Recomendaciones de diseño acústico para oficinas abiertas según el tipo de actividad (concentración, colaboración, atención telefónica).
+:::
+
+::: ficha ISO 23591
+titulo: Criterios de calidad acústica para salas de ensayo musical
+organismo: ISO
+resumen: Requisitos de volumen, tiempo de reverberación y ruido de fondo para salas de ensayo y práctica según el tipo de música (acústica o amplificada) y el tamaño del ensamble.
+:::
+
+::: ficha ISO 354
+titulo: Medición de la absorción acústica en cámara reverberante
+organismo: ISO
+resumen: Método de laboratorio para obtener el coeficiente de absorción αs de materiales y la absorción de objetos (butacas, personas, paneles).
+:::
+
+::: ficha ISO 11654
+titulo: Absorbentes acústicos para edificios — Clasificación
+organismo: ISO
+resumen: Convierte los coeficientes por banda en un índice único αw y en clases de absorción A (≥ 0,90) a E.
+:::
+
+::: ficha ISO 17497
+titulo: Coeficientes de dispersión y de difusión de superficies
+organismo: ISO
+resumen: Parte 1: coeficiente de dispersión (scattering) en incidencia aleatoria; parte 2: coeficiente de difusión direccional en campo libre. Caracteriza difusores.
+:::
+
+::: ficha ISO 18233
+titulo: Nuevos métodos de medición en acústica de edificios y salas
+organismo: ISO
+resumen: Reglas para usar barridos sinusoidales y secuencias MLS en lugar de ruido, con requisitos de linealidad e invariancia temporal.
+:::
+
+::: ficha ASTM C423
+titulo: Absorción sonora y coeficientes en cámara reverberante
+organismo: ASTM
+resumen: Equivalente estadounidense de ISO 354; de sus resultados salen el NRC y el SAA que publican los fabricantes.
+:::
+
+::: ficha ANSI/ASA S12.60-1
+titulo: Criterios acústicos para aulas
+organismo: ANSI/ASA
+resumen: Fija para aulas un ruido de fondo máximo de 35 dBA y un T60 máximo de 0,6 s (≤ 283 m³) o 0,7 s (283–566 m³), sin ocupación.
+:::
+
+::: ficha DIN 18041
+titulo: Audibilidad en salas pequeñas y medianas
+organismo: DIN
+resumen: Norma alemana muy usada como referencia de diseño: T60 objetivo según el volumen y el uso (música, palabra, enseñanza, inclusión) para aulas, salas de reunión y espacios comunes.
+:::
+
+::: ficha ANSI/ASA S12.2
+titulo: Criterios para evaluar el ruido en recintos
+organismo: ANSI/ASA
+resumen: Curvas NC y RNC para especificar el ruido de fondo admisible de climatización e instalaciones según el uso (estudios NC 15–20, oficinas NC 30–40).
+:::
+
+### 12.3 Aislamiento acústico en edificios
+
+::: ficha ISO 717-1
+titulo: Evaluación del aislamiento a ruido aéreo
+organismo: ISO
+resumen: Calcula los índices de un solo número Rw, R'w, DnT,w y los términos de adaptación espectral C (ruido rosa) y Ctr (tráfico, graves).
+:::
+
+::: ficha ISO 717-2
+titulo: Evaluación del aislamiento a ruido de impacto
+organismo: ISO
+resumen: Índices Ln,w y L'nT,w (menor es mejor) y término CI para pisadas y golpes sobre forjados.
+:::
+
+::: ficha ISO 10140
+titulo: Medición en laboratorio del aislamiento de elementos
+organismo: ISO
+resumen: Serie (partes 1 a 5) para medir el índice de reducción R de muros, puertas y ventanas y el ruido de impacto de suelos en laboratorio. Reemplazó a ISO 140-3 y 140-6.
+:::
+
+::: ficha ISO 16283
+titulo: Medición in situ del aislamiento acústico
+organismo: ISO
+resumen: Mediciones en obra: parte 1 ruido aéreo entre recintos, parte 2 impacto, parte 3 fachadas. Reemplazó a ISO 140-4, -5 y -7.
+:::
+
+::: ficha ISO 12354
+titulo: Estimación del comportamiento acústico de edificios
+organismo: ISO
+resumen: Modelos de cálculo para predecir el aislamiento de un edificio a partir de sus elementos, incluidas las transmisiones por flancos; la parte 6 trata la absorción en recintos.
+:::
+
+::: ficha ASTM E90 / E413
+titulo: Pérdida por transmisión en laboratorio y clase STC
+organismo: ASTM
+resumen: E90 mide la pérdida por transmisión de un elemento; E413 la resume en el índice STC (Sound Transmission Class), el equivalente estadounidense del Rw.
+:::
+
+::: ficha ASTM E336 / E1332
+titulo: Aislamiento en obra (NIC, ASTC) y clase OITC
+organismo: ASTM
+resumen: E336 mide el aislamiento entre recintos en campo; E1332 define el OITC, más representativo para ruido exterior de tráfico y aviones.
+:::
+
+::: ficha ASTM E492 / E989
+titulo: Ruido de impacto y clase IIC
+organismo: ASTM
+resumen: Medición con máquina de impactos y cálculo del IIC (Impact Insulation Class); a diferencia de Ln,w, un IIC mayor indica mejor aislamiento.
+:::
+
+### 12.4 Ruido ambiental
+
+::: ficha Resolución 0627 de 2006
+titulo: Norma nacional de emisión de ruido y ruido ambiental
+organismo: MinAmbiente (Colombia)
+resumen: Fija los estándares máximos de emisión de ruido de las fuentes y de ruido ambiental por sectores, los horarios, el procedimiento de medición y las correcciones K.
+---
+**Horarios**: diurno de 7:01 a 21:00 y nocturno de 21:01 a 7:00.
+
+**Tabla 1 — emisión de ruido, dB(A) día / noche** (principales subsectores):
+
+| Sector | Subsector | Día | Noche |
+|---|---|---|---|
+| A. Tranquilidad y silencio | Hospitales, bibliotecas, guarderías, sanatorios, hogares geriátricos | 55 | 50 |
+| B. Tranquilidad y ruido moderado | Residencial y hotelería; universidades y colegios; parques urbanos | 65 | 55 |
+| C. Ruido intermedio restringido | Industria, zonas portuarias y francas | 75 | 75 |
+| C | Comercio (bares, discotecas, restaurantes, gimnasios…) | 70 | 60 |
+| C | Oficinas | 65 | 55 |
+| C | Parques mecánicos y espectáculos públicos al aire libre | 80 | 75 |
+| D. Suburbano o rural | Residencial suburbana | 55 | 50 |
+
+**Tabla 2 — ruido ambiental, dB(A) día / noche**: A 55/45 · B 65/50 · C industria 75/70, comercio 70/55, oficinas 65/50, vías principales y espectáculos 80/70 · D residencial suburbana 55/45.
+
+**Correcciones** (se aplica solo la mayor): impulsividad KI y tonalidad KT de 0, 3 o 6 dB; bajas frecuencias KS +5 dB de día y +8 dB de noche; horario KR +10 dB de noche. Se compara el nivel corregido LRAeq,T. Cuando una emisión afecta un sector vecino más restrictivo, aplica el estándar más restrictivo.
+
+Verifica las celdas en el texto oficial: algunas versiones publicadas omiten subsectores (institucional, rural).
+:::
+
+::: ficha Decreto 948 de 1995 / Decreto 1076 de 2015
+titulo: Protección y control de la calidad del aire (incluye ruido)
+organismo: Gobierno de Colombia
+resumen: Reglamenta la emisión de ruido de fuentes fijas y móviles, el uso de altoparlantes y las zonas de silencio. Hoy está compilado en el Decreto Único Reglamentario del Sector Ambiente (1076 de 2015).
+:::
+
+::: ficha Ley 1801 de 2016
+titulo: Código Nacional de Seguridad y Convivencia Ciudadana
+organismo: Congreso de Colombia
+resumen: Tipifica como comportamientos contrarios a la convivencia los ruidos que afectan la tranquilidad de las personas y fija medidas correctivas (multas, suspensión de actividades).
+:::
+
+::: ficha ISO 1996-1
+titulo: Ruido ambiental — Magnitudes básicas y evaluación
+organismo: ISO
+resumen: Define los descriptores (LAeq, Lden, nivel de evaluación) y las correcciones por tonalidad, impulsividad y periodo del día.
+:::
+
+::: ficha ISO 1996-2
+titulo: Ruido ambiental — Determinación de niveles de presión sonora
+organismo: ISO
+resumen: Procedimientos de medición en exteriores, condiciones meteorológicas, corrección por ruido residual y cálculo de incertidumbre.
+:::
+
+::: ficha ISO 9613-1
+titulo: Atenuación del sonido en exteriores — Absorción atmosférica
+organismo: ISO
+resumen: Coeficientes de absorción del aire en dB/km en función de la frecuencia, la temperatura, la humedad y la presión.
+:::
+
+::: ficha ISO 9613-2
+titulo: Atenuación del sonido en exteriores — Método general de cálculo
+organismo: ISO
+resumen: Modelo de ingeniería para predecir niveles a distancia sumando divergencia, absorción del aire, efecto del suelo, barreras y otros términos.
+:::
+
+::: ficha Directiva 2002/49/CE
+titulo: Evaluación y gestión del ruido ambiental (END)
+organismo: Unión Europea
+resumen: Obliga a elaborar mapas estratégicos de ruido con Lden y Lnight y planes de acción en grandes ciudades y ejes de transporte; métodos comunes CNOSSOS-EU.
+:::
+
+::: ficha Guías de ruido ambiental OMS (2018)
+titulo: Environmental Noise Guidelines for the European Region
+organismo: OMS
+resumen: Niveles recomendados para proteger la salud: tráfico 53 dB Lden / 45 dB Lnight, ferrocarril 54/44, aviones 45/40, eólico 45 dB Lden y ocio 70 dB LAeq,24h promedio anual.
+:::
+
+### 12.5 Ruido ocupacional y escucha segura
+
+::: ficha Resolución 1792 de 1990
+titulo: Valores límite permisibles para exposición ocupacional al ruido
+organismo: MinTrabajo / MinSalud (Colombia)
+resumen: Fija 85 dBA para 8 horas y reduce el tiempo a la mitad cada 5 dB: 90 dBA 4 h, 95 dBA 2 h, 100 dBA 1 h, 105 dBA 30 min, 110 dBA 15 min, 115 dBA 7,5 min.
+---
+Algunas compilaciones normativas oficiales la registran como derogada tácitamente por la Resolución 2844 de 2007, que adoptó las Guías de Atención Integral (GATISO), entre ellas la de hipoacusia neurosensorial inducida por ruido (GATI-HNIR), que toma como referencia 85 dBA en 8 h con tasa de intercambio de 3 dB. Confirma el criterio que exige la ARL o la entidad de control.
+:::
+
+::: ficha Resolución 2844 de 2007 (GATI-HNIR)
+titulo: Guías de atención integral en salud ocupacional
+organismo: MinProtección Social (Colombia)
+resumen: Adopta las guías GATISO; la de hipoacusia por ruido orienta la vigilancia epidemiológica, la audiometría y el control de la exposición en las empresas.
+:::
+
+::: ficha Resolución 8321 de 1983
+titulo: Protección y conservación de la audición
+organismo: MinSalud (Colombia)
+resumen: Primera norma colombiana sobre ruido y salud auditiva; varios de sus límites ambientales fueron reemplazados por la Res. 0627 de 2006.
+:::
+
+::: ficha ISO 9612
+titulo: Determinación de la exposición al ruido en el trabajo
+organismo: ISO
+resumen: Estrategias de medición por tarea, por puesto o de jornada completa para calcular LEX,8h y su incertidumbre.
+:::
+
+::: ficha ISO 1999
+titulo: Estimación de la pérdida auditiva inducida por ruido
+organismo: ISO
+resumen: Relaciona la exposición acumulada con el desplazamiento permanente del umbral auditivo esperado en una población.
+:::
+
+::: ficha ISO 4869
+titulo: Protectores auditivos — Atenuación
+organismo: ISO
+resumen: Métodos para medir la atenuación de tapones y orejeras y calcular los índices SNR y HML que figuran en sus empaques.
+:::
+
+::: ficha OSHA 29 CFR 1910.95
+titulo: Exposición ocupacional al ruido (EE. UU.)
+organismo: OSHA
+resumen: Límite legal de 90 dBA en 8 h con tasa de intercambio de 5 dB y nivel de acción de 85 dBA para el programa de conservación auditiva.
+:::
+
+::: ficha NIOSH REL
+titulo: Límite de exposición recomendado
+organismo: NIOSH
+resumen: Criterio más protector: 85 dBA en 8 h con intercambio de 3 dB (88 dBA 4 h, 91 dBA 2 h, 100 dBA 15 min).
+:::
+
+::: ficha Directiva 2003/10/CE
+titulo: Exposición de los trabajadores al ruido (UE)
+organismo: Unión Europea
+resumen: Valores de acción de 80 y 85 dB(A) y valor límite de 87 dB(A) considerando el protector; picos de 135, 137 y 140 dB(C).
+:::
+
+::: ficha Estándar OMS de escucha segura en locales y eventos (2022)
+titulo: Global standard for safe listening venues and events
+organismo: OMS
+resumen: Limita el nivel promedio a 100 dB LAeq,15min y pide monitoreo calibrado, mezcla optimizada, protectores para el público, zonas de descanso y formación del personal.
+:::
+
+::: ficha UIT-T H.870 (OMS-UIT)
+titulo: Dispositivos y sistemas de escucha segura
+organismo: UIT / OMS
+resumen: Requisitos para audífonos y reproductores personales: medir la dosis sonora semanal (referencia 1,6 Pa²·h, equivalente a 80 dBA durante 40 h) y alertar al usuario.
+:::
+
+### 12.6 Medición e instrumentación acústica
+
+::: ficha IEC 61672
+titulo: Sonómetros
+organismo: IEC
+resumen: Especifica sonómetros clase 1 y clase 2 (tolerancias), ponderaciones frecuenciales A, C, Z y temporales F, S, I, ensayos de modelo y verificación periódica.
+:::
+
+::: ficha IEC 60942
+titulo: Calibradores acústicos
+organismo: IEC
+resumen: Requisitos para los calibradores (típicamente 94 o 114 dB a 1 kHz) que se usan para ajustar el sonómetro antes y después de cada medición.
+:::
+
+::: ficha IEC 61260-1
+titulo: Filtros de banda de octava y fracción de octava
+organismo: IEC
+resumen: Define las frecuencias centrales, los límites de banda y las clases de tolerancia de los filtros de octava y tercio de octava.
+:::
+
+::: ficha IEC 61094
+titulo: Micrófonos de medición
+organismo: IEC
+resumen: Micrófonos patrón de laboratorio y de trabajo, sus tipos de respuesta (campo libre, presión, incidencia aleatoria) y su calibración.
+:::
+
+::: ficha IEC 61252
+titulo: Dosímetros personales de ruido
+organismo: IEC
+resumen: Especificaciones de los medidores de exposición que porta el trabajador durante la jornada.
+:::
+
+::: ficha ISO 3740–3747
+titulo: Determinación del nivel de potencia acústica de fuentes
+organismo: ISO
+resumen: Serie de métodos por presión sonora: precisión en cámara reverberante (3741) y anecoica (3745), ingeniería sobre plano reflectante (3744), control (3746) e in situ (3747).
+:::
+
+::: ficha ISO 9614
+titulo: Potencia acústica por intensimetría
+organismo: ISO
+resumen: Mide la potencia de una fuente con sonda de intensidad, útil en presencia de ruido de otras fuentes.
+:::
+
+::: ficha ISO 226
+titulo: Curvas normales de igual sonoridad
+organismo: ISO
+resumen: Niveles de presión que se perciben igual de sonoros en función de la frecuencia (fonios); base de las ponderaciones y de la psicoacústica.
+:::
+
+::: ficha ISO 532
+titulo: Métodos de cálculo de la sonoridad
+organismo: ISO
+resumen: Parte 1 método de Zwicker y parte 2 método de Moore-Glasberg, para expresar la sonoridad en sonios.
+:::
+
+::: ficha ISO/IEC 17025
+titulo: Competencia de laboratorios de ensayo y calibración
+organismo: ISO/IEC
+resumen: Requisitos para laboratorios acreditados (en Colombia lo acredita la ONAC); exigida a menudo en estudios de ruido oficiales.
+:::
+
+::: ficha GUM (JCGM 100)
+titulo: Guía para la expresión de la incertidumbre de medida
+organismo: JCGM / BIPM
+resumen: Método estándar para combinar fuentes de incertidumbre (tipo A y B) y reportar incertidumbre expandida con factor de cobertura.
+:::
+
+### 12.7 Audio profesional, interfaces y archivos
+
+::: ficha AES3
+titulo: Audio digital serie de dos canales
+organismo: AES
+resumen: Transmisión de dos canales PCM con reloj embebido por par balanceado de 110 Ω (XLR) o coaxial de 75 Ω (AES-3id); base de S/PDIF.
+:::
+
+::: ficha AES5
+titulo: Frecuencias de muestreo preferidas
+organismo: AES
+resumen: Establece 48 kHz como frecuencia primaria profesional y reconoce 44,1 kHz y los múltiplos (88,2, 96, 176,4, 192 kHz).
+:::
+
+::: ficha AES10 (MADI)
+titulo: Interfaz de audio digital multicanal
+organismo: AES
+resumen: Hasta 64 canales a 48 kHz por coaxial de 75 Ω o fibra óptica.
+:::
+
+::: ficha AES11
+titulo: Sincronización de equipos de audio digital
+organismo: AES
+resumen: Define la señal de referencia (DARS) y las reglas de reloj maestro para estudios con varios equipos digitales.
+:::
+
+::: ficha AES14
+titulo: Polaridad y género de conectores XLR
+organismo: AES
+resumen: Pin 1 malla, pin 2 positivo (vivo), pin 3 negativo; tensión positiva en el pin 2 ante presión positiva en el micrófono.
+:::
+
+::: ficha AES17
+titulo: Medición de equipos de audio digital
+organismo: AES
+resumen: Métodos estándar para respuesta, distorsión y rango dinámico de conversores (filtro de 20 kHz, señal a −60 dBFS para el rango dinámico).
+:::
+
+::: ficha AES26
+titulo: Conservación de la polaridad de las señales de audio
+organismo: AES
+resumen: Práctica recomendada para mantener la polaridad absoluta en toda la cadena, de la cápsula al altavoz.
+:::
+
+::: ficha AES31
+titulo: Intercambio de archivos de audio
+organismo: AES
+resumen: Uso de BWF entre sistemas (31-2) y lista de edición ADL legible (31-3) para intercambiar proyectos entre estaciones de trabajo.
+:::
+
+::: ficha AES42
+titulo: Micrófonos digitales
+organismo: AES
+resumen: Interfaz para micrófonos con conversión interna: transporta audio AES3, alimentación (phantom digital de 10 V) y control remoto.
+:::
+
+::: ficha AES48
+titulo: Puesta a tierra y compatibilidad electromagnética
+organismo: AES
+resumen: Conexión de la malla del conector al chasis (no a la masa de señal) para evitar el «problema del pin 1» y los zumbidos.
+:::
+
+::: ficha AES50
+titulo: Interconexión multicanal de alta resolución
+organismo: AES
+resumen: 48 × 48 canales a 48 kHz por Cat5e; usado por Midas y Behringer.
+:::
+
+::: ficha AES59
+titulo: Conector DB25 para audio
+organismo: AES
+resumen: Normaliza el pinout Tascam de 8 canales balanceados (analógicos o AES) en DB25.
+:::
+
+::: ficha AES67
+titulo: Interoperabilidad de audio sobre IP de alto rendimiento
+organismo: AES
+resumen: Perfil común (RTP, PTPv2, 48 kHz, 24 bit, paquetes de 1 ms) que permite intercambiar audio entre Dante, Ravenna, Livewire y Q-LAN.
+:::
+
+::: ficha AES69 (SOFA)
+titulo: Formato espacial orientado a la acústica
+organismo: AES
+resumen: Archivo estándar para HRTF, respuestas impulsivas de salas y directividades; base del audio binaural.
+:::
+
+::: ficha AES70 (OCA)
+titulo: Control abierto de dispositivos de audio en red
+organismo: AES
+resumen: Protocolo para controlar y monitorear amplificadores, procesadores y consolas en red de forma independiente del fabricante.
+:::
+
+::: ficha IEC 61938
+titulo: Alimentación phantom
+organismo: IEC
+resumen: Define P48 (48 V ± 4 V con resistencias de 6,81 kΩ, hasta 10 mA), P24, P12 y la alimentación T12.
+:::
+
+::: ficha IEC 60268
+titulo: Equipos de sistemas de sonido
+organismo: IEC
+resumen: Serie de referencia: -3 amplificadores, -4 micrófonos, -5 altavoces, -12 conectores, -16 STI, -18 medidores de pico (PPM), -21 mediciones basadas en salida acústica.
+:::
+
+::: ficha IEC 60958
+titulo: Interfaz de audio digital (consumo y profesional)
+organismo: IEC
+resumen: Formaliza S/PDIF (consumo, coaxial y óptico) y su equivalente profesional AES3.
+:::
+
+::: ficha EBU Tech 3285 / ITU-R BS.2088
+titulo: Broadcast Wave Format (BWF) y BW64
+organismo: EBU / ITU
+resumen: WAV con chunk bext (timestamp, origen) para producción; BW64 extiende el formato a archivos de más de 4 GB y metadatos ADM.
+:::
+
+::: ficha ITU-R BS.2076 (ADM)
+titulo: Modelo de definición de audio
+organismo: ITU
+resumen: Metadatos XML que describen lechos, objetos y escenas para audio inmersivo (Dolby Atmos, MPEG-H); se transportan en BW64.
+:::
+
+::: ficha ITU-R BS.775
+titulo: Sistema de sonido multicanal estereofónico
+organismo: ITU
+resumen: Disposición 5.1 de referencia: C a 0°, L/R a ±30° y envolventes a ±110° (entre 100° y 120°).
+:::
+
+::: ficha ITU-R BS.2051
+titulo: Sistemas de sonido avanzados
+organismo: ITU
+resumen: Configuraciones con altura para producción inmersiva (por ejemplo 4+5+0, 4+7+0, 9+10+3 para 22.2) y su nomenclatura.
+:::
+
+::: ficha MIDI 1.0 / 2.0
+titulo: Musical Instrument Digital Interface
+organismo: MMA / AMEI
+resumen: Protocolo de control musical: MIDI 1.0 (1983, 31 250 baud, 7 bit) y MIDI 2.0 (paquetes UMP, 32 bit, intercambio de propiedades y perfiles).
+:::
+
+### 12.8 Sonoridad, radiodifusión y escucha crítica
+
+::: ficha ITU-R BS.1770
+titulo: Algoritmos de medición de sonoridad y pico real
+organismo: ITU
+resumen: Ponderación K, media cuadrática por canal con pesos, bloques de 400 ms y compuertas de −70 LUFS y −10 LU; también define el true peak con sobremuestreo.
+:::
+
+::: ficha ITU-R BS.1771
+titulo: Medidores de sonoridad y pico real
+organismo: ITU
+resumen: Requisitos de presentación de los medidores (escalas en LU, lecturas momentánea, de corto plazo e integrada).
+:::
+
+::: ficha EBU R128
+titulo: Normalización de sonoridad en radiodifusión
+organismo: EBU
+resumen: Programas a −23 LUFS ± 0,5 LU, pico real máximo −1 dBTP y rango de sonoridad (LRA) como descriptor.
+:::
+
+::: ficha EBU Tech 3341–3344
+titulo: Guías de implementación de R128
+organismo: EBU
+resumen: 3341 medición en modo EBU (M, S, I), 3342 rango de sonoridad LRA, 3343 guía de producción y 3344 guía de distribución.
+:::
+
+::: ficha ATSC A/85
+titulo: Control de sonoridad en televisión digital (EE. UU.)
+organismo: ATSC
+resumen: Programación a −24 LKFS ± 2 dB con pico real −2 dBTP; base de la ley CALM.
+:::
+
+::: ficha AES TD1008
+titulo: Recomendaciones de sonoridad para streaming y distribución bajo demanda
+organismo: AES
+resumen: Guía técnica (sucesora de TD1004) con niveles de referencia para música y voz en plataformas de streaming y pico real de −1 dBTP.
+:::
+
+::: ficha ITU-R BS.1116
+titulo: Evaluación subjetiva de pequeñas degradaciones
+organismo: ITU
+resumen: Método de pruebas de escucha doble ciego y requisitos de la sala de escucha (dimensiones, tiempo de reverberación, ruido de fondo, posición de altavoces).
+:::
+
+::: ficha ITU-R BS.1534 (MUSHRA)
+titulo: Evaluación de calidad intermedia
+organismo: ITU
+resumen: Prueba con referencia oculta y anclas para comparar códecs y procesos de calidad media.
+:::
+
+::: ficha EBU Tech 3276
+titulo: Condiciones de escucha para evaluación de material sonoro
+organismo: EBU
+resumen: Requisitos de salas de control y de escucha crítica: respuesta de los monitores, reflexiones tempranas, T60 y ruido de fondo.
+:::
+
+::: ficha SMPTE RP 200
+titulo: Calibración de nivel en salas de mezcla de cine
+organismo: SMPTE
+resumen: Ajuste de cada canal con ruido rosa a −20 dBFS para obtener 85 dB SPL ponderado C en la posición de mezcla.
+:::
+
+### 12.9 Electroacústica, altavoces y evacuación por voz
+
+::: ficha IEC 60268-5
+titulo: Altavoces — Métodos de medición
+organismo: IEC
+resumen: Impedancia, sensibilidad, respuesta en frecuencia, directividad, distorsión y capacidad de potencia de altavoces.
+:::
+
+::: ficha IEC 60268-21
+titulo: Altavoces — Mediciones basadas en salida acústica
+organismo: IEC
+resumen: Actualiza las mediciones para sistemas activos y digitales: respuesta espacial, SPL máximo y distorsión a partir del sonido radiado.
+:::
+
+::: ficha AES2
+titulo: Especificación de componentes de altavoz profesionales
+organismo: AES
+resumen: Cómo medir y declarar parámetros de transductores (respuesta, Thiele-Small, potencia con ruido de prueba) para que sean comparables.
+:::
+
+::: ficha ANSI/CTA-2034-A
+titulo: Respuesta espacial de altavoces («spinorama»)
+organismo: CTA
+resumen: Curvas normalizadas de ventana de escucha, reflexiones tempranas, potencia sonora e índice de directividad, que predicen bien la preferencia de los oyentes.
+:::
+
+::: ficha CTA-2010
+titulo: Medición de la salida máxima de subwoofers
+organismo: CTA
+resumen: SPL máximo por bandas con ráfagas cortas y umbrales de distorsión; permite comparar subwoofers de forma honesta.
+:::
+
+::: ficha IEC 60268-16 (STI)
+titulo: Índice de transmisión del habla
+organismo: IEC
+resumen: Método objetivo de inteligibilidad (0 a 1) a partir de la función de transferencia de modulación; incluye el método rápido STIPA.
+:::
+
+::: ficha ISO 7240-19
+titulo: Sistemas de sonido para emergencia — Diseño e instalación
+organismo: ISO
+resumen: Diseño, instalación, puesta en marcha y mantenimiento de sistemas de alarma por voz para evacuación.
+:::
+
+::: ficha EN 54-16 / EN 54-24
+titulo: Equipos de alarma por voz
+organismo: CEN
+resumen: Parte 16: controladores e indicadores de alarma por voz. Parte 24: altavoces para sistemas de alarma por voz.
+:::
+
+::: ficha EN 50849
+titulo: Sistemas de sonido para emergencia
+organismo: CENELEC
+resumen: Requisitos de rendimiento de sistemas de evacuación por voz (reemplazó a IEC 60849); exige inteligibilidad medida en STI, típicamente ≥ 0,50.
+:::
+
+::: ficha NFPA 72
+titulo: Código nacional de alarmas y señalización (EE. UU.)
+organismo: NFPA
+resumen: Incluye los sistemas de comunicación de emergencia por voz y sus requisitos de audibilidad e inteligibilidad.
+:::
+
+### 12.10 Video y radiodifusión
+
+::: ficha SMPTE ST 12-1
+titulo: Código de tiempo
+organismo: SMPTE
+resumen: Formato HH:MM:SS:FF para 24, 25, 29,97 (drop-frame) y 30 fps en LTC y VITC.
+:::
+
+::: ficha ITU-R BT.709 / BT.1886
+titulo: Parámetros de televisión de alta definición
+organismo: ITU
+resumen: Primarios de color, resolución y codificación de la HDTV; BT.1886 define la curva de visualización de referencia (gamma ≈ 2,4).
+:::
+
+::: ficha ITU-R BT.2020 / BT.2100
+titulo: Ultra alta definición y HDR
+organismo: ITU
+resumen: BT.2020 amplía la gama de color para UHD; BT.2100 define el HDR con curvas PQ y HLG.
+:::
+
+::: ficha SMPTE ST 2084 / 2086 / 2094
+titulo: PQ y metadatos HDR
+organismo: SMPTE
+resumen: 2084 curva PQ hasta 10 000 nits; 2086 metadatos estáticos del monitor de masterización; 2094 metadatos dinámicos (base de HDR10+ y Dolby Vision).
+:::
+
+::: ficha SMPTE ST 2110 / ST 2059
+titulo: Medios profesionales sobre redes IP
+organismo: SMPTE
+resumen: Video, audio (AES67) y datos como flujos separados sobre IP, sincronizados por PTP según ST 2059.
+:::
+
+::: ficha SMPTE ST 292 / 424 / 2081 / 2082
+titulo: Interfaces SDI
+organismo: SMPTE
+resumen: HD-SDI (1,5 Gbps), 3G-SDI, 6G-SDI y 12G-SDI sobre coaxial de 75 Ω.
+:::
+
+::: ficha SMPTE ST 2067 (IMF)
+titulo: Formato de masterización interoperable
+organismo: SMPTE
+resumen: Paquete de componentes (video, audio, subtítulos) con listas de reproducción para entregar versiones a plataformas sin duplicar material.
+:::
+
+::: ficha DCI / SMPTE ST 429 (DCP)
+titulo: Paquete de cine digital
+organismo: DCI / SMPTE
+resumen: Especificación de distribución de cine: JPEG 2000 en MXF, audio PCM 24 bit, color XYZ y cifrado.
+:::
+
+::: ficha EBU R95
+titulo: Áreas seguras en producción 16:9
+organismo: EBU
+resumen: Márgenes de seguridad para gráficos y títulos en televisión.
+:::
+
+::: ficha DVB-T2
+titulo: Televisión digital terrestre
+organismo: DVB / ETSI
+resumen: Estándar de TDT adoptado en Colombia.
+:::
+
+### 12.11 Espectáculos: iluminación, rigging y escenarios
+
+::: ficha ANSI E1.11 (DMX512-A)
+titulo: Protocolo de control de iluminación
+organismo: ESTA / ANSI
+resumen: 512 canales por universo sobre RS-485 a 250 kbps con XLR de 5 pines.
+:::
+
+::: ficha ANSI E1.20 (RDM)
+titulo: Gestión remota de dispositivos sobre DMX
+organismo: ESTA / ANSI
+resumen: Comunicación bidireccional para direccionar, configurar y monitorear luminarias por la misma línea DMX.
+:::
+
+::: ficha ANSI E1.31 (sACN)
+titulo: DMX sobre redes IP
+organismo: ESTA / ANSI
+resumen: Universos DMX por UDP multicast (puerto 5568) con prioridades y sincronización.
+:::
+
+::: ficha ANSI E1.33 (RDMnet)
+titulo: RDM sobre redes IP
+organismo: ESTA / ANSI
+resumen: Descubrimiento y configuración de dispositivos de iluminación a través de la red.
+:::
+
+::: ficha ANSI E1.2
+titulo: Truss de aluminio para entretenimiento
+organismo: ESTA / ANSI
+resumen: Diseño, fabricación, uso e inspección de estructuras de truss y sus tablas de carga.
+:::
+
+::: ficha ANSI E1.6-1
+titulo: Sistemas de polipastos motorizados
+organismo: ESTA / ANSI
+resumen: Requisitos de diseño, fabricación y uso de motores de cadena y sistemas de elevación en espectáculos.
+:::
+
+::: ficha ANSI E1.21
+titulo: Estructuras temporales para eventos al aire libre
+organismo: ESTA / ANSI
+resumen: Diseño, montaje y operación de escenarios y torres temporales, incluido el plan de acción ante viento.
+:::
+
+::: ficha DGUV V17 / V18 (antes BGV C1)
+titulo: Seguridad en eventos y producciones (Alemania)
+organismo: DGUV
+resumen: Referencia internacional de seguridad para maquinaria escénica y elevación sobre personas; origen de la clasificación «C1» de polipastos.
+:::
+
+::: ficha EN 17206
+titulo: Maquinaria para escenarios — Requisitos de seguridad e inspección
+organismo: CEN
+resumen: Norma europea de seguridad para maquinaria de escenario y áreas de producción.
+:::
+
+::: ficha IEC 60598-2-17
+titulo: Luminarias para escenarios, estudios de TV y cine
+organismo: IEC
+resumen: Requisitos de seguridad eléctrica, térmica y mecánica de luminarias escénicas.
+:::
+
+::: ficha IEC 60364-7-711 / 7-740
+titulo: Instalaciones eléctricas en exposiciones, espectáculos y ferias
+organismo: IEC
+resumen: Reglas para instalaciones temporales: protección diferencial, puesta a tierra, cables y tableros en eventos.
+:::
+
+::: ficha BS 7909
+titulo: Sistemas eléctricos temporales para entretenimiento
+organismo: BSI
+resumen: Código de práctica británico muy usado en giras para diseño, instalación y verificación de distribución eléctrica temporal.
+:::
+
+### 12.12 Seguridad eléctrica, equipos y redes
+
+::: ficha RETIE
+titulo: Reglamento Técnico de Instalaciones Eléctricas
+organismo: MinEnergía (Colombia)
+resumen: Reglamento obligatorio para instalaciones y productos eléctricos en Colombia; actualizado por la Res. 40117 de 2024.
+:::
+
+::: ficha NTC 2050
+titulo: Código Eléctrico Colombiano
+organismo: ICONTEC
+resumen: Norma técnica de diseño de instalaciones basada en el NEC: calibres, protecciones, canalizaciones y puesta a tierra.
+:::
+
+::: ficha RETILAP
+titulo: Reglamento Técnico de Iluminación y Alumbrado Público
+organismo: MinEnergía (Colombia)
+resumen: Requisitos de iluminación interior y exterior y de alumbrado público en Colombia.
+:::
+
+::: ficha IEC 60364
+titulo: Instalaciones eléctricas de baja tensión
+organismo: IEC
+resumen: Marco internacional de diseño y verificación de instalaciones de baja tensión.
+:::
+
+::: ficha IEC 62368-1
+titulo: Seguridad de equipos de audio, video y TIC
+organismo: IEC
+resumen: Norma de seguridad basada en riesgos para equipos AV y de tecnologías de la información; reemplazó a IEC 60065 y 60950-1.
+:::
+
+::: ficha IEC 60529 / IEC 62262
+titulo: Grados de protección IP e IK
+organismo: IEC
+resumen: IP: protección contra sólidos y agua de las envolventes. IK: resistencia a impactos mecánicos (IK00 a IK10).
+:::
+
+::: ficha IEC 61000 / CISPR 32 y 35
+titulo: Compatibilidad electromagnética
+organismo: IEC / CISPR
+resumen: Límites de emisión e inmunidad electromagnética de equipos multimedia y profesionales.
+:::
+
+::: ficha IEC 60320 / IEC 60309
+titulo: Conectores de alimentación
+organismo: IEC
+resumen: 60320: conectores de equipo (C13/C14, C19/C20). 60309: conectores industriales CEE por colores de tensión.
+:::
+
+::: ficha IEEE 802.3
+titulo: Ethernet y PoE
+organismo: IEEE
+resumen: Capas física y de enlace de Ethernet, incluidos PoE (802.3af, at, bt) y velocidades de 10 Mbps a 400 Gbps.
+:::
+
+::: ficha IEEE 1588 / 802.1 (TSN)
+titulo: Sincronización de precisión y redes sensibles al tiempo
+organismo: IEEE
+resumen: PTP (1588) sincroniza relojes con precisión de microsegundos; 802.1 TSN/AVB reserva ancho de banda y garantiza latencia.
+:::
+
+::: ficha TIA-568 / ISO/IEC 11801
+titulo: Cableado estructurado
+organismo: TIA / ISO/IEC
+resumen: Categorías de cable, terminaciones T568A/B, distancias (100 m) y certificación de enlaces.
+:::
+
+::: ficha NFPA 70 (NEC)
+titulo: Código eléctrico nacional de EE. UU.
+organismo: NFPA
+resumen: Base de la NTC 2050; incluye artículos para escenarios y eventos (518, 520, 525).
+:::
+
+---
+
+## 13. FÓRMULAS
+
+### 13.1 Matemáticas generales
+
+::: formula Propiedades de los logaritmos
+$$\log(ab)=\log a+\log b \qquad \log\frac{a}{b}=\log a-\log b \qquad \log a^{n}=n\log a$$
+$$\log_b x=\frac{\ln x}{\ln b}$$
+- Base 10 (\(\log\)) en decibeles; base \(e\) (\(\ln\)) en cálculo y ecuaciones diferenciales; base 2 en octavas y bits.
+:::
+
+::: formula Ecuación cuadrática
+$$ax^{2}+bx+c=0 \;\Rightarrow\; x=\frac{-b\pm\sqrt{b^{2}-4ac}}{2a}$$
+- \(\Delta=b^{2}-4ac\): discriminante. \(\Delta>0\) dos raíces reales, \(\Delta=0\) raíz doble, \(\Delta<0\) raíces complejas conjugadas.
+:::
+
+::: formula Identidades trigonométricas
+$$\sin^{2}\theta+\cos^{2}\theta=1$$
+$$\sin(a\pm b)=\sin a\cos b\pm\cos a\sin b \qquad \cos(a\pm b)=\cos a\cos b\mp\sin a\sin b$$
+$$\sin 2\theta=2\sin\theta\cos\theta \qquad \cos 2\theta=\cos^{2}\theta-\sin^{2}\theta$$
+:::
+
+::: formula Fórmula de Euler
+$$e^{j\theta}=\cos\theta+j\sin\theta$$
+$$\cos\theta=\frac{e^{j\theta}+e^{-j\theta}}{2} \qquad \sin\theta=\frac{e^{j\theta}-e^{-j\theta}}{2j}$$
+- En ingeniería se usa \(j\) para la unidad imaginaria (\(j^{2}=-1\)) para no confundirla con la corriente \(i\).
+:::
+
+::: formula Números complejos (rectangular y polar)
+$$z=a+jb=r\,e^{j\varphi} \qquad r=\sqrt{a^{2}+b^{2}} \qquad \varphi=\operatorname{atan2}(b,a)$$
+$$z_1z_2=r_1r_2\,e^{j(\varphi_1+\varphi_2)} \qquad \frac{z_1}{z_2}=\frac{r_1}{r_2}\,e^{j(\varphi_1-\varphi_2)}$$
+- Conjugado: \(z^{*}=a-jb\); \(|z|^{2}=z\,z^{*}\).
+:::
+
+::: formula Ley de cosenos y distancia entre puntos
+$$c^{2}=a^{2}+b^{2}-2ab\cos C$$
+$$d=\sqrt{(x_2-x_1)^{2}+(y_2-y_1)^{2}+(z_2-z_1)^{2}}$$
+- Útil para distancias micrófono–fuente, diferencias de camino y triangulación.
+:::
+
+::: formula Serie geométrica
+$$\sum_{n=0}^{N-1} r^{n}=\frac{1-r^{N}}{1-r} \qquad \sum_{n=0}^{\infty} r^{n}=\frac{1}{1-r}\;\;(|r|<1)$$
+- Base de la respuesta de filtros peine y ecos con realimentación.
+:::
+
+::: formula Decibeles (definición)
+$$L=10\log_{10}\frac{P}{P_0}=20\log_{10}\frac{A}{A_0}$$
+- \(P\): magnitud de potencia o energía (W, intensidad); \(A\): magnitud de campo (voltaje, presión, corriente).
+- +3 dB = doble potencia; +6 dB = doble amplitud.
+:::
+
+### 13.2 Álgebra lineal
+
+::: formula Producto punto y norma
+$$\mathbf a\cdot\mathbf b=\sum_{i} a_i b_i=\lVert\mathbf a\rVert\,\lVert\mathbf b\rVert\cos\theta \qquad \lVert\mathbf a\rVert=\sqrt{\mathbf a\cdot\mathbf a}$$
+- Vectores ortogonales: \(\mathbf a\cdot\mathbf b=0\). Vector unitario: \(\hat{\mathbf a}=\mathbf a/\lVert\mathbf a\rVert\).
+:::
+
+::: formula Producto cruz
+$$\mathbf a\times\mathbf b=\begin{vmatrix}\mathbf i&\mathbf j&\mathbf k\\ a_1&a_2&a_3\\ b_1&b_2&b_3\end{vmatrix} \qquad \lVert\mathbf a\times\mathbf b\rVert=\lVert\mathbf a\rVert\,\lVert\mathbf b\rVert\sin\theta$$
+- El resultado es perpendicular a ambos (regla de la mano derecha); su magnitud es el área del paralelogramo.
+:::
+
+::: formula Proyección de un vector
+$$\operatorname{proy}_{\mathbf b}\mathbf a=\frac{\mathbf a\cdot\mathbf b}{\mathbf b\cdot\mathbf b}\,\mathbf b$$
+:::
+
+::: formula Producto de matrices y propiedades
+$$(AB)_{ij}=\sum_{k} A_{ik}B_{kj}$$
+$$(AB)^{T}=B^{T}A^{T} \qquad (AB)^{-1}=B^{-1}A^{-1} \qquad AB\neq BA\ \text{(en general)}$$
+- \(A_{m\times n}\,B_{n\times p}=C_{m\times p}\): las columnas de \(A\) deben coincidir con las filas de \(B\).
+:::
+
+::: formula Determinante 2×2 y 3×3
+$$\det\begin{pmatrix}a&b\\c&d\end{pmatrix}=ad-bc$$
+$$\begin{aligned}\det A&=a_{11}(a_{22}a_{33}-a_{23}a_{32})\\&-a_{12}(a_{21}a_{33}-a_{23}a_{31})\\&+a_{13}(a_{21}a_{32}-a_{22}a_{31})\end{aligned}$$
+- \(\det A=0\) ⇔ \(A\) no es invertible (columnas linealmente dependientes). \(\det(AB)=\det A\det B\).
+:::
+
+::: formula Inversa de una matriz 2×2
+$$\begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}=\frac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$$
+:::
+
+::: formula Sistemas lineales y regla de Cramer
+$$A\mathbf x=\mathbf b \;\Rightarrow\; \mathbf x=A^{-1}\mathbf b \qquad x_i=\frac{\det A_i}{\det A}$$
+- \(A_i\): matriz \(A\) con la columna \(i\) reemplazada por \(\mathbf b\). Para sistemas grandes se usa eliminación gaussiana o factorización LU.
+:::
+
+::: formula Valores y vectores propios
+$$A\mathbf v=\lambda\mathbf v \qquad \det(A-\lambda I)=0$$
+$$\operatorname{tr}A=\sum_i\lambda_i \qquad \det A=\prod_i\lambda_i$$
+:::
+
+::: formula Diagonalización
+$$A=PDP^{-1} \qquad A^{n}=PD^{n}P^{-1}$$
+- \(P\): vectores propios en columnas; \(D\): valores propios en la diagonal. Matrices simétricas: \(A=Q\Lambda Q^{T}\) con \(Q\) ortogonal.
+:::
+
+::: formula Matriz de rotación 2D
+$$R(\theta)=\begin{pmatrix}\cos\theta&-\sin\theta\\ \sin\theta&\cos\theta\end{pmatrix}$$
+- Gira un vector un ángulo \(\theta\) antihorario. Es ortogonal: \(R^{T}R=I\), \(\det R=1\).
+:::
+
+::: formula Mínimos cuadrados (ecuaciones normales)
+$$\hat{\mathbf x}=(A^{T}A)^{-1}A^{T}\mathbf b$$
+- Ajuste de curvas y regresión lineal: minimiza \(\lVert A\mathbf x-\mathbf b\rVert^{2}\).
+:::
+
+::: formula Proceso de Gram–Schmidt
+$$\mathbf u_k=\mathbf v_k-\sum_{j=1}^{k-1}\operatorname{proy}_{\mathbf u_j}\mathbf v_k \qquad \mathbf e_k=\frac{\mathbf u_k}{\lVert\mathbf u_k\rVert}$$
+:::
+
+::: formula Teorema rango–nulidad
+$$\operatorname{rango}(A)+\operatorname{nulidad}(A)=n$$
+- \(n\): número de columnas de \(A\).
+:::
+
+### 13.3 Cálculo diferencial e integral
+
+::: formula Definición de derivada y reglas
+$$f'(x)=\lim_{h\to 0}\frac{f(x+h)-f(x)}{h}$$
+$$(fg)'=f'g+fg' \qquad \left(\frac{f}{g}\right)'=\frac{f'g-fg'}{g^{2}} \qquad \frac{d}{dx}f(g(x))=f'(g(x))\,g'(x)$$
+:::
+
+::: formula Tabla de derivadas
+$$\frac{d}{dx}x^{n}=nx^{n-1} \qquad \frac{d}{dx}e^{ax}=ae^{ax} \qquad \frac{d}{dx}\ln x=\frac1x \qquad \frac{d}{dx}a^{x}=a^{x}\ln a$$
+$$\frac{d}{dx}\sin x=\cos x \qquad \frac{d}{dx}\cos x=-\sin x \qquad \frac{d}{dx}\tan x=\sec^{2}x \qquad \frac{d}{dx}\arctan x=\frac{1}{1+x^{2}}$$
+:::
+
+::: formula Tabla de integrales
+$$\int x^{n}\,dx=\frac{x^{n+1}}{n+1}+C\;(n\neq-1) \qquad \int\frac{dx}{x}=\ln|x|+C \qquad \int e^{ax}dx=\frac{e^{ax}}{a}+C$$
+$$\int\sin(ax)\,dx=-\frac{\cos(ax)}{a}+C \qquad \int\cos(ax)\,dx=\frac{\sin(ax)}{a}+C \qquad \int\frac{dx}{a^{2}+x^{2}}=\frac1a\arctan\frac xa+C$$
+:::
+
+::: formula Integración por partes y sustitución
+$$\int u\,dv=uv-\int v\,du \qquad \int f(g(x))\,g'(x)\,dx=\int f(u)\,du$$
+:::
+
+::: formula Teorema fundamental del cálculo
+$$\int_a^b f(x)\,dx=F(b)-F(a) \qquad \frac{d}{dx}\int_a^x f(t)\,dt=f(x)$$
+:::
+
+::: formula Serie de Taylor y desarrollos útiles
+$$f(x)=\sum_{n=0}^{\infty}\frac{f^{(n)}(a)}{n!}(x-a)^{n}$$
+$$e^{x}=\sum\frac{x^{n}}{n!} \qquad \sin x=x-\frac{x^{3}}{3!}+\frac{x^{5}}{5!}-\cdots \qquad \ln(1+x)=x-\frac{x^{2}}{2}+\frac{x^{3}}{3}-\cdots$$
+:::
+
+::: formula Valor medio y valor eficaz (RMS)
+$$\bar f=\frac{1}{T}\int_0^{T}f(t)\,dt \qquad f_{\text{RMS}}=\sqrt{\frac{1}{T}\int_0^{T}f^{2}(t)\,dt}$$
+- Senoide: \(\text{RMS}=A/\sqrt2\); cuadrada: \(A\); triangular: \(A/\sqrt3\).
+:::
+
+::: formula Regla de L'Hôpital
+$$\lim_{x\to a}\frac{f(x)}{g(x)}=\lim_{x\to a}\frac{f'(x)}{g'(x)}\quad\text{si se obtiene } \tfrac00 \text{ o } \tfrac{\infty}{\infty}$$
+:::
+
+### 13.4 Cálculo multivariado y vectorial
+
+::: formula Gradiente y derivada direccional
+$$\nabla f=\left(\frac{\partial f}{\partial x},\frac{\partial f}{\partial y},\frac{\partial f}{\partial z}\right) \qquad D_{\mathbf u}f=\nabla f\cdot\hat{\mathbf u}$$
+- El gradiente apunta hacia el máximo crecimiento; su magnitud es esa tasa de cambio.
+:::
+
+::: formula Divergencia, rotacional y laplaciano
+$$\nabla\cdot\mathbf F=\frac{\partial F_x}{\partial x}+\frac{\partial F_y}{\partial y}+\frac{\partial F_z}{\partial z} \qquad \nabla\times\mathbf F=\begin{vmatrix}\mathbf i&\mathbf j&\mathbf k\\ \partial_x&\partial_y&\partial_z\\ F_x&F_y&F_z\end{vmatrix}$$
+$$\nabla^{2}f=\frac{\partial^{2}f}{\partial x^{2}}+\frac{\partial^{2}f}{\partial y^{2}}+\frac{\partial^{2}f}{\partial z^{2}}$$
+:::
+
+::: formula Regla de la cadena multivariable
+$$\frac{dz}{dt}=\frac{\partial z}{\partial x}\frac{dx}{dt}+\frac{\partial z}{\partial y}\frac{dy}{dt}$$
+:::
+
+::: formula Plano tangente y aproximación lineal
+$$z-z_0=f_x(x_0,y_0)(x-x_0)+f_y(x_0,y_0)(y-y_0)$$
+:::
+
+::: formula Puntos críticos (criterio de la segunda derivada)
+$$D=f_{xx}f_{yy}-f_{xy}^{2}$$
+- \(D>0,\ f_{xx}>0\): mínimo; \(D>0,\ f_{xx}<0\): máximo; \(D<0\): punto de silla; \(D=0\): no concluyente.
+:::
+
+::: formula Multiplicadores de Lagrange
+$$\nabla f=\lambda\,\nabla g \qquad g(x,y,z)=k$$
+:::
+
+::: formula Cambios de coordenadas y jacobiano
+$$dA=r\,dr\,d\theta \qquad dV=r\,dr\,d\theta\,dz \qquad dV=\rho^{2}\sin\varphi\,d\rho\,d\varphi\,d\theta$$
+$$dA=\left|\frac{\partial(x,y)}{\partial(u,v)}\right|du\,dv$$
+- Polares, cilíndricas y esféricas respectivamente.
+:::
+
+::: formula Integral de línea
+$$\int_C\mathbf F\cdot d\mathbf r=\int_a^b\mathbf F(\mathbf r(t))\cdot\mathbf r'(t)\,dt$$
+- Si \(\mathbf F=\nabla f\) (campo conservativo): \(\int_C\mathbf F\cdot d\mathbf r=f(\mathbf r(b))-f(\mathbf r(a))\).
+:::
+
+::: formula Teoremas de Green, Stokes y divergencia
+$$\oint_C(P\,dx+Q\,dy)=\iint_D\left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)dA$$
+$$\oint_C\mathbf F\cdot d\mathbf r=\iint_S(\nabla\times\mathbf F)\cdot d\mathbf S \qquad \oiint_S\mathbf F\cdot d\mathbf S=\iiint_V\nabla\cdot\mathbf F\,dV$$
+:::
+
+### 13.5 Ecuaciones diferenciales y transformada de Laplace
+
+::: formula EDO lineal de primer orden (factor integrante)
+$$y'+P(x)\,y=Q(x) \qquad \mu(x)=e^{\int P\,dx} \qquad y=\frac{1}{\mu}\left[\int\mu\,Q\,dx+C\right]$$
+:::
+
+::: formula Variables separables y ecuaciones exactas
+$$\frac{dy}{dx}=g(x)h(y)\;\Rightarrow\;\int\frac{dy}{h(y)}=\int g(x)\,dx$$
+$$M\,dx+N\,dy=0 \text{ es exacta si } \frac{\partial M}{\partial y}=\frac{\partial N}{\partial x}$$
+:::
+
+::: formula EDO de segundo orden con coeficientes constantes
+$$ay''+by'+cy=0 \;\Rightarrow\; ar^{2}+br+c=0$$
+$$y=C_1e^{r_1x}+C_2e^{r_2x} \qquad y=(C_1+C_2x)e^{rx} \qquad y=e^{\alpha x}(C_1\cos\beta x+C_2\sin\beta x)$$
+- Raíces reales distintas, repetidas o complejas \(\alpha\pm j\beta\), respectivamente.
+:::
+
+::: formula Oscilador masa–resorte–amortiguador
+$$m\ddot x+c\dot x+kx=F(t) \qquad \omega_0=\sqrt{\frac{k}{m}} \qquad \zeta=\frac{c}{2\sqrt{km}}$$
+- \(\zeta<1\) subamortiguado, \(\zeta=1\) crítico, \(\zeta>1\) sobreamortiguado. Es el mismo modelo de la suspensión de un altavoz.
+:::
+
+::: formula Circuito RLC serie (analogía eléctrica)
+$$L\ddot q+R\dot q+\frac{q}{C}=v(t) \qquad \omega_0=\frac{1}{\sqrt{LC}} \qquad \zeta=\frac{R}{2}\sqrt{\frac{C}{L}}$$
+:::
+
+::: formula Transformada de Laplace (definición)
+$$F(s)=\mathcal L\{f(t)\}=\int_0^{\infty}f(t)\,e^{-st}\,dt$$
+:::
+
+::: formula Tabla de transformadas de Laplace
+$$1\to\frac1s \qquad t^{n}\to\frac{n!}{s^{n+1}} \qquad e^{at}\to\frac{1}{s-a} \qquad \delta(t)\to 1 \qquad u(t-a)\to\frac{e^{-as}}{s}$$
+$$\sin\omega t\to\frac{\omega}{s^{2}+\omega^{2}} \qquad \cos\omega t\to\frac{s}{s^{2}+\omega^{2}} \qquad e^{at}\sin\omega t\to\frac{\omega}{(s-a)^{2}+\omega^{2}}$$
+:::
+
+::: formula Propiedades de la transformada de Laplace
+$$\mathcal L\{f'\}=sF(s)-f(0) \qquad \mathcal L\{f''\}=s^{2}F(s)-sf(0)-f'(0) \qquad \mathcal L\left\{\int_0^t f\right\}=\frac{F(s)}{s}$$
+$$\mathcal L\{e^{at}f(t)\}=F(s-a) \qquad \mathcal L\{f(t-a)u(t-a)\}=e^{-as}F(s) \qquad \mathcal L\{f*g\}=F(s)G(s)$$
+:::
+
+::: formula Teoremas del valor inicial y final
+$$f(0^{+})=\lim_{s\to\infty}sF(s) \qquad f(\infty)=\lim_{s\to 0}sF(s)$$
+- El valor final solo es válido si todos los polos de \(sF(s)\) están en el semiplano izquierdo.
+:::
+
+### 13.6 Física: mecánica, oscilaciones y fluidos
+
+::: formula Movimiento rectilíneo uniformemente acelerado
+$$v=v_0+at \qquad x=x_0+v_0t+\tfrac12at^{2} \qquad v^{2}=v_0^{2}+2a\,\Delta x$$
+:::
+
+::: formula Leyes de Newton, trabajo y energía
+$$\sum\mathbf F=m\mathbf a \qquad W=\int\mathbf F\cdot d\mathbf r \qquad W_{\text{neto}}=\Delta E_c$$
+$$E_c=\tfrac12mv^{2} \qquad E_p=mgh \qquad E_{p,\text{resorte}}=\tfrac12kx^{2} \qquad P=\frac{dW}{dt}=\mathbf F\cdot\mathbf v$$
+- \(g=9{,}81\ \text{m/s}^{2}\).
+:::
+
+::: formula Momento lineal e impulso
+$$\mathbf p=m\mathbf v \qquad \mathbf J=\int\mathbf F\,dt=\Delta\mathbf p$$
+- Sin fuerzas externas, \(\sum\mathbf p\) se conserva.
+:::
+
+::: formula Dinámica rotacional
+$$\boldsymbol\tau=\mathbf r\times\mathbf F \qquad \tau=I\alpha \qquad L=I\omega \qquad E_{c,\text{rot}}=\tfrac12I\omega^{2}$$
+- Momentos de inercia: disco \(\tfrac12MR^{2}\); aro \(MR^{2}\); varilla por el centro \(\tfrac{1}{12}ML^{2}\).
+:::
+
+::: formula Movimiento armónico simple
+$$x(t)=A\cos(\omega t+\varphi) \qquad \omega=\sqrt{\frac{k}{m}} \qquad T=\frac{2\pi}{\omega} \qquad T_{\text{péndulo}}=2\pi\sqrt{\frac{L}{g}}$$
+:::
+
+::: formula Oscilador amortiguado y resonancia
+$$x(t)=A\,e^{-\zeta\omega_0t}\cos(\omega_dt+\varphi) \qquad \omega_d=\omega_0\sqrt{1-\zeta^{2}} \qquad Q=\frac{1}{2\zeta}$$
+$$\frac{X}{F_0/k}=\frac{1}{\sqrt{(1-r^{2})^{2}+(2\zeta r)^{2}}} \qquad r=\frac{\omega}{\omega_0}$$
+:::
+
+::: formula Presión hidrostática y continuidad
+$$p=p_0+\rho gh \qquad Q=A_1v_1=A_2v_2$$
+- \(\rho_{\text{agua}}\approx1000\ \text{kg/m}^{3}\); \(Q\): caudal [m³/s].
+:::
+
+::: formula Ecuación de Bernoulli y Torricelli
+$$p+\tfrac12\rho v^{2}+\rho gh=\text{constante} \qquad v=\sqrt{2gh}$$
+:::
+
+::: formula Vaciado y llenado de tanques
+$$A\frac{dh}{dt}=q_{\text{ent}}-C_d\,a\sqrt{2gh}$$
+$$A_1\frac{dh_1}{dt}=q_{\text{ent}}-k_{12}\sqrt{h_1-h_2} \qquad A_2\frac{dh_2}{dt}=k_{12}\sqrt{h_1-h_2}-k_2\sqrt{h_2}$$
+- \(A\): área del tanque; \(a\): área del orificio; \(C_d\approx0{,}6\) coeficiente de descarga; \(k\): constantes de las válvulas/orificios. Segunda línea: dos tanques acoplados (no lineal; se linealiza alrededor del punto de operación).
+:::
+
+::: formula Gas ideal, procesos adiabáticos y calor
+$$pV=nRT \qquad pV^{\gamma}=\text{constante} \qquad Q=mc\,\Delta T$$
+- \(R=8{,}314\ \text{J/(mol·K)}\); \(\gamma_{\text{aire}}=1{,}40\). El sonido en el aire es un proceso adiabático.
+:::
+
+::: formula Gravitación universal
+$$F=G\frac{m_1m_2}{r^{2}} \qquad G=6{,}674\times10^{-11}\ \text{N·m}^{2}/\text{kg}^{2}$$
+:::
+
+### 13.7 Ondas y acústica física
+
+::: formula Ecuación de onda acústica
+$$\frac{\partial^{2}p}{\partial x^{2}}=\frac{1}{c^{2}}\frac{\partial^{2}p}{\partial t^{2}} \qquad \nabla^{2}p=\frac{1}{c^{2}}\frac{\partial^{2}p}{\partial t^{2}}$$
+:::
+
+::: formula Velocidad del sonido en el aire
+$$c=\sqrt{\frac{\gamma RT}{M}}\approx331{,}3\sqrt{1+\frac{T_{°C}}{273{,}15}}\qquad c\approx331{,}3+0{,}606\,T_{°C}$$
+- \(M=0{,}02897\ \text{kg/mol}\). A 20 °C: \(c\approx343\ \text{m/s}\).
+:::
+
+::: formula Relaciones de onda
+$$c=f\lambda \qquad k=\frac{2\pi}{\lambda}=\frac{\omega}{c} \qquad \omega=2\pi f \qquad T=\frac1f$$
+$$p(x,t)=P\cos(\omega t-kx)$$
+:::
+
+::: formula Impedancia característica e intensidad
+$$Z_0=\rho c\approx413\ \text{rayl (20 °C)} \qquad I=\frac{p_{\text{rms}}^{2}}{\rho c} \qquad u=\frac{p}{\rho c}$$
+- \(\rho_{\text{aire}}\approx1{,}204\ \text{kg/m}^{3}\) a 20 °C; \(u\): velocidad de partícula (onda plana).
+:::
+
+::: formula Niveles de presión, intensidad y potencia
+$$L_p=20\log\frac{p_{\text{rms}}}{20\ \mu\text{Pa}} \qquad L_I=10\log\frac{I}{10^{-12}\ \text{W/m}^{2}} \qquad L_W=10\log\frac{W}{10^{-12}\ \text{W}}$$
+- 94 dB SPL = 1 Pa. En campo libre (onda plana) \(L_p\approx L_I\).
+:::
+
+::: formula Fuente puntual en campo libre
+$$I=\frac{W}{4\pi r^{2}} \qquad L_p=L_W-20\log r-11\ \text{dB} \qquad L_p=L_W-20\log r-8\ \text{dB (semiespacio)}$$
+- −6 dB al duplicar la distancia.
+:::
+
+::: formula Cuerda vibrante (guitarra, bajo, piano)
+$$v=\sqrt{\frac{T}{\mu}} \qquad f_n=\frac{n}{2L}\sqrt{\frac{T}{\mu}}$$
+- \(T\): tensión [N]; \(\mu\): masa por unidad de longitud [kg/m]; \(L\): longitud vibrante [m]. Pisar el traste 12 reduce \(L\) a la mitad → octava.
+:::
+
+::: formula Tubos sonoros
+$$f_n=\frac{nc}{2L}\ \text{(abierto–abierto)} \qquad f_n=\frac{(2n-1)\,c}{4L}\ \text{(cerrado–abierto)}$$
+- Corrección de extremo: \(\Delta L\approx0{,}61\,r\) (sin brida), \(0{,}85\,r\) (con brida).
+:::
+
+::: formula Efecto Doppler
+$$f'=f\,\frac{c+v_o}{c-v_s}$$
+- \(v_o\): velocidad del observador hacia la fuente; \(v_s\): velocidad de la fuente hacia el observador (signos opuestos si se alejan).
+:::
+
+::: formula Reflexión y transmisión entre medios
+$$R=\frac{Z_2-Z_1}{Z_2+Z_1} \qquad \alpha=1-|R|^{2}$$
+- \(R\): coeficiente de reflexión de presión (incidencia normal); \(\alpha\): coeficiente de absorción.
+:::
+
+::: formula Interferencia y batimientos
+$$|p|=2P\left|\cos\frac{\Delta\varphi}{2}\right| \qquad \Delta\varphi=\frac{2\pi\,\Delta d}{\lambda} \qquad f_{\text{bat}}=|f_1-f_2|$$
+- Dos fuentes iguales: suma total (+6 dB) en fase, cancelación en contrafase.
+:::
+
+### 13.8 Electricidad y magnetismo
+
+::: formula Ley de Coulomb y campo eléctrico
+$$F=k\frac{q_1q_2}{r^{2}} \qquad E=\frac{F}{q}=k\frac{q}{r^{2}} \qquad k=\frac{1}{4\pi\varepsilon_0}\approx8{,}99\times10^{9}\ \text{N·m}^{2}/\text{C}^{2}$$
+:::
+
+::: formula Ley de Gauss
+$$\oint\mathbf E\cdot d\mathbf A=\frac{Q_{\text{enc}}}{\varepsilon_0}$$
+- \(\varepsilon_0=8{,}854\times10^{-12}\ \text{F/m}\).
+:::
+
+::: formula Potencial eléctrico
+$$V=k\frac{q}{r} \qquad \mathbf E=-\nabla V \qquad \Delta V=-\int_a^b\mathbf E\cdot d\mathbf l$$
+:::
+
+::: formula Capacitancia y energía
+$$C=\frac{\varepsilon_0\varepsilon_rA}{d} \qquad Q=CV \qquad U=\tfrac12CV^{2}$$
+$$C_{\text{serie}}:\ \frac{1}{C}=\sum\frac{1}{C_i} \qquad C_{\text{paralelo}}=\sum C_i \qquad i=C\frac{dv}{dt}$$
+:::
+
+::: formula Corriente, resistividad y temperatura
+$$I=\frac{dq}{dt} \qquad R=\rho\frac{L}{A} \qquad R(T)=R_0\left[1+\alpha(T-T_0)\right]$$
+- Cobre: \(\rho\approx1{,}72\times10^{-8}\ \Omega\cdot\text{m}\), \(\alpha\approx0{,}0039\ /°\text{C}\).
+:::
+
+::: formula Fuerza de Lorentz y fuerza sobre un conductor
+$$\mathbf F=q(\mathbf E+\mathbf v\times\mathbf B) \qquad \mathbf F=I\,\mathbf L\times\mathbf B$$
+- En una bobina de altavoz: \(F=B\ell\,i\) (factor \(B\ell\) de Thiele-Small).
+:::
+
+::: formula Ley de Biot–Savart y campos típicos
+$$d\mathbf B=\frac{\mu_0}{4\pi}\frac{I\,d\mathbf l\times\hat{\mathbf r}}{r^{2}}$$
+$$B_{\text{hilo}}=\frac{\mu_0I}{2\pi r} \qquad B_{\text{espira}}=\frac{\mu_0I}{2R} \qquad B_{\text{solenoide}}=\mu_0nI$$
+- \(\mu_0\approx4\pi\times10^{-7}\ \text{H/m}\); \(n\): vueltas por metro.
+:::
+
+::: formula Ley de Ampère
+$$\oint\mathbf B\cdot d\mathbf l=\mu_0I_{\text{enc}}$$
+:::
+
+::: formula Ley de Faraday–Lenz
+$$\varepsilon=-N\frac{d\Phi_B}{dt} \qquad \Phi_B=\int\mathbf B\cdot d\mathbf A \qquad \varepsilon_{\text{mov}}=B\ell v$$
+- El signo menos (Lenz) indica que la fem se opone al cambio de flujo. Principio de micrófonos dinámicos, pastillas y generadores.
+:::
+
+::: formula Inductancia y energía magnética
+$$L=\frac{\mu_0N^{2}A}{\ell} \qquad v=L\frac{di}{dt} \qquad U=\tfrac12LI^{2}$$
+:::
+
+::: formula Fuerza sobre un dipolo magnético
+$$\mathbf F=\nabla(\mathbf m\cdot\mathbf B) \qquad \boldsymbol\tau=\mathbf m\times\mathbf B \qquad m=NIA$$
+- Base de la levitación magnética: la fuerza depende del gradiente del campo, no solo de su magnitud.
+:::
+
+::: formula Ecuaciones de Maxwell
+$$\nabla\cdot\mathbf E=\frac{\rho}{\varepsilon_0} \qquad \nabla\cdot\mathbf B=0$$
+$$\nabla\times\mathbf E=-\frac{\partial\mathbf B}{\partial t} \qquad \nabla\times\mathbf B=\mu_0\mathbf J+\mu_0\varepsilon_0\frac{\partial\mathbf E}{\partial t}$$
+- Velocidad de la luz: \(c=1/\sqrt{\mu_0\varepsilon_0}\).
+:::
+
+### 13.9 Circuitos de corriente continua
+
+::: formula Ley de Ohm y potencia
+$$V=IR \qquad P=VI=I^{2}R=\frac{V^{2}}{R}$$
+:::
+
+::: formula Leyes de Kirchhoff
+$$\sum_{\text{nodo}} I=0 \qquad \sum_{\text{malla}} V=0$$
+:::
+
+::: formula Resistencias en serie y en paralelo
+$$R_{\text{serie}}=\sum R_i \qquad \frac{1}{R_{\text{par}}}=\sum\frac{1}{R_i} \qquad R_1\parallel R_2=\frac{R_1R_2}{R_1+R_2}$$
+:::
+
+::: formula Divisor de tensión y de corriente
+$$V_{\text{out}}=V_{\text{in}}\frac{R_2}{R_1+R_2} \qquad I_1=I\,\frac{R_2}{R_1+R_2}$$
+:::
+
+::: formula Equivalentes de Thévenin y Norton
+$$V_{\text{th}}=V_{\text{oc}} \qquad R_{\text{th}}=\frac{V_{\text{oc}}}{I_{\text{sc}}} \qquad I_N=I_{\text{sc}} \qquad R_N=R_{\text{th}}$$
+- \(V_{\text{oc}}\): tensión en circuito abierto; \(I_{\text{sc}}\): corriente de cortocircuito. También: \(R_{\text{th}}\) = resistencia vista con fuentes independientes apagadas.
+:::
+
+::: formula Máxima transferencia de potencia
+$$R_L=R_{\text{th}} \qquad P_{\max}=\frac{V_{\text{th}}^{2}}{4R_{\text{th}}}$$
+- En audio no se busca adaptación de potencia sino de tensión: impedancia de carga ≫ impedancia de fuente (puenteo, ≈10:1).
+:::
+
+::: formula Transitorios de primer orden (RC y RL)
+$$x(t)=x(\infty)+\left[x(0^{+})-x(\infty)\right]e^{-t/\tau} \qquad \tau_{RC}=RC \qquad \tau_{RL}=\frac{L}{R}$$
+$$v_C(t)=V_s\left(1-e^{-t/RC}\right) \qquad i_L(t)=\frac{V}{R}\left(1-e^{-tR/L}\right)$$
+- En \(1\tau\) se alcanza el 63 %; en \(5\tau\) más del 99 %.
+:::
+
+::: formula Transformación delta–estrella
+$$R_a=\frac{R_{ab}R_{ac}}{R_{ab}+R_{ac}+R_{bc}} \qquad R_{ab}=\frac{R_aR_b+R_bR_c+R_cR_a}{R_c}$$
+:::
+
+### 13.10 Circuitos de corriente alterna y filtros
+
+::: formula Señal senoidal y valores característicos
+$$v(t)=V_p\sin(\omega t+\varphi) \qquad V_{\text{rms}}=\frac{V_p}{\sqrt2} \qquad V_{pp}=2V_p \qquad \omega=2\pi f$$
+:::
+
+::: formula Impedancias y reactancias
+$$Z_R=R \qquad Z_L=j\omega L \qquad Z_C=\frac{1}{j\omega C}=-\frac{j}{\omega C}$$
+$$X_L=2\pi fL \qquad X_C=\frac{1}{2\pi fC}$$
+:::
+
+::: formula Impedancia de un circuito RLC serie
+$$Z=R+j(X_L-X_C) \qquad |Z|=\sqrt{R^{2}+(X_L-X_C)^{2}} \qquad \varphi=\arctan\frac{X_L-X_C}{R}$$
+:::
+
+::: formula Resonancia, factor Q y ancho de banda
+$$f_0=\frac{1}{2\pi\sqrt{LC}} \qquad Q_{\text{serie}}=\frac{\omega_0L}{R}=\frac1R\sqrt{\frac LC} \qquad BW=\frac{f_0}{Q}$$
+:::
+
+::: formula Potencia en corriente alterna
+$$S=V\,I^{*}=P+jQ \qquad P=V_{\text{rms}}I_{\text{rms}}\cos\varphi \qquad Q=V_{\text{rms}}I_{\text{rms}}\sin\varphi \qquad FP=\cos\varphi=\frac{P}{|S|}$$
+- \(P\) [W], \(Q\) [VAR], \(S\) [VA].
+:::
+
+::: formula Corrección del factor de potencia
+$$Q_C=P\left(\tan\varphi_1-\tan\varphi_2\right) \qquad C=\frac{Q_C}{\omega V^{2}}$$
+:::
+
+::: formula Sistemas trifásicos
+$$V_L=\sqrt3\,V_f\ \text{(estrella)} \qquad I_L=\sqrt3\,I_f\ \text{(delta)} \qquad P=\sqrt3\,V_LI_L\cos\varphi$$
+- En Colombia (120/208 V Y): \(208=\sqrt3\times120\).
+:::
+
+::: formula Filtros RC de primer orden
+$$H_{\text{PB}}(j\omega)=\frac{1}{1+j\omega RC} \qquad H_{\text{PA}}(j\omega)=\frac{j\omega RC}{1+j\omega RC} \qquad f_c=\frac{1}{2\pi RC}$$
+$$|H_{\text{PB}}|=\frac{1}{\sqrt{1+(f/f_c)^{2}}} \qquad \varphi=-\arctan\frac{f}{f_c}$$
+- En \(f_c\): −3 dB y −45°. Pendiente: −20 dB/década = −6 dB/octava por cada polo.
+:::
+
+::: formula Filtro de segundo orden (forma general)
+$$H_{\text{PB}}(s)=\frac{\omega_0^{2}}{s^{2}+\dfrac{\omega_0}{Q}s+\omega_0^{2}} \qquad H_{\text{PA}}(s)=\frac{s^{2}}{s^{2}+\dfrac{\omega_0}{Q}s+\omega_0^{2}}$$
+- \(Q=0{,}707\) Butterworth; \(Q=0{,}5\) Linkwitz-Riley de 2.º orden (dos Butterworth de 1.er orden); \(Q=0{,}577\) Bessel.
+:::
+
+::: formula Ganancia en decibeles y diagrama de Bode
+$$G_{\text{dB}}=20\log_{10}|H(j\omega)|$$
+- Cada polo: −20 dB/década y −90° de fase acumulada; cada cero: +20 dB/década y +90°.
+:::
+
+::: formula Transformador ideal
+$$\frac{V_2}{V_1}=\frac{N_2}{N_1}=\frac{I_1}{I_2} \qquad Z_{\text{entrada}}=Z_{\text{carga}}\left(\frac{N_1}{N_2}\right)^{2}$$
+- Cajas DI pasivas, transformadores de micrófono y líneas de 70/100 V.
+:::
+
+### 13.11 Electrónica analógica
+
+::: formula Amplificadores operacionales básicos
+$$G_{\text{inv}}=-\frac{R_f}{R_{\text{in}}} \qquad G_{\text{no inv}}=1+\frac{R_f}{R_g} \qquad V_{\text{dif}}=\frac{R_2}{R_1}(V_2-V_1)$$
+$$V_{\text{sum}}=-R_f\left(\frac{V_1}{R_1}+\frac{V_2}{R_2}+\cdots\right) \qquad V_{\text{int}}=-\frac{1}{RC}\int V_{\text{in}}\,dt$$
+:::
+
+::: formula Ancho de banda y slew rate del op-amp
+$$f_{-3\,\text{dB}}=\frac{GBW}{G_{\text{ruido}}} \qquad f_{\max}=\frac{SR}{2\pi V_p}$$
+- \(G_{\text{ruido}}=1+R_f/R_g\) (ganancia no inversora, también en configuración inversora).
+:::
+
+::: formula Filtro activo Sallen-Key pasa-bajos (ganancia unitaria)
+$$f_0=\frac{1}{2\pi\sqrt{R_1R_2C_1C_2}} \qquad Q=\frac{\sqrt{R_1R_2C_1C_2}}{C_2(R_1+R_2)}$$
+- \(C_1\): condensador de realimentación (a la salida); \(C_2\): a tierra. Con \(R_1=R_2\): \(Q=\tfrac12\sqrt{C_1/C_2}\).
+:::
+
+::: formula Diodo (ecuación de Shockley)
+$$I=I_S\left(e^{V/(nV_T)}-1\right) \qquad V_T=\frac{kT}{q}\approx25{,}85\ \text{mV (300 K)}$$
+:::
+
+::: formula Transistores BJT y MOSFET
+$$I_C=\beta I_B \qquad I_E=I_B+I_C \qquad g_m=\frac{I_C}{V_T}$$
+$$I_D=\frac{k_n}{2}\,(V_{GS}-V_{th})^{2}\ \text{(MOSFET en saturación)}$$
+:::
+
+::: formula Ruido térmico (Johnson–Nyquist)
+$$v_n=\sqrt{4kTRB}$$
+- \(k=1{,}38\times10^{-23}\ \text{J/K}\). Una fuente de 150 Ω en 20 kHz a 290 K produce ≈0,22 µV ≈ −131 dBu: el límite teórico del ruido de entrada (EIN) de un preamplificador de micrófono.
+:::
+
+::: formula Regulador lineal, LED y temporizador 555
+$$P_{\text{reg}}=(V_{\text{in}}-V_{\text{out}})\,I \qquad R_{\text{LED}}=\frac{V_s-V_f}{I}$$
+$$f_{555}=\frac{1{,}44}{(R_1+2R_2)C} \qquad D=\frac{R_1+R_2}{R_1+2R_2} \qquad t_{\text{mono}}=1{,}1\,RC$$
+:::
+
+### 13.12 Audio digital y procesamiento de señales (DSP)
+
+::: formula Muestreo y teorema de Nyquist
+$$x[n]=x(nT_s) \qquad T_s=\frac{1}{f_s} \qquad f_{\max}<\frac{f_s}{2}$$
+:::
+
+::: formula Frecuencia de aliasing
+$$f_a=\left|f-k\,f_s\right| \qquad k=\operatorname{round}\!\left(\frac{f}{f_s}\right)$$
+- Ejemplo: 30 kHz muestreado a 48 kHz aparece en 18 kHz.
+:::
+
+::: formula Cuantización y relación señal/ruido
+$$\Delta=\frac{2V_{FS}}{2^{N}} \qquad e_{\text{rms}}=\frac{\Delta}{\sqrt{12}} \qquad SQNR\approx6{,}02\,N+1{,}76\ \text{dB}$$
+- Para una senoide a escala completa. 16 bit ≈ 98 dB; 24 bit ≈ 146 dB (teórico).
+:::
+
+::: formula Dither y sobremuestreo
+$$\Delta SNR_{\text{TPDF}}\approx-4{,}77\ \text{dB} \qquad \Delta SNR_{\text{OSR}}=10\log_{10}(OSR)$$
+- El dither TPDF triplica la potencia de ruido a cambio de eliminar la distorsión de cuantización. Sobremuestrear ×4 mejora 6 dB sin noise shaping.
+:::
+
+::: formula Nivel digital (dBFS)
+$$L_{\text{dBFS}}=20\log_{10}\frac{|x|}{x_{FS}}$$
+:::
+
+::: formula Tasa de bits, tamaño de archivo y latencia
+$$R=f_s\cdot N\cdot \text{canales} \qquad \text{tamaño [bytes]}=\frac{R\cdot t}{8} \qquad t_{\text{lat}}=\frac{N_{\text{buffer}}}{f_s}$$
+:::
+
+::: formula Transformada discreta de Fourier (DFT)
+$$X[k]=\sum_{n=0}^{N-1}x[n]\,e^{-j2\pi kn/N} \qquad x[n]=\frac1N\sum_{k=0}^{N-1}X[k]\,e^{j2\pi kn/N}$$
+- La FFT la calcula con \(\mathcal O(N\log_2N)\) operaciones en lugar de \(\mathcal O(N^{2})\).
+:::
+
+::: formula Resolución en frecuencia de la FFT
+$$\Delta f=\frac{f_s}{N} \qquad f_k=k\,\frac{f_s}{N} \qquad T_{\text{ventana}}=\frac{N}{f_s}$$
+- 4096 puntos a 48 kHz → 11,7 Hz por bin y 85 ms de ventana.
+:::
+
+::: formula Ventanas de análisis
+$$w_{\text{Hann}}[n]=0{,}5\left(1-\cos\frac{2\pi n}{N-1}\right) \qquad w_{\text{Hamming}}[n]=0{,}54-0{,}46\cos\frac{2\pi n}{N-1}$$
+:::
+
+::: formula Convolución discreta
+$$y[n]=\sum_{k=0}^{M-1}h[k]\,x[n-k] \qquad y=h*x \;\Leftrightarrow\; Y(e^{j\omega})=H(e^{j\omega})X(e^{j\omega})$$
+- Reverbs por convolución, simulación de gabinetes, filtros FIR.
+:::
+
+::: formula Ecuación en diferencias y función de transferencia en Z
+$$y[n]=\sum_{k=0}^{M}b_k\,x[n-k]-\sum_{k=1}^{N}a_k\,y[n-k]$$
+$$H(z)=\frac{\sum_{k=0}^{M}b_kz^{-k}}{1+\sum_{k=1}^{N}a_kz^{-k}} \qquad z=e^{j\omega},\ \omega=\frac{2\pi f}{f_s}$$
+- Estable si todos los polos están dentro del círculo unitario.
+:::
+
+::: formula Filtro de un polo (suavizado, envolvente, balística)
+$$y[n]=(1-a)\,x[n]+a\,y[n-1] \qquad a=e^{-1/(\tau f_s)}$$
+- \(\tau\): constante de tiempo [s]. Se usa en ataque/release de compresores y medidores.
+:::
+
+::: formula Biquad (RBJ Audio EQ Cookbook): parámetros comunes
+$$\omega_0=\frac{2\pi f_0}{f_s} \qquad \alpha=\frac{\sin\omega_0}{2Q} \qquad A=10^{G_{\text{dB}}/40}$$
+$$\begin{aligned}y[n]&=\tfrac{b_0}{a_0}x[n]+\tfrac{b_1}{a_0}x[n-1]+\tfrac{b_2}{a_0}x[n-2]\\&\quad-\tfrac{a_1}{a_0}y[n-1]-\tfrac{a_2}{a_0}y[n-2]\end{aligned}$$
+:::
+
+::: formula Biquad pasa-bajos y pasa-altos
+$$\text{PB: } b_0=b_2=\frac{1-\cos\omega_0}{2},\ b_1=1-\cos\omega_0$$
+$$\text{PA: } b_0=b_2=\frac{1+\cos\omega_0}{2},\ b_1=-(1+\cos\omega_0)$$
+$$a_0=1+\alpha \qquad a_1=-2\cos\omega_0 \qquad a_2=1-\alpha$$
+:::
+
+::: formula Biquad ecualizador paramétrico (peaking)
+$$b_0=1+\alpha A \quad b_1=-2\cos\omega_0 \quad b_2=1-\alpha A$$
+$$a_0=1+\frac{\alpha}{A} \quad a_1=-2\cos\omega_0 \quad a_2=1-\frac{\alpha}{A}$$
+:::
+
+::: formula Transformada bilineal y pre-distorsión (prewarping)
+$$s=2f_s\,\frac{1-z^{-1}}{1+z^{-1}} \qquad \Omega_a=2f_s\tan\frac{\pi f_d}{f_s}$$
+- Compensa la compresión de frecuencias cerca de Nyquist al pasar un filtro analógico a digital.
+:::
+
+::: formula Retardo de grupo y fase lineal
+$$\tau_g(\omega)=-\frac{d\varphi(\omega)}{d\omega} \qquad \tau_{\text{FIR simétrico}}=\frac{N-1}{2}\ \text{muestras}$$
+:::
+
+::: formula Filtros peine (comb)
+$$y[n]=x[n]+g\,y[n-D] \qquad f_k=k\,\frac{f_s}{D}$$
+$$y[n]=x[n]+g\,x[n-D] \qquad f_{\text{nulo}}=\frac{(2k+1)f_s}{2D}$$
+- Realimentado (resonancias, base de las reverbs de Schroeder) y prealimentado (cancelaciones, flanger).
+:::
+
+::: formula Paneo de potencia constante y Mid/Side
+$$L=\cos\theta \quad R=\sin\theta \quad \theta\in\left[0,\tfrac{\pi}{2}\right]$$
+$$M=\frac{L+R}{2} \qquad S=\frac{L-R}{2} \qquad L=M+S \qquad R=M-S$$
+- Ley −3 dB: en el centro cada canal queda a \(1/\sqrt2\).
+:::
+
+::: formula Compresor: curva estática
+$$L_{\text{out}}=\begin{cases}L_{\text{in}} & L_{\text{in}}\le T\\[2pt] T+\dfrac{L_{\text{in}}-T}{R} & L_{\text{in}}>T\end{cases} \qquad G_{\text{red}}=L_{\text{out}}-L_{\text{in}}$$
+- \(T\): umbral [dB]; \(R\): razón (ratio). Limitador: \(R\ge10\).
+:::
+
+::: formula Sonoridad integrada (ITU-R BS.1770)
+$$L_K=-0{,}691+10\log_{10}\sum_i G_i\,\overline{z_i}\ \ \text{[LUFS]}$$
+- \(\overline{z_i}\): media cuadrática del canal tras el filtro K; \(G_i\): 1,0 para L, R, C y 1,41 para los envolventes; LFE excluido. Bloques de 400 ms con 75 % de solape; compuerta absoluta −70 LUFS y relativa −10 LU.
+:::
+
+::: formula Intervalos musicales en semitonos y cents
+$$n_{\text{semitonos}}=12\log_2\frac{f_2}{f_1} \qquad \text{cents}=1200\log_2\frac{f_2}{f_1} \qquad \frac{f_2}{f_1}=2^{n/12}$$
+$$f=440\cdot2^{(m-69)/12}\ \text{Hz} \qquad t_{\text{negra}}=\frac{60\,000}{BPM}\ \text{ms}$$
+:::
+
+::: formula SNR limitada por jitter
+$$SNR_{\text{jitter}}=-20\log_{10}\left(2\pi f\,t_j\right)$$
+- \(t_j\): jitter rms del reloj [s]. A 20 kHz con 1 ns de jitter → ≈78 dB.
+:::
+
+### 13.13 Acústica arquitectónica
+
+::: formula Tiempo de reverberación (Sabine)
+$$T_{60}=\frac{0{,}161\,V}{A+4mV} \qquad A=\sum_i S_i\alpha_i+\sum_j N_jA_j$$
+- \(V\) [m³]; \(A\) [m² Sabine]; \(m\): absorción del aire [Np/m] (importante en salas grandes y > 2 kHz). Válida si \(\bar\alpha<0{,}2\) aprox.
+:::
+
+::: formula Tiempo de reverberación (Eyring y Millington)
+$$T_{\text{Eyring}}=\frac{0{,}161\,V}{-S\ln(1-\bar\alpha)+4mV} \qquad T_{\text{Millington}}=\frac{0{,}161\,V}{-\sum_i S_i\ln(1-\alpha_i)}$$
+- \(\bar\alpha=A/S\). Eyring es mejor para salas absorbentes y distribución uniforme de la absorción.
+:::
+
+::: formula Recorrido libre medio y constante de sala
+$$\bar\ell=\frac{4V}{S} \qquad R=\frac{S\bar\alpha}{1-\bar\alpha}$$
+:::
+
+::: formula Nivel en una sala (campo directo + reverberante)
+$$L_p=L_W+10\log\left(\frac{Q}{4\pi r^{2}}+\frac{4}{R}\right)$$
+- \(Q\): directividad de la fuente (2 sobre una superficie, 4 en una arista, 8 en una esquina).
+:::
+
+::: formula Distancia crítica
+$$r_c=\sqrt{\frac{QR}{16\pi}}\approx0{,}057\sqrt{\frac{QV}{T_{60}}}$$
+- Distancia donde el campo directo iguala al reverberante.
+:::
+
+::: formula Modos propios de una sala rectangular
+$$f_{n_x n_y n_z}=\frac c2\sqrt{\left(\frac{n_x}{L_x}\right)^{2}+\left(\frac{n_y}{L_y}\right)^{2}+\left(\frac{n_z}{L_z}\right)^{2}}$$
+- Axiales (un índice ≠ 0), tangenciales (dos) y oblicuos (tres). Axial: \(f=nc/2L\).
+:::
+
+::: formula Número y densidad de modos
+$$N(f)\approx\frac{4\pi Vf^{3}}{3c^{3}}+\frac{\pi Sf^{2}}{4c^{2}}+\frac{Lf}{8c} \qquad \frac{dN}{df}\approx\frac{4\pi Vf^{2}}{c^{3}}$$
+- \(L\): suma de las longitudes de todas las aristas (\(4(L_x+L_y+L_z)\)).
+:::
+
+::: formula Frecuencia de Schroeder
+$$f_s=2000\sqrt{\frac{T_{60}}{V}}$$
+- Por debajo dominan los modos (tratamiento de graves, posición, EQ); por encima, comportamiento estadístico.
+:::
+
+::: formula Interferencia por reflexión en una pared (SBIR)
+$$f_{\text{nulo}}=\frac{c}{4d}$$
+- \(d\): distancia del altavoz (o del oyente) a la superficie reflectante.
+:::
+
+::: formula Parámetros ISO 3382 desde la respuesta al impulso
+$$C_{80}=10\log\frac{\int_0^{80\,\text{ms}}p^{2}dt}{\int_{80\,\text{ms}}^{\infty}p^{2}dt} \qquad D_{50}=\frac{\int_0^{50\,\text{ms}}p^{2}dt}{\int_0^{\infty}p^{2}dt} \qquad T_s=\frac{\int_0^{\infty}t\,p^{2}dt}{\int_0^{\infty}p^{2}dt}$$
+- \(C_{50}\) se define igual que \(C_{80}\) con 50 ms (palabra).
+:::
+
+::: formula Integral de Schroeder y tasa de decaimiento
+$$E(t)=\int_t^{\infty}p^{2}(\tau)\,d\tau \qquad T=\frac{60}{|\text{pendiente}|\ [\text{dB/s}]}$$
+- EDT: 0 a −10 dB; T20: −5 a −25 dB; T30: −5 a −35 dB (extrapolados a 60 dB).
+:::
+
+::: formula Resonador de Helmholtz
+$$f_0=\frac{c}{2\pi}\sqrt{\frac{S}{V\,L'}} \qquad L'\approx L+1{,}7\,r$$
+- \(S\): área del cuello; \(V\): volumen de la cavidad; \(L'\): longitud efectiva del cuello.
+:::
+
+::: formula Panel perforado y panel de membrana
+$$f_0=\frac{c}{2\pi}\sqrt{\frac{\varepsilon}{D\,(t+0{,}8\,d)}} \qquad f_0\approx\frac{60}{\sqrt{m\,D}}$$
+- Perforado: \(\varepsilon\) fracción perforada, \(t\) espesor, \(d\) diámetro del agujero, \(D\) profundidad de cámara [m]. Membrana: \(m\) masa superficial [kg/m²].
+:::
+
+::: formula Absorbente poroso (regla de λ/4)
+$$f_{\text{eficaz}}\approx\frac{c}{4\,(e+g)}$$
+- \(e\): espesor del material; \(g\): cámara de aire detrás. 100 mm + 100 mm de cámara ≈ 430 Hz de pleno rendimiento (aporta desde frecuencias menores).
+:::
+
+::: formula Difusor de residuo cuadrático (QRD)
+$$d_n=\frac{(n^{2}\bmod N)\,\lambda_0}{2N} \qquad w\le\frac{\lambda_{\min}}{2}$$
+- \(N\): número primo de pozos; \(\lambda_0\): longitud de onda de diseño; \(w\): ancho de pozo.
+:::
+
+::: formula Inteligibilidad: función de transferencia de modulación
+$$m(F)=\frac{1}{\sqrt{1+\left(\dfrac{2\pi F\,T_{60}}{13{,}8}\right)^{2}}}\cdot\frac{1}{1+10^{-SNR/10}}$$
+$$SNR_{\text{ap}}=10\log\frac{m}{1-m} \qquad TI=\frac{SNR_{\text{ap}}+15}{30}$$
+- \(SNR_{\text{ap}}\) se limita a ±15 dB; el STI es el promedio ponderado de los índices TI por banda.
+:::
+
+::: formula Pérdida de articulación de consonantes (Peutz)
+$$\%AL_{\text{cons}}\approx\frac{200\,r^{2}\,T_{60}^{2}\,(n+1)}{V\,Q}$$
+- Válida hasta \(r\approx3{,}16\,r_c\); más lejos \(\%AL_{\text{cons}}\approx9\,T_{60}\). < 5 % muy buena; > 15 % inaceptable.
+:::
+
+### 13.14 Aislamiento acústico y control de ruido
+
+::: formula Índice de reducción sonora
+$$\tau=\frac{W_t}{W_i} \qquad R=10\log\frac1\tau$$
+:::
+
+::: formula Ley de masa
+$$R_0=20\log(m'f)-42 \qquad R_{\text{campo}}\approx20\log(m'f)-47$$
+- \(m'\): masa superficial [kg/m²]. Duplicar masa o frecuencia: +6 dB teóricos (+4 a +5 en la práctica).
+:::
+
+::: formula Frecuencia de coincidencia
+$$f_c=\frac{c^{2}}{2\pi}\sqrt{\frac{m'}{B}}\approx\frac{c^{2}}{1{,}8\,h\,c_L} \qquad B=\frac{Eh^{3}}{12(1-\nu^{2})}$$
+- \(B\): rigidez a flexión; \(h\): espesor; \(c_L\): velocidad longitudinal en el material. Allí cae el aislamiento.
+:::
+
+::: formula Resonancia masa–aire–masa (doble pared)
+$$f_0=\frac{1}{2\pi}\sqrt{\frac{\rho c^{2}}{d}\left(\frac{1}{m_1}+\frac{1}{m_2}\right)} \qquad f_0\approx60\sqrt{\frac{m_1+m_2}{m_1m_2\,d}}$$
+- \(d\): separación [m]. Por debajo de \(f_0\) la doble pared aísla peor que una simple de igual masa.
+:::
+
+::: formula Elemento compuesto (pared con puerta o ventana)
+$$\bar\tau=\frac{\sum S_i\tau_i}{\sum S_i} \qquad R_{\text{comp}}=10\log\frac{1}{\bar\tau}$$
+- Una abertura del 1 % limita el conjunto a ≈20 dB.
+:::
+
+::: formula Aislamiento entre recintos
+$$D=L_1-L_2 \qquad R'=D+10\log\frac{S}{A_2} \qquad D_{nT}=D+10\log\frac{T}{0{,}5}$$
+- \(S\): área del elemento separador; \(A_2\), \(T\): absorción y tiempo de reverberación del recinto receptor.
+:::
+
+::: formula Nivel en el recinto receptor
+$$L_2=L_1-R+10\log\frac{S}{A_2}$$
+:::
+
+::: formula Reducción por absorción añadida
+$$\Delta L=10\log\frac{A_2}{A_1}$$
+- Solo actúa sobre el campo reverberante; duplicar la absorción baja ≈3 dB.
+:::
+
+::: formula Aislamiento de vibraciones
+$$f_0=\frac{1}{2\pi}\sqrt{\frac km}\approx\frac{15{,}76}{\sqrt{\delta_{\text{mm}}}} \qquad T=\frac{1}{\left|1-(f/f_0)^{2}\right|}$$
+- \(\delta\): deflexión estática [mm]. Solo hay aislamiento si \(f>\sqrt2\,f_0\).
+:::
+
+::: formula Corrección por ruido de fondo
+$$L_{\text{fuente}}=10\log\left(10^{L_{\text{total}}/10}-10^{L_{\text{fondo}}/10}\right)$$
+- Si la diferencia es < 3 dB la medición no es confiable; > 10 dB la corrección es despreciable.
+:::
+
+### 13.15 Acústica ambiental y ocupacional
+
+::: formula Nivel continuo equivalente
+$$L_{eq,T}=10\log\left[\frac1T\int_0^{T}10^{L(t)/10}\,dt\right]$$
+$$L_{eq,T}=10\log\left[\frac1T\sum_i t_i\,10^{L_i/10}\right]$$
+:::
+
+::: formula Nivel de exposición sonora (SEL)
+$$L_{AE}=L_{Aeq,T}+10\log\frac{T}{T_0} \qquad T_0=1\ \text{s}$$
+:::
+
+::: formula Indicadores día–tarde–noche
+$$\begin{aligned}L_{den}=10\log\tfrac{1}{24}\Big(&12\cdot10^{L_d/10}+4\cdot10^{(L_e+5)/10}\\&+8\cdot10^{(L_n+10)/10}\Big)\end{aligned}$$
+$$L_{dn}=10\log\frac{1}{24}\left(15\cdot10^{L_d/10}+9\cdot10^{(L_n+10)/10}\right)$$
+- \(L_{den}\) con periodos de la Directiva europea 2002/49/CE (07–19, 19–23, 23–07). En Colombia (Res. 0627) el día va de 7:01 a 21:00 y la noche de 21:01 a 7:00.
+:::
+
+::: formula Nivel de evaluación con correcciones
+$$L_{RAeq,T}=L_{Aeq,T}+K \qquad K=\max(K_I,K_T,K_S,K_R)$$
+- Res. 0627/2006: \(K_I\) impulsividad y \(K_T\) tonalidad (0, 3 o 6 dB), \(K_S\) bajas frecuencias (+5 día, +8 noche), \(K_R\) horario (+10 noche); se aplica solo el mayor.
+:::
+
+::: formula Promedio energético de mediciones
+$$\bar L=10\log\left(\frac1N\sum_{i=1}^{N}10^{L_i/10}\right)$$
+:::
+
+::: formula Propagación en exteriores (ISO 9613-2)
+$$L_p=L_W+D_c-A \qquad A=A_{\text{div}}+A_{\text{atm}}+A_{\text{gr}}+A_{\text{bar}}+A_{\text{misc}}$$
+$$A_{\text{div}}=20\log\frac{d}{d_0}+11 \qquad A_{\text{atm}}=\frac{\alpha\,d}{1000}$$
+- \(D_c\): corrección de directividad; \(\alpha\): absorción atmosférica [dB/km] según ISO 9613-1.
+:::
+
+::: formula Fuente lineal (tráfico, tuberías)
+$$L_p=L_W'-10\log(2\pi r)\approx L_W'-10\log r-8$$
+- \(L_W'\): potencia por metro. −3 dB al duplicar la distancia.
+:::
+
+::: formula Barrera acústica (Maekawa)
+$$N=\frac{2\delta}{\lambda} \qquad \delta=(a+b)-d \qquad \Delta L\approx10\log(3+20N)$$
+- \(\delta\): diferencia de camino sobre la barrera. Atenuación práctica máxima ≈20–25 dB.
+:::
+
+::: formula Ponderación A (IEC 61672)
+$$R_A(f)=\frac{12194^{2}f^{4}}{\begin{gathered}(f^{2}+20{,}6^{2})\,(f^{2}+12194^{2})\\ \cdot\sqrt{(f^{2}+107{,}7^{2})(f^{2}+737{,}9^{2})}\end{gathered}}$$
+$$A(f)=20\log R_A(f)+2{,}00\ \text{dB}$$
+:::
+
+::: formula Bandas de octava y tercio de octava
+$$f_c=1000\cdot2^{n/3} \qquad f_{\text{inf,sup}}=f_c\cdot2^{\mp1/2}\ \text{(octava)} \qquad f_{\text{inf,sup}}=f_c\cdot2^{\mp1/6}\ \text{(tercio)}$$
+:::
+
+::: formula Exposición diaria al ruido
+$$L_{EX,8h}=L_{Aeq,T_e}+10\log\frac{T_e}{8\ \text{h}}$$
+:::
+
+::: formula Dosis de ruido y tiempo permitido
+$$D=100\sum_i\frac{C_i}{T_i}\ [\%] \qquad T_i=\frac{8\ \text{h}}{2^{(L_i-L_c)/q}}$$
+- NIOSH: \(L_c=85\) dBA, \(q=3\) dB. OSHA: \(L_c=90\) dBA, \(q=5\) dB. \(C_i\): tiempo real expuesto a \(L_i\).
+:::
+
+### 13.16 Electroacústica y altavoces
+
+::: formula Parámetros Thiele-Small: relaciones
+$$Q_{ts}=\frac{Q_{ms}Q_{es}}{Q_{ms}+Q_{es}} \qquad f_s=\frac{1}{2\pi\sqrt{M_{ms}C_{ms}}} \qquad V_{as}=\rho c^{2}S_d^{2}C_{ms}$$
+$$Q_{es}=\frac{2\pi f_sM_{ms}R_e}{(Bl)^{2}} \qquad Q_{ms}=\frac{2\pi f_sM_{ms}}{R_{ms}}$$
+:::
+
+::: formula Eficiencia de referencia y sensibilidad
+$$\eta_0=\frac{4\pi^{2}}{c^{3}}\cdot\frac{f_s^{3}V_{as}}{Q_{es}} \qquad SPL_{1W/1m}\approx112+10\log\eta_0$$
+:::
+
+::: formula Volumen desplazado y SPL límite por excursión
+$$V_d=S_d\,X_{\max} \qquad p_{\text{pico}}=\frac{\rho\,(2\pi f)^{2}S_d\,x_{\text{pico}}}{4\pi r}$$
+- Radiación en espacio libre; en semiespacio (suelo) la presión se duplica (+6 dB).
+:::
+
+::: formula Caja sellada
+$$\alpha=\frac{V_{as}}{V_b} \qquad Q_{tc}=Q_{ts}\sqrt{1+\alpha} \qquad f_c=f_s\sqrt{1+\alpha}$$
+$$f_3=f_c\sqrt{\frac{\left(\frac{1}{Q_{tc}^{2}}-2\right)+\sqrt{\left(\frac{1}{Q_{tc}^{2}}-2\right)^{2}+4}}{2}}$$
+- \(Q_{tc}=0{,}707\): respuesta Butterworth (\(f_3=f_c\)).
+:::
+
+::: formula Caja bass-reflex: sintonía y longitud del puerto
+$$f_b=\frac{c}{2\pi}\sqrt{\frac{S_p}{V_b\,L_{\text{ef}}}} \qquad L_v[\text{cm}]=\frac{23\,562{,}5\,D_v^{2}N_p}{f_b^{2}V_b}-0{,}732\,D_v$$
+- Segunda fórmula práctica: \(D_v\) en cm, \(V_b\) en litros, \(N_p\) número de puertos.
+:::
+
+::: formula Componentes de crossover pasivo (2 vías)
+$$\text{1.er orden: } L=\frac{R}{2\pi f} \quad C=\frac{1}{2\pi fR}$$
+$$\text{Butterworth 2.º: } L=\frac{\sqrt2\,R}{2\pi f} \quad C=\frac{1}{2\sqrt2\,\pi fR} \qquad \text{Linkwitz-Riley 2.º: } L=\frac{R}{\pi f} \quad C=\frac{1}{4\pi fR}$$
+:::
+
+::: formula Atenuador L-pad y red Zobel
+$$k=10^{-A/20} \qquad R_s=R(1-k) \qquad R_p=\frac{Rk}{1-k}$$
+$$R_z\approx1{,}25\,R_e \qquad C_z=\frac{L_e}{R_z^{2}}$$
+:::
+
+::: formula Potencia de amplificador y headroom
+$$P=\frac{V_{\text{rms}}^{2}}{Z} \qquad P_{\text{pico}}=P_{\text{prom}}\cdot10^{CF/10}$$
+- \(CF\): factor de cresta [dB] (música en vivo ≈12–20 dB).
+:::
+
+::: formula Factor de amortiguamiento y pérdida en el cable
+$$DF=\frac{Z_L}{Z_{\text{out}}+R_{\text{cable}}} \qquad \Delta L=20\log\frac{Z_L}{Z_L+R_{\text{cable}}} \qquad R_{\text{cable}}=\frac{2\,\ell\,\rho_{Cu}}{A}$$
+:::
+
+::: formula Línea de 70/100 V
+$$Z_{\text{tap}}=\frac{V^{2}}{P_{\text{tap}}} \qquad P_{\text{total}}\le0{,}8\,P_{\text{amp}}$$
+:::
+
+::: formula Sensibilidad de micrófono
+$$S_{\text{dBV}}=20\log\frac{S_{\text{mV/Pa}}}{1000} \qquad V_{\text{out}}=S\cdot10^{(L_p-94)/20}$$
+:::
+
+::: formula Impedancia de altavoces en serie y paralelo
+$$Z_{\text{serie}}=\sum Z_i \qquad \frac{1}{Z_{\text{par}}}=\sum\frac{1}{Z_i}$$
+- Dos de 8 Ω en paralelo = 4 Ω; en puente un amplificador ve la mitad de la impedancia por canal.
+:::
+
+### 13.17 Sonido en vivo y sistemas
+
+::: formula Retardo por distancia
+$$t=\frac{d}{c} \qquad t_{\text{torre}}=\frac{d}{c}+(10\text{–}15\ \text{ms}) \qquad N_{\text{muestras}}=t\,f_s$$
+:::
+
+::: formula Variación de nivel con la distancia
+$$\Delta L=20\log\frac{r_2}{r_1}\ \text{(fuente puntual)} \qquad \Delta L=10\log\frac{r_2}{r_1}\ \text{(fuente lineal, campo cercano)}$$
+:::
+
+::: formula SPL de un sistema
+$$SPL=S_{1W/1m}+10\log P-20\log r \qquad \Delta L_N=10\log N\ \text{a}\ 20\log N$$
+- Suma de \(N\) cajas: incoherente (+10 log N) a coherente en graves (+20 log N).
+:::
+
+::: formula Límite de campo cercano de un line array
+$$d_F\approx\frac{H^{2}f}{2c}$$
+- \(H\): altura del arreglo. Hasta \(d_F\) el arreglo cae ≈3 dB por duplicación de distancia.
+:::
+
+::: formula Acoplamiento y lóbulos en arreglos
+$$f_{\max}\approx\frac{c}{2s}$$
+- \(s\): separación entre centros acústicos. Por encima de \(f_{\max}\) aparecen lóbulos laterales.
+:::
+
+::: formula Arreglos de subwoofers
+$$t_k=\frac{k\,s}{c}\ \text{(end-fire)} \qquad t_{\text{trasero}}=\frac{s}{c}\ \text{+ polaridad invertida (cardioide)}$$
+:::
+
+::: formula Filtro peine por dos fuentes
+$$f_{\text{nulo},n}=\frac{2n+1}{2\,\Delta t} \qquad \Delta t=\frac{\Delta d}{c}$$
+:::
+
+::: formula Ganancia acústica potencial y necesaria
+$$PAG=20\log\frac{D_1\,D_0}{D_s\,D_2} \qquad NAG=20\log\frac{D_0}{EAD}+10\log NOM+6$$
+- \(D_0\): orador–oyente más lejano; \(D_1\): micrófono–altavoz; \(D_2\): altavoz–oyente más lejano; \(D_s\): orador–micrófono; \(EAD\): distancia acústica equivalente; \(NOM\): micrófonos abiertos. Debe cumplirse \(PAG\ge NAG\).
+:::
+
+::: formula Cobertura de un altavoz
+$$W=2d\tan\frac{\theta}{2}$$
+- \(\theta\): ángulo de cobertura (−6 dB); \(d\): distancia al plano de audiencia.
+:::
+
+### 13.18 Video, pantallas y energía eléctrica
+
+::: formula Ancho de banda de video sin compresión
+$$R=W\cdot H\cdot fps\cdot b \qquad b_{4:2:2}=2\,N_{\text{bit}} \qquad b_{4:4:4}=3\,N_{\text{bit}} \qquad b_{4:2:0}=1{,}5\,N_{\text{bit}}$$
+:::
+
+::: formula Pantallas LED
+$$\frac{\text{px}}{\text{m}^{2}}=\left(\frac{1000}{p}\right)^{2} \qquad \text{resolución}=\frac{\text{lado [mm]}}{p} \qquad d_{\min}\approx p\ [\text{m}] \qquad d_{\text{ópt}}\approx(2\text{–}3)\,p$$
+- \(p\): pixel pitch [mm].
+:::
+
+::: formula Proyección e iluminancia
+$$\text{tiro}=\frac{d}{W} \qquad E=\frac{\Phi}{A}\ [\text{lx}] \qquad E=\frac{I}{d^{2}} \qquad D_{\text{haz}}=2d\tan\frac{\theta}{2}$$
+:::
+
+::: formula Potencia y corriente en instalaciones
+$$I_{1\varphi}=\frac{P}{V\cdot FP} \qquad I_{3\varphi}=\frac{P}{\sqrt3\,V_L\cdot FP} \qquad I_{\text{continua}}\le0{,}8\,I_{\text{breaker}}$$
+:::
+
+::: formula Caída de tensión
+$$\Delta V_{1\varphi}=\frac{2\,L\,I\,R_{\text{km}}}{1000} \qquad \Delta V_{3\varphi}=\frac{\sqrt3\,L\,I\,R_{\text{km}}}{1000} \qquad \%\Delta V=100\frac{\Delta V}{V}$$
+- \(L\) [m], \(R_{\text{km}}\) [Ω/km]. Objetivo ≤3 % en ramales y ≤5 % total.
+:::
+
+::: formula Energía consumida
+$$E=P\cdot t\ [\text{kWh}] \qquad \text{costo}=E\cdot\text{tarifa}$$
+:::
+
+---
+
+## 14. FORMATOS DE ARCHIVO
+
+### 14.1 Audio sin compresión (PCM)
+
+::: ficha WAV
+titulo: Waveform Audio File Format
+ext: .wav
+tipo: PCM sin compresión
+resumen: El formato universal de audio sin compresión en estudios, DAWs, consolas y grabadoras.
+specs: Profundidad=8, 16, 24 bit entero o 32/64 bit flotante; Frecuencias=8 kHz a 384 kHz o más; Canales=1 a 18+ (WAVE_FORMAT_EXTENSIBLE); Tamaño máx.=4 GB; Orden de bytes=little-endian
+---
+Creado por Microsoft e IBM (1991) sobre la estructura RIFF: una cabecera con «chunks» (fmt, data y opcionales como LIST o cue). Guarda las muestras tal cual, sin pérdida ni procesamiento, por lo que cualquier programa lo abre.
+
+- **Ventajas**: compatibilidad total, edición sin pérdida, decodificación sin carga de CPU.
+- **Limitaciones**: archivos grandes (≈10 MB por minuto en estéreo 44,1 kHz/16 bit), límite de 4 GB por el campo de 32 bit y metadatos pobres.
+- **Úsalo para**: grabación, edición, mezcla, entrega de stems y masters.
+:::
+
+::: ficha BWF
+titulo: Broadcast Wave Format
+ext: .wav
+tipo: PCM + metadatos de producción
+resumen: WAV con un chunk «bext» que añade fecha, origen, descripción y la posición de tiempo de la grabación.
+specs: Base=WAV (EBU Tech 3285); Metadatos=bext (TimeReference en muestras), iXML, LIST; Compatibilidad=se abre como WAV normal; Uso típico=grabadoras de campo, post, multipista
+---
+El campo TimeReference indica en qué muestra desde la medianoche empieza el archivo, de modo que un DAW puede colocarlo en su timecode original. El chunk iXML lleva escena, toma, nombres de pista y notas del sonidista.
+
+- **Ventajas**: sincronía automática con imagen y con otras grabadoras; trazabilidad.
+- **Limitaciones**: hereda el límite de 4 GB del WAV (salvo RF64/BW64).
+- **Úsalo para**: sonido directo, grabaciones de conciertos con timecode, intercambio con postproducción.
+:::
+
+::: ficha RF64 / BW64
+titulo: WAV de 64 bit
+ext: .wav
+tipo: PCM sin límite de tamaño
+resumen: Variante del WAV con campos de tamaño de 64 bit para grabaciones largas o multicanal de más de 4 GB.
+specs: Tamaño máx.=prácticamente ilimitado; Norma=EBU Tech 3306 (RF64), ITU-R BS.2088 (BW64); Metadatos=bext, ADM (BW64); Uso=multipista larga, masters inmersivos
+---
+Cuando el archivo supera 4 GB, el campo de tamaño se marca como −1 y el valor real se guarda en un chunk «ds64». BW64 es la versión de la ITU que además transporta metadatos ADM para audio inmersivo.
+
+- **Ojo**: programas antiguos pueden no abrirlo; algunas grabadoras lo dividen automáticamente en archivos de 4 GB.
+:::
+
+::: ficha W64
+titulo: Sony Wave64
+ext: .w64
+tipo: PCM sin límite de tamaño
+resumen: Alternativa de Sony (Sound Forge, Vegas) al WAV con campos de 64 bit; soportado por REAPER, Audacity y libsndfile.
+specs: Tamaño máx.=prácticamente ilimitado; Estructura=GUID en lugar de identificadores de 4 caracteres; Soporte=menor que RF64
+:::
+
+::: ficha AIFF / AIFF-C
+titulo: Audio Interchange File Format
+ext: .aif .aiff .aifc
+tipo: PCM sin compresión
+resumen: Equivalente del WAV creado por Apple (1988); muy usado en Logic y en el ecosistema Mac.
+specs: Profundidad=8–32 bit; Orden de bytes=big-endian (AIFF), little-endian «sowt» (AIFF-C); Metadatos=ID3, marcadores, loops; Tamaño máx.=4 GB
+---
+Basado en IFF. AIFF-C permite compresión (casi siempre se usa sin comprimir). Soporta marcadores e información de loop útiles en samplers.
+
+- **Úsalo para**: intercambio con usuarios de Mac; en la práctica WAV y AIFF son intercambiables en calidad.
+:::
+
+::: ficha CAF
+titulo: Core Audio Format
+ext: .caf
+tipo: Contenedor de audio de Apple
+resumen: Contenedor sin límite de tamaño que admite PCM, ALAC, AAC y otros; formato interno de Logic y GarageBand.
+specs: Tamaño máx.=64 bit; Códecs=PCM, ALAC, AAC, Opus, etc.; Soporte=Apple (macOS/iOS), limitado fuera
+:::
+
+### 14.2 Audio sin pérdidas (lossless)
+
+::: ficha FLAC
+titulo: Free Lossless Audio Codec
+ext: .flac
+tipo: Compresión sin pérdidas
+resumen: Reduce el tamaño entre 40 y 60 % y reconstruye las muestras exactas; abierto, libre de patentes y el estándar de archivo hi-fi.
+specs: Profundidad=4–32 bit; Frecuencias=hasta 655 kHz; Canales=1–8; Metadatos=Vorbis comments, carátula, cue; Niveles=0 (rápido) a 8 (máxima compresión)
+---
+Usa predicción lineal y codificación de residuos (Rice). La compresión es simétrica en calidad: el nivel solo cambia el tiempo de codificación y el tamaño, nunca el sonido. Incluye una suma MD5 del audio para verificar integridad.
+
+- **Ventajas**: abierto, robusto, verificable, soporte en casi todo (excepto algunos productos Apple antiguos).
+- **Limitaciones**: los DAWs lo importan pero rara vez graban en él.
+- **Úsalo para**: archivo de masters y discografía, distribución en tiendas hi-fi y Bandcamp.
+:::
+
+::: ficha ALAC
+titulo: Apple Lossless Audio Codec
+ext: .m4a
+tipo: Compresión sin pérdidas
+resumen: Equivalente de FLAC de Apple, abierto desde 2011; es el formato de Apple Music Lossless.
+specs: Profundidad=16–32 bit; Frecuencias=hasta 384 kHz; Canales=hasta 8; Contenedor=MP4 (.m4a) o CAF
+- **Úsalo para**: bibliotecas en iTunes/Música y dispositivos Apple.
+:::
+
+::: ficha WavPack
+titulo: WavPack
+ext: .wv (.wvc)
+tipo: Sin pérdidas o híbrido
+resumen: Códec abierto con modo híbrido: un archivo con pérdida pequeño más un archivo de corrección que restaura el original exacto.
+specs: Profundidad=hasta 32 bit flotante; Canales=hasta 256; Extra=soporta DSD
+:::
+
+::: ficha APE
+titulo: Monkey's Audio
+ext: .ape
+tipo: Compresión sin pérdidas
+resumen: Compresión algo mayor que FLAC pero decodificación más pesada y poco soporte fuera de Windows; hoy se prefiere FLAC.
+specs: Profundidad=8–32 bit; Soporte=limitado
+:::
+
+### 14.3 Audio con pérdida (lossy)
+
+::: ficha MP3
+titulo: MPEG-1/2 Audio Layer III
+ext: .mp3
+tipo: Compresión perceptual con pérdida
+resumen: El formato comprimido más compatible del mundo; libre de patentes desde 2017.
+specs: Bitrate=32–320 kbps (CBR, VBR, ABR); Frecuencias=hasta 48 kHz; Canales=mono, estéreo, joint stereo; Metadatos=ID3v2; Retardo=añade silencio al inicio (gapless requiere metadatos LAME)
+---
+Elimina lo que el modelo psicoacústico considera enmascarado. A 320 kbps CBR o VBR V0 (codificador LAME) es transparente para la mayoría de oyentes; por debajo de 128 kbps aparecen artefactos (pre-eco, «chirridos» en agudos).
+
+- **Ventajas**: lo reproduce todo.
+- **Limitaciones**: menos eficiente que AAC u Opus; no apto para reeditar (cada recodificación degrada).
+- **Úsalo para**: compartir maquetas, previas y podcasts cuando prima la compatibilidad.
+:::
+
+::: ficha AAC
+titulo: Advanced Audio Coding
+ext: .m4a .aac .mp4
+tipo: Compresión perceptual con pérdida
+resumen: Sucesor del MP3, más eficiente: 256 kbps AAC suena igual o mejor que 320 kbps MP3. Estándar de Apple Music, YouTube y transmisión digital.
+specs: Perfiles=AAC-LC, HE-AAC v1 (SBR), HE-AAC v2 (SBR+PS), xHE-AAC; Bitrate=24–320+ kbps; Canales=hasta 48; Contenedor=MP4/M4A, ADTS
+---
+HE-AAC añade replicación de banda espectral para bitrates bajos (radio por internet a 48–64 kbps). xHE-AAC adapta el bitrate en tiempo real y gestiona sonoridad (usado por Netflix y en radio digital).
+
+- **Úsalo para**: entrega de audio comprimido de alta calidad, video MP4, streaming.
+:::
+
+::: ficha Ogg Vorbis
+titulo: Vorbis en contenedor Ogg
+ext: .ogg .oga
+tipo: Compresión perceptual con pérdida
+resumen: Códec abierto y libre de patentes, muy usado en videojuegos y antes en Spotify; hoy lo reemplaza Opus.
+specs: Bitrate=≈45–500 kbps (VBR por calidad q-1 a q10); Canales=hasta 255; Soporte=amplio salvo Apple antiguo
+:::
+
+::: ficha Opus
+titulo: Opus (IETF RFC 6716)
+ext: .opus .ogg .webm
+tipo: Compresión con pérdida de baja latencia
+resumen: El códec más eficiente de uso general: excelente en voz y música desde 6 hasta 510 kbps, con latencia de 5 a 66,5 ms.
+specs: Bitrate=6–510 kbps; Frecuencia interna=48 kHz; Latencia=5–66,5 ms (20 ms por defecto); Canales=hasta 255; Uso=WebRTC, Discord, Zoom, YouTube, WhatsApp
+---
+Combina SILK (voz) y CELT (música) y cambia entre ellos según la señal. A 96–128 kbps estéreo es transparente para la mayoría.
+
+- **Úsalo para**: streaming, VoIP, audio en web y transmisiones de baja latencia.
+:::
+
+::: ficha WMA
+titulo: Windows Media Audio
+ext: .wma
+tipo: Compresión con pérdida (propietaria)
+resumen: Formato de Microsoft de la era 2000; existen variantes Pro y Lossless. Hoy es legado: conviértelo a FLAC o AAC.
+specs: Estado=legado; Soporte=Windows, limitado en otros sistemas
+:::
+
+### 14.4 Alta resolución, multicanal e inmersivo
+
+::: ficha DSD (DSF / DFF)
+titulo: Direct Stream Digital
+ext: .dsf .dff
+tipo: Modulación delta-sigma de 1 bit
+resumen: Formato del SACD: un bit a frecuencias muy altas (DSD64 = 2,8224 MHz, 64 × 44,1 kHz) en lugar de muestras PCM multibit.
+specs: Frecuencias=DSD64, DSD128, DSD256, DSD512; Profundidad=1 bit; Metadatos=ID3 (DSF), pocos (DFF); Edición=requiere convertir a PCM (DXD 352,8 kHz)
+---
+El ruido de cuantización se desplaza a ultrasonidos (noise shaping). Muy valorado en el mundo audiófilo; no se puede mezclar ni procesar directamente, por lo que la producción suele hacerse en PCM de alta resolución.
+:::
+
+::: ficha Dolby Digital / Dolby Digital Plus
+titulo: AC-3 / E-AC-3
+ext: .ac3 .ec3
+tipo: Multicanal con pérdida
+resumen: AC-3 (5.1, hasta 640 kbps) es el estándar de DVD y TV; E-AC-3 es más eficiente y transporta Dolby Atmos en streaming mediante objetos (JOC).
+specs: Canales=hasta 5.1 (AC-3), 7.1 + Atmos (E-AC-3 JOC); Bitrate=96–640 kbps (AC-3), hasta 6 Mbps (E-AC-3); Metadatos=dialnorm, compresión de rango dinámico
+:::
+
+::: ficha Dolby TrueHD / Dolby Atmos
+titulo: Audio sin pérdidas e inmersivo de Dolby
+ext: .thd .mlp · máster ADM BWF / .atmos
+tipo: Lossless multicanal + objetos
+resumen: TrueHD es el formato sin pérdidas del Blu-ray y transporta Atmos; el máster de Atmos se entrega como ADM BWF con lechos (beds) y hasta 118 objetos.
+specs: Canales=lechos de hasta 7.1.2 + objetos (hasta 128 elementos en total); Entrega a streaming=E-AC-3 JOC o AC-4 IMS (binaural en auriculares)
+:::
+
+::: ficha DTS
+titulo: Familia DTS (Core, HD MA, DTS:X)
+ext: .dts
+tipo: Multicanal con y sin pérdida
+resumen: Alternativa a Dolby en cine en casa: DTS Core con pérdida, DTS-HD Master Audio sin pérdidas y DTS:X inmersivo basado en objetos.
+specs: Canales=5.1 a 7.1 + objetos (DTS:X); Soporte=Blu-ray, receptores AV
+:::
+
+::: ficha ADM BWF
+titulo: Audio Definition Model en Broadcast Wave
+ext: .wav
+tipo: Máster inmersivo abierto
+resumen: WAV (BW64) con metadatos XML ADM que describen lechos, objetos, posiciones y automatización; es el formato de entrega de másteres Dolby Atmos y MPEG-H.
+specs: Normas=ITU-R BS.2076 (ADM), BS.2088 (BW64); Contenido=PCM de todas las pistas + metadatos
+:::
+
+::: ficha MPEG-H 3D Audio
+titulo: MPEG-H
+ext: .mp4 (mha1/mhm1)
+tipo: Audio inmersivo y personalizable
+resumen: Estándar abierto de audio por objetos para TV (ATSC 3.0, TV 3.0 de Brasil, Corea) y Sony 360 Reality Audio; permite al espectador ajustar diálogo o comentarista.
+specs: Elementos=canales, objetos y Ambisonics de orden superior; Renderizado=altavoces o binaural
+:::
+
+::: ficha Ambisonics (AmbiX)
+titulo: Escena sonora esférica
+ext: .wav (AmbiX: orden ACN, normalización SN3D)
+tipo: Formato basado en escena
+resumen: Representa el campo sonoro completo en armónicos esféricos independientes de los altavoces; se decodifica a cualquier sistema o a binaural.
+specs: Canales=(N+1)² → 1.er orden 4, 2.º orden 9, 3.er orden 16; Formatos=A-format (cápsulas del micrófono) y B-format (FuMa antiguo, AmbiX actual); Uso=VR, video 360, YouTube 360
+:::
+
+::: ficha IAMF
+titulo: Immersive Audio Model and Formats (AOMedia)
+ext: .mp4
+tipo: Audio inmersivo abierto y libre de regalías
+resumen: Formato inmersivo de la Alliance for Open Media (comercializado como Eclipsa Audio) que combina canales, Ambisonics y metadatos de mezcla sobre Opus, AAC o FLAC.
+specs: Códecs=Opus, AAC, FLAC, PCM; Uso=streaming (YouTube) y televisores
+:::
+
+### 14.5 Control, partituras y proyectos de audio
+
+::: ficha MIDI (SMF)
+titulo: Standard MIDI File
+ext: .mid .midi
+tipo: Datos de interpretación (no audio)
+resumen: Guarda notas, velocidades, controladores, tempo y compás; ocupa kilobytes y se abre en cualquier DAW o editor de partituras.
+specs: Tipos=0 (una pista) y 1 (multipista); Resolución=PPQN (pulsos por negra, típicamente 480–960); Extensiones=MIDI 2.0 Clip File (.midi2)
+:::
+
+::: ficha MusicXML
+titulo: Partitura en XML
+ext: .musicxml .mxl (comprimido)
+tipo: Notación musical
+resumen: Estándar abierto para intercambiar partituras con su notación completa entre Sibelius, Dorico, MuseScore, Finale y otros.
+specs: Contenido=notas, articulaciones, letras, diseño; Mantenedor=W3C Music Notation Community Group
+:::
+
+::: ficha AAF
+titulo: Advanced Authoring Format
+ext: .aaf
+tipo: Intercambio de sesiones
+resumen: Lleva la línea de tiempo (clips, fundidos, ganancia y automatización de volumen) entre editores de video, Pro Tools, Nuendo y otros; estándar de la posproducción.
+specs: Medios=embebidos o referenciados; Pierde=plugins y ruteos complejos
+:::
+
+::: ficha OMF / OMFI
+titulo: Open Media Framework
+ext: .omf
+tipo: Intercambio de sesiones (legado)
+resumen: Antecesor de AAF; límite de 2 GB y menos información de automatización. Úsalo solo si el otro sistema no admite AAF.
+specs: Estado=legado
+:::
+
+::: ficha DAWproject
+titulo: Proyecto abierto entre DAWs
+ext: .dawproject
+tipo: Intercambio de proyectos musicales
+resumen: Formato abierto (Bitwig y PreSonus) que transfiere pistas, clips de audio y MIDI, automatización, inserciones y estados de plugins entre DAWs compatibles.
+specs: Base=ZIP con XML + audio; Soporte=Bitwig, Fender Studio Pro, Cubase y otros
+:::
+
+::: ficha Proyectos nativos de DAW
+titulo: Formatos de sesión propietarios
+ext: .ptx · .logicx · .als · .cpr · .rpp · .flp
+tipo: Sesión del DAW
+resumen: Pro Tools, Logic, Ableton Live, Cubase, REAPER y FL Studio; solo se abren en su programa. REAPER (.rpp) es texto plano legible.
+specs: Intercambio=exporta stems, AAF o DAWproject; Respaldo=guarda la carpeta completa con el audio
+:::
+
+::: ficha SFZ / SF2
+titulo: Instrumentos de muestras
+ext: .sfz .sf2
+tipo: Mapeo de samples
+resumen: SFZ es un archivo de texto abierto que mapea WAV/FLAC por nota y velocidad; SF2 (SoundFont) empaqueta muestras y parámetros en un solo archivo.
+specs: Reproductores=sforzando, Decent Sampler, Sitala (SFZ), FluidSynth (SF2)
+:::
+
+::: ficha DDP
+titulo: Disc Description Protocol
+ext: carpeta DDP (DDPID, imagen, PQ)
+tipo: Máster para fabricación de CD
+resumen: Formato estándar para enviar el máster de un CD a fábrica: audio 16 bit/44,1 kHz, orden de pistas, pausas, ISRC, UPC y CD-Text, con suma de verificación.
+specs: Herramientas=WaveLab, Sequoia, HOFA DDP, Sonoris DDP Creator
+:::
+
+::: ficha CUE sheet
+titulo: Hoja de pistas
+ext: .cue
+tipo: Texto con índices de pista
+resumen: Describe las pistas y tiempos de un archivo de audio continuo (álbum en vivo, DJ set) para dividirlo o grabarlo en CD.
+:::
+
+### 14.6 Contenedores de video
+
+::: ficha MP4
+titulo: MPEG-4 Part 14
+ext: .mp4 .m4v .m4a
+tipo: Contenedor
+resumen: El contenedor más compatible: web, móviles, televisores y redes sociales.
+specs: Video=H.264, H.265, AV1, VP9; Audio=AAC, AC-3, E-AC-3, Opus, ALAC, FLAC; Subtítulos=mov_text, WebVTT (limitado); Streaming=MP4 fragmentado (fMP4/CMAF) para HLS y DASH
+---
+Derivado de QuickTime (ISO Base Media File Format). Para que un MP4 empiece a reproducirse en web antes de descargarse completo, el índice («moov atom») debe ir al inicio (opción faststart).
+:::
+
+::: ficha MOV
+titulo: QuickTime File Format
+ext: .mov
+tipo: Contenedor
+resumen: Contenedor de Apple, estándar en edición y para ProRes, canales alfa y timecode.
+specs: Video=ProRes, H.264, HEVC, DNxHR, Animation; Audio=PCM, AAC; Extra=pista de timecode, múltiples pistas de audio
+:::
+
+::: ficha MKV
+titulo: Matroska
+ext: .mkv .mka
+tipo: Contenedor abierto
+resumen: Contenedor flexible y abierto: cualquier códec, múltiples pistas de audio y subtítulos, capítulos y adjuntos.
+specs: Video=casi cualquiera; Audio=casi cualquiera (incluido FLAC, TrueHD); Subtítulos=SRT, ASS, PGS; Soporte=reproductores (VLC, mpv), limitado en edición
+- **Úsalo para**: archivo y reproducción; para edición conviene re-envolver (remux) a MOV o MP4.
+:::
+
+::: ficha MXF
+titulo: Material Exchange Format
+ext: .mxf
+tipo: Contenedor profesional (SMPTE)
+resumen: Contenedor de broadcast y cámaras profesionales (Sony, Canon, ARRI, Avid) con metadatos ricos y timecode.
+specs: Variantes=OP1a (todo en un archivo), OP-Atom (un archivo por pista, Avid); Códecs=XAVC, DNxHD/HR, AVC-Intra, JPEG 2000, ProRes; Uso=broadcast, IMF, DCP
+:::
+
+::: ficha WebM
+titulo: WebM
+ext: .webm
+tipo: Contenedor web abierto
+resumen: Subconjunto de Matroska para la web con códecs libres de regalías; soportado por navegadores.
+specs: Video=VP8, VP9, AV1; Audio=Vorbis, Opus; Extra=admite alfa con VP9
+:::
+
+::: ficha MPEG-TS / M2TS
+titulo: Transport Stream
+ext: .ts .m2ts .mts
+tipo: Contenedor de transmisión
+resumen: Diseñado para transmisión con errores (TV digital, satélite, IPTV, HLS clásico); M2TS/MTS es la variante de Blu-ray y videocámaras AVCHD.
+specs: Paquetes=188 bytes; Códecs=MPEG-2, H.264, HEVC, AAC, AC-3
+:::
+
+::: ficha AVI
+titulo: Audio Video Interleave
+ext: .avi
+tipo: Contenedor (legado)
+resumen: Contenedor de Microsoft de 1992, sin soporte moderno para B-frames ni metadatos; conviértelo a MP4 o MKV.
+specs: Estado=legado
+:::
+
+### 14.7 Códecs de edición, intermedios y para servidores de medios
+
+::: ficha Apple ProRes
+titulo: ProRes 422 Proxy, LT, 422, HQ, 4444, 4444 XQ
+ext: .mov (también .mxf)
+tipo: Intra-frame para edición
+resumen: Estándar de edición y entrega profesional: cada cuadro se comprime solo, por lo que la línea de tiempo responde con fluidez.
+specs: Bitrate 1080p29,97=45 / 102 / 147 / 220 / 330 / 500 Mbps; Profundidad=10 bit (422) y 12 bit (4444); Alfa=sí en 4444 y 4444 XQ; Codificación=nativa en Mac, en Windows con Resolve, Premiere, FFmpeg
+---
+- **Proxy / LT**: offline y proxies.
+- **422 / HQ**: edición y entrega estándar (HQ es la entrega habitual para TV y plataformas).
+- **4444 / XQ**: VFX, gráficos con transparencia y material HDR exigente.
+:::
+
+::: ficha Avid DNxHD / DNxHR
+titulo: Códecs de edición de Avid
+ext: .mxf .mov
+tipo: Intra-frame para edición
+resumen: Alternativa multiplataforma a ProRes: DNxHD para HD y DNxHR para cualquier resolución.
+specs: Variantes DNxHR=LB, SQ, HQ, HQX (10/12 bit), 444; Alfa=no (DNxHR 444 sin alfa); Uso=Avid Media Composer, Resolve, Premiere en Windows
+:::
+
+::: ficha GoPro CineForm
+titulo: CineForm
+ext: .mov .avi
+tipo: Intra-frame por wavelets
+resumen: Códec abierto de alta calidad con soporte de alfa y 12 bit, eficiente en CPU; útil en Windows donde no hay ProRes nativo.
+specs: Profundidad=10–12 bit; Alfa=sí
+:::
+
+::: ficha HAP
+titulo: HAP / HAP Alpha / HAP Q
+ext: .mov
+tipo: Códec para reproducción en tiempo real (GPU)
+resumen: Diseñado para VJ y servidores de medios: la GPU decodifica, así que se reproducen muchas capas en alta resolución con muy poca CPU. Estándar en Resolume, TouchDesigner, MadMapper y Millumin.
+specs: Variantes=HAP (calidad estándar), HAP Alpha (transparencia), HAP Q (mayor calidad), HAP Q Alpha; Tamaño=grande (bitrate alto); Codificación=Adobe Media Encoder con plugin, FFmpeg, Alley
+:::
+
+::: ficha NotchLC
+titulo: NotchLC
+ext: .mov
+tipo: Códec GPU de alta calidad
+resumen: Alternativa a HAP con mayor calidad de color (10 bit) para servidores de medios y LED; soportado por disguise, Resolume, Notch y otros.
+specs: Profundidad=hasta 10 bit; Alfa=sí; Decodificación=GPU
+:::
+
+::: ficha XAVC / AVC-Intra
+titulo: Códecs de cámara profesional
+ext: .mxf .mp4
+tipo: H.264/HEVC intra o long-GOP
+resumen: Formatos de grabación de Sony (XAVC, XAVC S, XAVC HS) y Panasonic (AVC-Intra/AVC-Ultra) a 10 bit 4:2:2, aptos para edición directa en equipos modernos.
+specs: Profundidad=8–10 bit; Muestreo=4:2:0 o 4:2:2; Variantes=Intra (cada cuadro) o Long GOP
+:::
+
+::: ficha Códecs con canal alfa
+titulo: Video con transparencia
+ext: .mov .webm
+tipo: Referencia rápida
+resumen: Para gráficos y overlays con transparencia usa ProRes 4444, HAP Alpha, NotchLC, CineForm, QuickTime Animation/PNG o VP9 en WebM (web). H.264 no admite alfa.
+:::
+
+### 14.8 Códecs de entrega y distribución
+
+::: ficha H.264 / AVC
+titulo: Advanced Video Coding (ITU-T H.264 / MPEG-4 Part 10)
+ext: .mp4 .mov .mkv .ts
+tipo: Inter-frame (long GOP)
+resumen: El códec de video más compatible: web, redes sociales, streaming en vivo, Blu-ray y videoconferencia.
+specs: Perfiles=Baseline, Main, High, High 10, High 4:2:2; Profundidad=8 bit típico (10 bit en High 10); Resolución=hasta 4K (niveles 5.x–6.x); Hardware=decodificación universal
+---
+Comprime aprovechando la redundancia entre cuadros (cuadros I, P y B dentro de un GOP). Para streaming en vivo se usa CBR con keyframe cada 2 s; para archivos, VBR o CRF (≈18–23 con x264).
+
+- **Limitaciones**: menos eficiente que HEVC/AV1; HDR poco práctico.
+:::
+
+::: ficha H.265 / HEVC
+titulo: High Efficiency Video Coding
+ext: .mp4 .mov .mkv
+tipo: Inter-frame
+resumen: Aproximadamente la mitad del bitrate de H.264 a igual calidad; estándar para 4K, HDR10 y Dolby Vision y para la grabación de muchas cámaras y teléfonos.
+specs: Profundidad=8, 10, 12 bit; Muestreo=4:2:0, 4:2:2, 4:4:4; HDR=HDR10, HLG, Dolby Vision; Licencias=complejas (varios pools de patentes)
+:::
+
+::: ficha AV1
+titulo: AOMedia Video 1
+ext: .mp4 .webm .mkv
+tipo: Inter-frame libre de regalías
+resumen: Códec abierto de la Alliance for Open Media; unos 30 % más eficiente que HEVC. Lo usan YouTube, Netflix y plataformas web.
+specs: Profundidad=8–12 bit; HDR=sí; Codificación=lenta por software (SVT-AV1 la acelera), por hardware en GPUs recientes; Decodificación=hardware en equipos recientes
+:::
+
+::: ficha VP9
+titulo: VP9 (Google)
+ext: .webm .mp4
+tipo: Inter-frame libre de regalías
+resumen: Predecesor de AV1, eficiencia similar a HEVC; muy usado por YouTube y en web.
+specs: Profundidad=8–12 bit; Alfa=sí (WebM)
+:::
+
+::: ficha H.266 / VVC
+titulo: Versatile Video Coding
+ext: .mp4 .mkv
+tipo: Inter-frame
+resumen: Sucesor de HEVC (2020) con cerca de 50 % menos bitrate; adopción todavía incipiente.
+specs: Uso=8K, 360°, TV de nueva generación
+:::
+
+::: ficha MPEG-2 Video
+titulo: H.262 / MPEG-2
+ext: .mpg .m2v .ts .vob
+tipo: Inter-frame (legado)
+resumen: Códec del DVD y de la televisión digital de primera generación; aún presente en algunas cadenas de broadcast.
+specs: Estado=legado
+:::
+
+::: ficha JPEG 2000
+titulo: JPEG 2000 (wavelets)
+ext: .mxf .j2c
+tipo: Intra-frame
+resumen: Códec del cine digital (DCP) y del archivo audiovisual en modo sin pérdidas; también en IMF.
+specs: Profundidad=hasta 16 bit; Modos=con o sin pérdida; Uso=DCP (hasta 250 Mbps), archivo
+:::
+
+### 14.9 Formatos RAW de cámara
+
+::: ficha Blackmagic RAW (BRAW)
+titulo: Blackmagic RAW
+ext: .braw
+tipo: RAW parcialmente revelado
+resumen: RAW de las cámaras Blackmagic con relación de compresión o calidad constante; ISO y balance de blancos ajustables en DaVinci Resolve.
+specs: Profundidad=12 bit; Compresión=3:1 a 18:1 o Q0–Q5; Soporte=Resolve, Premiere y Avid con plugin
+:::
+
+::: ficha ProRes RAW
+titulo: Apple ProRes RAW
+ext: .mov
+tipo: RAW comprimido
+resumen: Datos del sensor con la eficiencia de ProRes; grabado por monitores Atomos y algunas cámaras.
+specs: Variantes=ProRes RAW y ProRes RAW HQ; Soporte=Final Cut Pro, Premiere, Resolve
+:::
+
+::: ficha REDCODE RAW
+titulo: R3D
+ext: .r3d
+tipo: RAW comprimido por wavelets
+resumen: Formato de las cámaras RED, con calidades HQ, MQ y LQ.
+specs: Profundidad=16 bit; SDK=RED SDK en Resolve, Premiere, Avid
+:::
+
+::: ficha ARRIRAW
+titulo: ARRIRAW
+ext: .ari .mxf
+tipo: RAW sin compresión (o HDE)
+resumen: Datos sin comprimir de las cámaras ARRI (Alexa); estándar en cine de alta gama. HDE es una codificación sin pérdidas más ligera.
+specs: Profundidad=12–13 bit log; Tamaño=muy grande
+:::
+
+::: ficha CinemaDNG
+titulo: Cinema DNG
+ext: .dng (secuencia)
+tipo: RAW abierto (Adobe)
+resumen: Secuencia de imágenes DNG, un archivo por cuadro; usado por cámaras antiguas de Blackmagic y algunos drones.
+specs: Estado=en desuso frente a BRAW y ProRes RAW
+:::
+
+::: ficha Canon Cinema RAW Light / Sony X-OCN
+titulo: RAW de Canon y Sony
+ext: .crm · .mxf
+tipo: RAW comprimido
+resumen: Formatos RAW de las cámaras de cine de Canon (Cinema RAW Light) y Sony (X-OCN), con tamaños cercanos a los de ProRes.
+:::
+
+### 14.10 Subtítulos, listas de edición y metadatos
+
+::: ficha SRT
+titulo: SubRip Subtitle
+ext: .srt
+tipo: Subtítulos en texto
+resumen: El formato de subtítulos más simple y compatible: número, tiempos de entrada y salida y texto.
+specs: Estilos=mínimos (cursiva, negrita); Soporte=universal (YouTube, reproductores, editores)
+:::
+
+::: ficha WebVTT
+titulo: Web Video Text Tracks
+ext: .vtt
+tipo: Subtítulos para web
+resumen: Estándar de subtítulos en HTML5 y HLS, con posicionamiento y estilos CSS.
+specs: Soporte=navegadores, HLS, Vimeo, YouTube
+:::
+
+::: ficha CEA-608 / CEA-708 (SCC)
+titulo: Closed captions de televisión
+ext: .scc .mcc
+tipo: Subtítulos para personas sordas (EE. UU.)
+resumen: Subtítulos embebidos en la señal de video de broadcast; SCC es el formato de archivo habitual para entregarlos.
+:::
+
+::: ficha TTML / IMSC
+titulo: Timed Text Markup Language
+ext: .ttml .xml .dfxp
+tipo: Subtítulos en XML
+resumen: Formato XML que exigen Netflix (IMSC 1.1) y la distribución profesional; admite estilos y posicionamiento precisos.
+:::
+
+::: ficha ASS / SSA
+titulo: Advanced SubStation Alpha
+ext: .ass .ssa
+tipo: Subtítulos con estilos avanzados
+resumen: Subtítulos con tipografía, colores, posiciones y animaciones; usados en karaoke y anime.
+:::
+
+::: ficha EDL (CMX 3600)
+titulo: Edit Decision List
+ext: .edl
+tipo: Lista de edición en texto
+resumen: Lista de cortes con timecodes de origen y destino; simple y universal, pero limitada a una pista de video y pocas de audio.
+:::
+
+::: ficha FCPXML / XML / OTIO
+titulo: Líneas de tiempo intercambiables
+ext: .fcpxml .xml .otio
+tipo: Intercambio de proyectos de video
+resumen: FCPXML (Final Cut Pro), XML de Premiere/FCP7 y OpenTimelineIO (abierto, de la Academia de Cine) intercambian líneas de tiempo completas entre editores y con color o VFX.
+:::
+
+---
