@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Enciclopedia Técnica Personal</title>
+<meta name="description" content="Guía de consulta técnica: audio, acústica, video/LED, iluminación, electrónica, CAD, programación, redes y formatos.">
+<meta name="theme-color" content="#12161c">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+<script>
+  try { const t = localStorage.getItem("enc-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn" id="menuBtn" aria-label="Abrir menú">☰</button>
+  <a class="brand" href="#/">
+    <img src="icons/icon.svg" alt="" width="26" height="26">
+    <span>Enciclopedia<span class="brand-sub"> Técnica</span></span>
+  </a>
+  <div class="search">
+    <span class="search-ico" aria-hidden="true">⌕</span>
+    <input id="q" type="search" placeholder="Buscar: Dante, IP65, LR24, ESP32-S3, RT60…" autocomplete="off" spellcheck="false">
+    <kbd class="kbd">/</kbd>
+  </div>
+  <button class="icon-btn" id="filterBtn" aria-label="Filtros" title="Filtros">⚙︎<span class="badge" id="filterCount" hidden></span></button>
+  <button class="icon-btn" id="themeBtn" aria-label="Cambiar tema" title="Tema claro/oscuro">◐</button>
+</header>
+
+<div class="filters" id="filters" hidden>
+  <div class="filter-group"><span class="fg-label">Sistema</span><div class="chips" data-filter="so"></div></div>
+  <div class="filter-group"><span class="fg-label">Licencia</span><div class="chips" data-filter="lic"></div></div>
+  <div class="filter-group"><span class="fg-label">Tipo</span><div class="chips" data-filter="type"></div></div>
+  <button class="link-btn" id="clearFilters">Limpiar filtros</button>
+</div>
+
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Secciones"></nav>
+  <div class="scrim" id="scrim"></div>
+  <main id="main" tabindex="-1"><div class="loading">Cargando…</div></main>
+</div>
+
+<script src="data/meta.js"></script>
+<script src="calculators.js"></script>
+<script src="pinouts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
